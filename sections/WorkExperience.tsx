@@ -25,7 +25,7 @@ const workExperiences: WorkExperience[] = [
     id: 1,
     logo: "/images/work-experience/softaculous.png",
     name: "Softaculous Limited",
-    period: { start: "Feb 23", end: "Present" },
+    period: { start: "Feb 2024", end: "Present" },
     position: "Linux Support Engineer",
     location: "Kamla Mills, Lower Parel",
     summary: `
@@ -58,7 +58,7 @@ const workExperiences: WorkExperience[] = [
     id: 2,
     logo: "/images/work-experience/Reliance.svg",
     name: "Reliance Industries Limited",
-    period: { start: "Jan 23", end: "Jan 24" },
+    period: { start: "Jan 2023", end: "Jan 2024" },
     position: "System Engineer",
     location: "Reliance Corporate Park, Ghansoli",
     summary: `
