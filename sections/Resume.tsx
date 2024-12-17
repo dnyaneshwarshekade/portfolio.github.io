@@ -47,7 +47,7 @@ const Resume = () => {
           <div className="bg-white rounded-lg p-4 shadow-lg w-11/12 md:w-3/4 lg:w-1/2">
             <h2 className="text-lg font-semibold mb-2">Resume</h2>
             <iframe
-              src="/images/Dnyaneshwar's-Resume.pdf"
+              src="Dnyaneshwar's-Resume.pdf"
               width="100%"
               height="400px"
               title="Resume"
