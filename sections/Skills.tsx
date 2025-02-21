@@ -1,4 +1,4 @@
-import { FaLinux, FaChartLine, FaCloud, FaDatabase, FaServer, FaEnvelope, FaCogs, FaCode, FaDesktop } from 'react-icons/fa';
+import { FaChartLine, FaCloud, FaCode, FaCogs, FaDatabase, FaDesktop,FaEnvelope, FaLinux, FaServer } from 'react-icons/fa';
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
 

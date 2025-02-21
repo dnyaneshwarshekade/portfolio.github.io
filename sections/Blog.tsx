@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
 import Button from "components/Button";
 import links from "data/links";
+import React, { useEffect, useState } from "react";
 import { FaDev } from "react-icons/fa";
 import { Article, Section } from "types/Sections";
 import { formatDateString, getSectionHeading, openURLInNewTab } from "utils";

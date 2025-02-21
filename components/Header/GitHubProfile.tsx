@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FaGithub, FaUsers, FaCode, FaExternalLinkAlt } from "react-icons/fa";
+import { FaCode, FaExternalLinkAlt,FaGithub, FaUsers } from "react-icons/fa";
 
 const GitHubProfile = ({ size = 384 }: { size?: number }) => {
   const [profile, setProfile] = useState<any>(null);

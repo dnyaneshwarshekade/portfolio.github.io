@@ -1,15 +1,10 @@
-import Ingredients from "components/Header/Ingredients";
 import GitHubProfile from "components/Header/GitHubProfile";
+import Ingredients from "components/Header/Ingredients";
 import Profiles from "components/Header/Profiles";
 import NoSSR from "components/NoSSR";
 import useWindowDimensions, { Breakpoints } from "hooks/useWindowDimensions";
 import Image from "next/image";
-import Lottie from "lottie-react";
-import signatureAnimation from "../public/animations/signature.json";
 
-const Signature = () => {
-  return <Lottie animationData={signatureAnimation} loop={false} />;
-};
 
 const Header: React.FC = () => {
   const { width } = useWindowDimensions();

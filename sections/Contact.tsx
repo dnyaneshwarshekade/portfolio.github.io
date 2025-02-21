@@ -1,10 +1,10 @@
 import { useFormspark } from "@formspark/use-formspark";
 import Button from "components/Button";
 import Input from "components/Input";
+import emailjs from 'emailjs-com'; // Import EmailJS
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaPaperPlane } from "react-icons/fa";
-import emailjs from 'emailjs-com'; // Import EmailJS
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
 

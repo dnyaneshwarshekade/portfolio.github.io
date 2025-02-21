@@ -1,8 +1,8 @@
 import Button from "components/Button";
 import links from "data/links";
+import { useState } from "react";
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
-import { useState } from "react";
 
 const Resume = () => {
   const [showResumeModal, setShowResumeModal] = useState(false);

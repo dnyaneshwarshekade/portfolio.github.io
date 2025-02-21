@@ -1,12 +1,12 @@
 import Tippy from "@tippyjs/react";
+import axios from "axios";
 import Button from "components/Button";
 import links from "data/links";
+import { useEffect, useState } from "react";
 import { BiLinkExternal } from "react-icons/bi";
 import { FaGithub } from "react-icons/fa";
 import { Section } from "types/Sections";
 import { getSectionHeading, openURLInNewTab } from "utils";
-import { useEffect, useState } from "react";
-import axios from "axios";
 
 // Define the type for your project
 interface Project {
