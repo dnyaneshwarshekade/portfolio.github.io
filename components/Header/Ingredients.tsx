@@ -16,49 +16,45 @@ const Ingredients = () => {
       setLoading(true);
       setTimeout(() => {
         setLoadCompleted(true);
-      }, 4000); // Simulate loading for 4 seconds
+      }, 4000);
     }
   };
 
   return (
-    <div className="terminal-window w-full max-w-[90%] mx-auto">
-      <div className="terminal-header flex items-center justify-between">
-        <div className="buttons flex gap-1">
-          <span className="close w-3 h-3 rounded-full bg-red-500"></span>
-          <span className="minimize w-3 h-3 rounded-full bg-yellow-500"></span>
-          <span className="maximize w-3 h-3 rounded-full bg-green-500"></span>
-        </div>
-        <p className="terminal-title text-sm">bash</p>
-      </div>
-      <div className="terminal-body p-4">
-        <code className="text-center leading-loose code-block block text-xs sm:text-sm">
-          <Typewriter
-            options={{ delay: 20 }}
-            onInit={(typewriter) => {
-              typewriter
-                .pauseFor(1000)
-                .typeString("<span class='text-green-500'>dnyaneshwar@linux:</span>")
-                .typeString("<span class='text-blue-500'>~$</span> cat /etc/dnyaneshwar-release<br>")
-                .pauseFor(250)
-                .typeString("<span class='text-green-500'>AboutDnyaneshwar</span><br>")
-                .typeString("<span class='pl-5'></span><span class='text-red-500'>Designer</span>, ")
-                .typeString("<span class='text-red-500'>Administrator</span>, ")
-                .typeString("<span class='text-red-500'>Blogger</span>,<br> ")
-                .typeString("<span class='text-red-500'>Sugar, Spice</span>")
-                .typeString("<span class='pl-5'></span><span class='text-red-500'>...everythingNice</span>")
-                .start();
-            }}
-          />
-        </code>
-        <div
-          className="loading-bar-container mt-4 cursor-pointer text-center"
-          onClick={handleLoadClick}
-          onMouseEnter={handleMouseEnter}
-        >
-          <div className={`loading-bar px-2 py-1 text-xs sm:text-sm ${loadCompleted ? 'loaded' : loading ? 'loading' : ''}`}>
-            <span>{loadCompleted ? "Loaded Ubuntu Portfolio Click to check" : loading ? "Loading Ubuntu..." : "Click here to Load Dnyaneshwar Ubuntu Portfolio"}</span>
-          </div>
-        </div>
+    <div className="w-full max-w-lg mx-auto text-white font-mono text-center">
+      <code className="block text-sm leading-loose">
+        <Typewriter
+          options={{ delay: 20 }}
+          onInit={(typewriter) => {
+            typewriter
+              .pauseFor(1000)
+              .typeString("<span class='text-green-400'>dnyaneshwar@linux:</span>")
+              .typeString("<span class='text-blue-400'>~$</span> cat /etc/dnyaneshwar-release<br>")
+              .pauseFor(250)
+              .typeString("<span class='text-gray-300'>🖥️ Expert in:</span><br>")
+              .typeString("<span class='text-red-400'>- Cloud Computing (AWS, GCP)</span><br>")
+              .typeString("<span class='text-red-400'>- Linux Security & Hardening</span><br>")
+              .typeString("<span class='text-red-400'>- DevOps (Docker, Kubernetes)</span><br>")
+              .start();
+          }}
+        />
+      </code>
+
+
+
+      {/* Loading Button */}
+      <div
+        className={`mt-4 px-4 py-2 rounded-md text-xs sm:text-sm font-semibold border cursor-pointer transition-all duration-500 ease-in-out ${
+          loadCompleted ? 'bg-green-500 text-white border-green-700' 
+          : loading ? 'bg-yellow-500 text-black border-yellow-700' 
+          : 'bg-gray-700 text-gray-300 border-gray-500 hover:bg-gray-600'
+        }`}
+        onClick={handleLoadClick}
+        onMouseEnter={handleMouseEnter}
+      >
+        {loadCompleted ? "✅ Ubuntu Portfolio Loaded! Click to visit" 
+          : loading ? "⏳ Loading Ubuntu... Please wait" 
+          : "▶️ Click here to Load Ubuntu Portfolio"}
       </div>
     </div>
   );
