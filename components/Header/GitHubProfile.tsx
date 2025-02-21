@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 
-const GitHubProfile = () => {
+interface GitHubProfileProps {
+  size?: number; // ✅ Added optional size prop
+}
+
+const GitHubProfile: React.FC<GitHubProfileProps> = ({ size = 300 }) => {
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [error, setError] = useState(false);
 
@@ -22,7 +26,8 @@ const GitHubProfile = () => {
       <img
         src={profileImage}
         alt="GitHub Avatar"
-        className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-gray-500 shadow-lg"
+        className="rounded-full border border-gray-500 shadow-lg"
+        style={{ width: size, height: size }} // ✅ Dynamic size based on prop
       />
     </div>
   );
