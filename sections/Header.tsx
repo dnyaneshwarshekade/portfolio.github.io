@@ -1,4 +1,3 @@
-import GitHubProfile from "components/Header/GitHubProfile";
 import Ingredients from "components/Header/Ingredients";
 import Profiles from "components/Header/Profiles";
 import NoSSR from "components/NoSSR";
@@ -30,7 +29,6 @@ const Header: React.FC = () => {
       {/* GitHub Profile & Ingredients (Side by Side on Desktop, Stacked on Mobile) */}
       <div className={`w-full flex flex-col ${isDesktop ? "md:flex-row justify-center gap-8" : "items-center"}`}>
         <NoSSR>
-          <GitHubProfile size={isDesktop ? 384 : 300} />
         </NoSSR>
         <Ingredients />
       </div>
