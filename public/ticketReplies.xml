@@ -1,0 +1,14 @@
+<ticketReplies>
+  <reply>
+    <definition>Network Issue</definition>
+    <text>Please check your network connection and restart your router.</text>
+  </reply>
+  <reply>
+    <definition>Login Problem</definition>
+    <text>Ensure your username and password are correct. Reset your password if necessary.</text>
+  </reply>
+  <reply>
+    <definition>Software Bug</definition>
+    <text>Please provide detailed steps to reproduce the issue and any error messages.</text>
+  </reply>
+</ticketReplies>
