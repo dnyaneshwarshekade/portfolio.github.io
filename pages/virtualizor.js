@@ -9,7 +9,7 @@ export default function SupportPage() {
 
   const tools = [
     { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
-    { id: "settings", name: "Virtualizor Commands", icon: <Settings size={20} />, component: <VirtualizorCommandGenerator /> },
+    { id: "settings", name: "Virtualizor Installtion Commands Generator", icon: <Settings size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "logs", name: "View Logs", icon: <FileText size={20} />, component: <p className="text-gray-400">Logs will be displayed here.</p> }
   ];
 
