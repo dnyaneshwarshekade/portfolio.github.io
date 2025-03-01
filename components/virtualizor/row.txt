@@ -1,0 +1,168 @@
+kvm 
+wget -N http://files.virtualizor.com/install.sh
+chmod 0755 install.sh
+./install.sh email=your@email.com kernel=kvm
+Installation Parameters
+Please give the email address correctly !
+email - The Admin Email Address
+kernel - In this case its KVM
+noos - If you don't want to download the OS template for the VPS then add noos=true as a parameter
+beta - If there is a newer version of Virtualizor available and you would like to test it then please add beta=true as a parameter
+nested_virt - If you want to enable Nested Virtualization on your server then please add nested_virt=1 as a parameter. If you enable this, it will install a new kernel for enabling nested virtualization.
+lvg (optional) - If you are going to use LVM for the VPS storage. The Volume Group that will be used for the VPS storage e.g. defaults to VG. It should have some OR ALL unallocated space to create LVMs for the VPS.
+interface - You can specify the default interface that you want to set. If not provided it will be considered as eth0.
+license - In case you are installing Virtualizor on internal network you will need to provide the VALID license key. To get internal license key you will need to open a support ticket.
+mirror_url - Provide the mirror so that EMPs gets downloaded over that mirror.
+mirror lists (Excluding s6.softaculous.com) ranges from s0.softaculous.com to s8.softaculous.com
+  ﻿ ﻿
+
+
+
+xen 
+
+Supported storage types
+( LVM | File | Thin LVM | ZFS | ZFS Thin | ZFS Compressed | ZFS Thin Compressed | Ceph Block Device )
+
+Installation
+Open a Shell Terminal (e.g. PuTTY) and SSH to your server. Run the following commands:
+
+wget -N http://files.virtualizor.com/install.sh
+chmod 0755 install.sh
+./install.sh email=your@email.com kernel=xen
+Installation Parameters
+Please give the email address correctly !
+
+email - The Admin Email Address
+kernel - In this case its xen
+noos - If you don't want to download the OS template for the VPS then add noos=true as a parameter
+beta - If there is a newer version of Virtualizor available and you would like to test it then please add beta=true as a parameter
+lvg (optional) - If you are going to use LVM for the VPS storage. The Volume Group that will be used for the DomU (VPS) storage e.g. defaults to vg. It should have some OR ALL unallocated space to create LVMs for the VPS.
+interface - You can specify the default interface that you want to set. If not provided it will be considered as eth0.
+license - In case you are installing Virtualizor on internal network you will need to provide the VALID license key. To get internal license key you will need to open a support ticket.
+
+
+xenserver
+
+
+XenServer /XCP-ng (8. x)
+Yum
+ Note
+XenServer / XCP-ng needs to be installed before Virtualizor will be installed on that.
+Backup Existing Repo Files
+mkdir /etc/yum.repos.d/backup
+mv /etc/yum.repos.d/CentOS-* /etc/yum.repos.d/backup
+Create a new repository file for the CentOS Vault repository.
+vi /etc/yum.repos.d/CentOS-Vault.repo
+
+[C7.9.2009-base]
+name=CentOS-7.9.2009 - Base
+baseurl=http://vault.centos.org/7.9.2009/os/$basearch/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+enabled=1
+
+[C7.9.2009-updates]
+name=CentOS-7.9.2009 - Updates
+baseurl=http://vault.centos.org/7.9.2009/updates/$basearch/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+enabled=1
+
+Install / Update packages :
+yum update curl ca-certificates
+
+
+Disable the repository after panel installation is done
+sed -i 's/^enabled=1/enabled=0/' /etc/yum.repos.d/CentOS-Vault.repo
+
+Partition Scheme
+XenServer does not allow you to change the partition scheme much. When XenServer is installed it will be installed with 4GB space for the OS and the remaining will be assigned to a LVM Volume Group. Virtualizor will use the Volume Group for the VMs being created.
+
+Supported storage types
+( LVM )
+
+Installation
+Open a Shell Terminal (e.g. PuTTY) and SSH to your server. Run the following commands:
+
+wget -N http://files.virtualizor.com/install.sh
+chmod 0755 install.sh
+./install.sh email=your@email.com kernel=xcp lvg=VOLUME_GROUP_NAME repo_size=SIZE
+Installation Parameters
+Please give the email address correctly !
+
+email - The Admin Email Address
+kernel - In this case its xcp
+lvg - If you are going to use LVM for the VPS storage. The Volume Group that will be used for the DomU (VPS) storage e.g. defaults to vg. It should have some OR ALL unallocated space to create LVMs for the VPS.
+repo_size - The size of the Template Repository in GB (Should be numeric only). Where all the Templates are stored. (Recommended size is 100).
+If you do not want to create the repository then pass the repo_size=no as a parameter
+virtmedia_VG (optional) - If you have more then two repository, you can use either repository to be used for the virtualizor media.
+noos (optional) - If you don't want to download the OS template for the VPS then add noos=true as a parameter
+beta (optional) - If there is a newer version of Virtualizor available and you would like to test it then please add beta=true as a parameter
+license (optional) - In case you are installing Virtualizor on internal network you will need to provide the VALID license key. To get internal license key you will need to open a support ticket.
+mirror_url - Provide the mirror so that EMPs gets downloaded over that mirror. mirror lists (Excluding s6.softaculous.com) ranges from s0.softaculous.com to s8.softaculous.com
+
+lxc 
+
+Installation
+Open a Shell Terminal (e.g. PuTTY) and SSH to your server. Run the following commands:
+
+wget -N http://files.virtualizor.com/install.sh
+chmod 0755 install.sh
+./install.sh email=your@email.com kernel=lxc
+Installation Parameters
+Please give the email address correctly !
+
+email - The Admin Email Address
+kernel - In this case its lxc
+noos - If you don't want to download the DomU operating system for the DomU then please add noos=true as a parameter
+beta - If there is a newer version of Virtualizor available and you would like to test it then please add beta=true as a parameter
+lvg (optional) - If you are going to use LVM for the VPS storage. The Volume Group that will be used for the DomU (VPS) storage e.g. defaults to VG. It should have some OR ALL unallocated space to create LVMs for the VPS.
+interface - You can specify the default interface that you want to set. If not provided it will be considered as eth0.
+license - In case you are installing Virtualizor on internal network you will need to provide the VALID license key. To get internal license key you will need to open a support ti
+
+Supported storage types
+For KVM
+
+(File)
+For OpenVZ
+
+(OpenVZ)
+
+Installation
+Open a Shell Terminal (e.g. PuTTY) and SSH to your server. Run the following commands:
+
+wget -N http://files.virtualizor.com/install.sh
+chmod 0755 install.sh
+./install.sh email=your@email.com kernel=openvz7
+Installation Parameters
+Please give the email address correctly !
+
+email - The Admin Email Address
+kernel - In this case its openvz7
+noos - If you don't want to download the OS template for the VPS then add noos=true as a parameter
+beta - If there is a newer version of Virtualizor available and you would like to test it then please add beta=true as a parameter
+lvg (optional) - If you are going to use LVM for the VPS storage. The Volume Group that will be used for the DomU (VPS) storage e.g. defaults to vg. It should have some OR ALL unallocated space to create LVMs for the VPS.
+interface - You can specify the default interface that you want to set. If not provided it will be considered as eth0.
+license - In case you are installing Virtualizor on internal network you will need to provide the VALID license key. To get internal license key you will need to open a support ticket.
+
+
+proxmox 
+Supported storage types
+( LVM | File | Thin LVM | ZFS | ZFS Thin | ZFS Compressed | ZFS Thin Compressed)
+
+Installation
+Open a Shell Terminal (e.g. PuTTY) and SSH to your server. Run the following commands:
+
+wget -N http://files.virtualizor.com/install.sh
+chmod 0755 install.sh
+./install.sh email=your@email.com kernel=proxmox
+Installation Parameters
+Please give the email address correctly !
+
+email - The Admin Email Address
+kernel - In this case its proxmox
+beta - If there is a newer version of Virtualizor available and you would like to test it then please add beta=true as a parameter
+interface - You can specify the default interface that you want to set. If not provided it will be considered as eth0.
+license - In case you are installing Virtualizor on internal network you will need to provide the VALID license key. To get internal license key you will need to open a support ticket.
+mirror_url - Provide the mirror so that EMPs gets downloaded over that mirror.
+Mirror lists (Excluding s6.softaculous.com) ranges from s0.softaculous.com to s8.softaculous.com
