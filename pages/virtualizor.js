@@ -8,6 +8,7 @@ export default function Home() {
   const [ipv4Gateway, setIpv4Gateway] = useState('');
   const [dnsServers, setDnsServers] = useState('');
   const [generatedConfig, setGeneratedConfig] = useState('');
+  const [isHetzner, setIsHetzner] = useState(false);
 
   const netmaskToCIDR = (netmask) => {
     const parts = netmask.split('.').map(Number);
@@ -65,6 +66,15 @@ iface viifbr0 inet static
           .split(',')
           .map((dns) => `        - ${dns}`)
           .join('\n');
+        
+        const routesAndGateway = isHetzner 
+          ? `      routes:
+        - on-link: true
+          to: 0.0.0.0/0
+          via: ${ipv4Gateway}
+      gateway6: fe80::1`
+          : `      gateway4: ${ipv4Gateway}`;
+
         config = `network:
   version: 2
   renderer: networkd
@@ -75,7 +85,7 @@ iface viifbr0 inet static
     viifbr0:
       addresses:
         - ${ipv4Address}/${cidr}
-      gateway4: ${ipv4Gateway}
+${routesAndGateway}
       nameservers:
         addresses:
 ${dnsYaml}
@@ -122,6 +132,70 @@ ${dnsYaml}
     URL.revokeObjectURL(url);
   };
 
+  const getInstructions = () => {
+    switch (os) {
+      case 'ubuntu_netplan':
+        return (
+          <div style={styles.instructions}>
+            <h3 style={styles.instructionsTitle}>Ubuntu Netplan Instructions</h3>
+            <ol style={styles.instructionsList}>
+              <li>Save configuration to: <code>/etc/netplan/01-netcfg.yaml</code></li>
+              <li>Apply configuration: <code>sudo netplan apply</code></li>
+              <li>Install required package: <code>sudo apt install bridge-utils</code></li>
+              {isHetzner && (
+                <li style={styles.note}>
+                  <strong>Hetzner Note:</strong> IPv4 gateway is configured via static routes.
+                  IPv6 gateway is set to link-local address (fe80::1).
+                </li>
+              )}
+              <li style={styles.note}>
+                <strong>Important:</strong> Replace MAC addresses and adjust IPv6 settings
+                according to your server's actual configuration.
+              </li>
+            </ol>
+          </div>
+        );
+      case 'centos7':
+        return (
+          <div style={styles.instructions}>
+            <h3 style={styles.instructionsTitle}>CentOS 7 Instructions</h3>
+            <ol style={styles.instructionsList}>
+              <li>Save configurations to:
+                <ul>
+                  <li><code>/etc/sysconfig/network-scripts/ifcfg-viifbr0</code></li>
+                  <li><code>/etc/sysconfig/network-scripts/ifcfg-{interfaceName}</code></li>
+                </ul>
+              </li>
+              <li>Restart network service: <code>systemctl restart network</code></li>
+            </ol>
+          </div>
+        );
+      case 'almalinux8':
+        return (
+          <div style={styles.instructions}>
+            <h3 style={styles.instructionsTitle}>AlmaLinux 8 Instructions</h3>
+            <ol style={styles.instructionsList}>
+              <li>Run the generated commands as root user</li>
+              <li>Verify connection: <code>nmcli connection show</code></li>
+            </ol>
+          </div>
+        );
+      case 'ubuntu_legacy':
+        return (
+          <div style={styles.instructions}>
+            <h3 style={styles.instructionsTitle}>Ubuntu Legacy Instructions</h3>
+            <ol style={styles.instructionsList}>
+              <li>Save configuration to: <code>/etc/network/interfaces</code></li>
+              <li>Restart networking: <code>systemctl restart networking</code></li>
+              <li>Install bridge utils: <code>sudo apt install bridge-utils</code></li>
+            </ol>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
   return (
     <div style={styles.container}>
       <h1 style={styles.title}>KVM Bridge Configuration Generator</h1>
@@ -135,6 +209,18 @@ ${dnsYaml}
           <option value="ubuntu_legacy">Ubuntu (Legacy / ifupdown)</option>
           <option value="ubuntu_netplan">Ubuntu (Netplan)</option>
         </select>
+
+        {os === 'ubuntu_netplan' && (
+          <label style={styles.checkboxLabel}>
+            <input
+              type="checkbox"
+              checked={isHetzner}
+              onChange={(e) => setIsHetzner(e.target.checked)}
+              style={styles.checkbox}
+            />
+            Hetzner Server Configuration
+          </label>
+        )}
 
         <label>Interface Name:</label>
         <input type="text" value={interfaceName} onChange={(e) => setInterfaceName(e.target.value)} style={styles.input} />
@@ -153,6 +239,9 @@ ${dnsYaml}
 
         <button onClick={generateConfig} style={styles.button}>Generate Configuration</button>
       </div>
+
+      {/* INSTRUCTIONS */}
+      {getInstructions()}
 
       {/* CONFIG OUTPUT */}
       <div style={styles.configBox}>
@@ -186,10 +275,16 @@ const styles = {
   title: { textAlign: 'center', color: '#569cd6', marginBottom: '1.5rem' },
   form: { display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '1rem' },
   input: { padding: '0.5rem', borderRadius: '4px', border: '1px solid #3c3c3c', backgroundColor: '#252526', color: '#d4d4d4' },
+  checkboxLabel: { display: 'flex', alignItems: 'center', gap: '8px', margin: '10px 0' },
+  checkbox: { width: '16px', height: '16px' },
   configBox: { border: '1px solid #3c3c3c', borderRadius: '4px', marginTop: '1rem' },
   configHeader: { backgroundColor: '#252526', padding: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #3c3c3c' },
   filename: { color: '#9cdcfe' },
   editor: { backgroundColor: '#1e1e1e', padding: '1rem', whiteSpace: 'pre-wrap', minHeight: '200px', color: '#d4d4d4' },
   buttonGroup: { display: 'flex', gap: '0.5rem' },
-  button: { backgroundColor: '#007acc', color: 'white', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer' },
+  button: { backgroundColor: '#007acc', color: 'white', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', border: 'none' },
+  instructions: { backgroundColor: '#252526', padding: '1rem', borderRadius: '4px', margin: '1rem 0' },
+  instructionsTitle: { color: '#569cd6', marginTop: 0 },
+  instructionsList: { lineHeight: '1.6', margin: '0.5rem 0' },
+  note: { backgroundColor: '#3a3d41', padding: '0.5rem', borderRadius: '4px', margin: '0.5rem 0' }
 };
