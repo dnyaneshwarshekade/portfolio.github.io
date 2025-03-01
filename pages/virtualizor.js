@@ -120,12 +120,12 @@ iface viifbr0 inet static
   bridges:
     viifbr0:
       addresses:
-${addresses.map(a => `        ${a}`).join('\n')}
+      ${addresses.map(a => `        ${a}`).join('\n')}
+      interfaces: [${bridgeInterfaces}]
 ${routesAndGateway}${macYaml}
       nameservers:
         addresses:
-${dnsYaml}
-      interfaces: [${bridgeInterfaces}]`;
+${dnsYaml}`;
         break;
     }
 
