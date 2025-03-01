@@ -115,17 +115,17 @@ iface viifbr0 inet static
         const macYaml = macAddress ? `\n      macaddress: ${macAddress}` : '';
 
         config = `network:
-  version: 2
-  renderer: networkd${bondsSection}${ethernetsSection}
-  bridges:
-    viifbr0:
-      addresses:
+        version: 2
+        renderer: networkd${bondsSection}${ethernetsSection}
+        bridges:
+          viifbr0:
+            addresses:
       ${addresses.map(a => `        ${a}`).join('\n')}
-      interfaces: [${bridgeInterfaces}]
-${routesAndGateway}${macYaml}
-      nameservers:
-        addresses:
-${dnsYaml}`;
+            interfaces: [${bridgeInterfaces}]
+      ${routesAndGateway}${macYaml}
+            nameservers:
+              addresses:
+      ${dnsYaml}`;
         break;
     }
 
