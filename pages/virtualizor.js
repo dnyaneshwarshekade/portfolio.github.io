@@ -9,175 +9,187 @@ export default function Home() {
   const [dnsServers, setDnsServers] = useState('');
   const [generatedConfig, setGeneratedConfig] = useState('');
 
+  const netmaskToCIDR = (netmask) => {
+    const parts = netmask.split('.').map(Number);
+    if (parts.length !== 4) return '';
+    return parts.reduce((acc, part) => acc + part.toString(2).replace(/0/g, '').length, 0);
+  };
+
   const generateConfig = () => {
     let config = '';
+    const cidr = netmaskToCIDR(ipv4Netmask);
 
-    if (os === 'centos7') {
-      config = `DEVICE=${interfaceName}\nTYPE=Bridge\nBOOTPROTO=static\nIPADDR=${ipv4Address}\nNETMASK=${ipv4Netmask}\nGATEWAY=${ipv4Gateway}\nONBOOT=yes\nDNS1=${dnsServers}`;
-    } else if (os === 'ubuntu_netplan') {
-      config = `network:\n  version: 2\n  renderer: networkd\n  ethernets:\n    ${interfaceName}:\n      dhcp4: no\n  bridges:\n    viifbr0:\n      addresses: [${ipv4Address}/${ipv4Netmask}]\n      gateway4: ${ipv4Gateway}\n      nameservers:\n        addresses: [${dnsServers}]`;
+    switch (os) {
+      case 'centos7':
+        config = `# /etc/sysconfig/network-scripts/ifcfg-viifbr0
+DEVICE=viifbr0
+TYPE=Bridge
+BOOTPROTO=static
+IPADDR=${ipv4Address}
+NETMASK=${ipv4Netmask}
+GATEWAY=${ipv4Gateway}
+ONBOOT=yes
+DNS1=${dnsServers}
+
+# /etc/sysconfig/network-scripts/ifcfg-${interfaceName}
+DEVICE=${interfaceName}
+BRIDGE=viifbr0
+ONBOOT=yes`;
+        break;
+
+      case 'almalinux8':
+        config = `nmcli connection add type bridge con-name viifbr0 ifname viifbr0
+nmcli connection modify viifbr0 bridge.stp no
+nmcli connection modify viifbr0 ipv4.addresses ${ipv4Address}/${cidr} ipv4.gateway ${ipv4Gateway} ipv4.dns ${dnsServers.replace(/,/g, ' ')} ipv4.method manual
+nmcli connection modify ${interfaceName} master viifbr0
+nmcli connection modify viifbr0 connection.autoconnect-slaves 1
+nmcli connection up viifbr0
+nmcli connection up ${interfaceName}`;
+        break;
+
+      case 'ubuntu_legacy':
+        config = `auto viifbr0
+iface viifbr0 inet static
+    address ${ipv4Address}
+    netmask ${ipv4Netmask}
+    gateway ${ipv4Gateway}
+    dns-nameservers ${dnsServers}
+    bridge_ports ${interfaceName}
+    bridge_stp off
+    bridge_fd 0
+    bridge_maxwait 0`;
+        break;
+
+      case 'ubuntu_netplan':
+        const dnsYaml = dnsServers
+          .split(',')
+          .map((dns) => `        - ${dns}`)
+          .join('\n');
+        config = `network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ${interfaceName}:
+      dhcp4: no
+  bridges:
+    viifbr0:
+      addresses:
+        - ${ipv4Address}/${cidr}
+      gateway4: ${ipv4Gateway}
+      nameservers:
+        addresses:
+${dnsYaml}
+      interfaces: [${interfaceName}]`;
+        break;
     }
 
     setGeneratedConfig(config);
   };
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(generatedConfig);
-    alert('Configuration copied to clipboard!');
+    if (generatedConfig) {
+      navigator.clipboard.writeText(generatedConfig);
+      alert('Configuration copied to clipboard!');
+    }
+  };
+
+  const downloadConfig = () => {
+    if (!generatedConfig) return;
+    let filename = 'network-config';
+    switch (os) {
+      case 'centos7':
+        filename = 'ifcfg-viifbr0';
+        break;
+      case 'almalinux8':
+        filename = 'bridge-setup.sh';
+        break;
+      case 'ubuntu_legacy':
+        filename = 'interfaces';
+        break;
+      case 'ubuntu_netplan':
+        filename = '01-netcfg.yaml';
+        break;
+    }
+
+    const blob = new Blob([generatedConfig], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (
     <div style={styles.container}>
       <h1 style={styles.title}>KVM Bridge Configuration Generator</h1>
-      <form style={styles.form}>
-        <div style={styles.formGroup}>
-          <label htmlFor="os">Select Operating System:</label>
-          <select
-            id="os"
-            value={os}
-            onChange={(e) => setOs(e.target.value)}
-            style={styles.input}
-          >
-            <option value="centos7">CentOS 7 (Without NetworkManager)</option>
-            <option value="almalinux8">AlmaLinux 8.x / 9.x</option>
-            <option value="ubuntu_legacy">Ubuntu (Legacy /etc/network/interfaces)</option>
-            <option value="ubuntu_netplan">Ubuntu 18.04 or higher (Netplan)</option>
-          </select>
-        </div>
 
-        <div style={styles.formGroup}>
-          <label htmlFor="interface">Network Interface (e.g., eth0, ens3):</label>
-          <input
-            type="text"
-            id="interface"
-            value={interfaceName}
-            onChange={(e) => setInterfaceName(e.target.value)}
-            style={styles.input}
-            required
-          />
-        </div>
+      {/* FORM INPUTS */}
+      <div style={styles.form}>
+        <label>OS Type:</label>
+        <select value={os} onChange={(e) => setOs(e.target.value)} style={styles.input}>
+          <option value="centos7">CentOS 7</option>
+          <option value="almalinux8">AlmaLinux 8</option>
+          <option value="ubuntu_legacy">Ubuntu (Legacy / ifupdown)</option>
+          <option value="ubuntu_netplan">Ubuntu (Netplan)</option>
+        </select>
 
-        <div style={styles.formGroup}>
-          <label htmlFor="ipv4_address">IPv4 Address:</label>
-          <input
-            type="text"
-            id="ipv4_address"
-            value={ipv4Address}
-            onChange={(e) => setIpv4Address(e.target.value)}
-            style={styles.input}
-            required
-          />
-        </div>
+        <label>Interface Name:</label>
+        <input type="text" value={interfaceName} onChange={(e) => setInterfaceName(e.target.value)} style={styles.input} />
 
-        <div style={styles.formGroup}>
-          <label htmlFor="ipv4_netmask">IPv4 Netmask:</label>
-          <input
-            type="text"
-            id="ipv4_netmask"
-            value={ipv4Netmask}
-            onChange={(e) => setIpv4Netmask(e.target.value)}
-            style={styles.input}
-            required
-          />
-        </div>
+        <label>IPv4 Address:</label>
+        <input type="text" value={ipv4Address} onChange={(e) => setIpv4Address(e.target.value)} style={styles.input} />
 
-        <div style={styles.formGroup}>
-          <label htmlFor="ipv4_gateway">IPv4 Gateway:</label>
-          <input
-            type="text"
-            id="ipv4_gateway"
-            value={ipv4Gateway}
-            onChange={(e) => setIpv4Gateway(e.target.value)}
-            style={styles.input}
-            required
-          />
-        </div>
+        <label>IPv4 Netmask:</label>
+        <input type="text" value={ipv4Netmask} onChange={(e) => setIpv4Netmask(e.target.value)} style={styles.input} />
 
-        <div style={styles.formGroup}>
-          <label htmlFor="dns">DNS Servers (Comma-separated):</label>
-          <input
-            type="text"
-            id="dns"
-            value={dnsServers}
-            onChange={(e) => setDnsServers(e.target.value)}
-            style={styles.input}
-            required
-          />
-        </div>
+        <label>IPv4 Gateway:</label>
+        <input type="text" value={ipv4Gateway} onChange={(e) => setIpv4Gateway(e.target.value)} style={styles.input} />
 
-        <button
-          type="button"
-          onClick={generateConfig}
-          style={styles.button}
-        >
-          Generate Config
-        </button>
-      </form>
+        <label>DNS Servers (comma-separated):</label>
+        <input type="text" value={dnsServers} onChange={(e) => setDnsServers(e.target.value)} style={styles.input} />
 
-      <div style={styles.formGroup}>
-        <label htmlFor="output">Generated Configuration:</label>
-        <textarea
-          id="output"
-          value={generatedConfig}
-          readOnly
-          style={{ ...styles.input, height: '150px' }}
-        />
+        <button onClick={generateConfig} style={styles.button}>Generate Configuration</button>
       </div>
 
-      <button
-        type="button"
-        onClick={copyToClipboard}
-        style={styles.button}
-      >
-        Copy to Clipboard
-      </button>
+      {/* CONFIG OUTPUT */}
+      <div style={styles.configBox}>
+        <div style={styles.configHeader}>
+          <span style={styles.filename}>
+            {os === 'ubuntu_netplan'
+              ? '01-netcfg.yaml'
+              : os === 'almalinux8'
+              ? 'bridge-commands.sh'
+              : os === 'ubuntu_legacy'
+              ? 'interfaces'
+              : 'ifcfg-viifbr0'}
+          </span>
+          <div style={styles.buttonGroup}>
+            <button onClick={copyToClipboard} style={styles.button}>
+              Copy
+            </button>
+            <button onClick={downloadConfig} style={styles.button}>
+              Download
+            </button>
+          </div>
+        </div>
+        <pre style={styles.editor}>{generatedConfig}</pre>
+      </div>
     </div>
   );
 }
 
 const styles = {
-    container: {
-      maxWidth: '800px',
-      margin: '50px auto',
-      padding: '20px',
-      background: '#2d2d2d',
-      borderRadius: '8px',
-      boxShadow: '0 0 10px rgba(0, 0, 0, 0.3)',
-      color: '#e0e0e0',
-    },
-    title: {
-      textAlign: 'center',
-      color: '#f0f0f0',
-      marginBottom: '30px',
-    },
-    form: {
-      marginBottom: '20px',
-    },
-    formGroup: {
-      marginBottom: '15px',
-    },
-    input: {
-      width: '100%',
-      padding: '8px',
-      boxSizing: 'border-box',
-      border: '1px solid #444',
-      borderRadius: '4px',
-      background: '#1a1a1a',
-      color: '#e0e0e0',
-      fontSize: '14px',
-    },
-    button: {
-      display: 'inline-block',
-      padding: '10px 20px',
-      background: '#007bff',
-      color: '#fff',
-      border: 'none',
-      borderRadius: '4px',
-      cursor: 'pointer',
-      transition: 'background 0.3s ease',
-      margin: '5px',
-      '&:hover': {
-        background: '#0056b3',
-      },
-    },
-  };
+  container: { maxWidth: '800px', margin: '2rem auto', padding: '1rem', backgroundColor: '#1e1e1e', borderRadius: '4px', color: '#d4d4d4', fontFamily: 'monospace' },
+  title: { textAlign: 'center', color: '#569cd6', marginBottom: '1.5rem' },
+  form: { display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '1rem' },
+  input: { padding: '0.5rem', borderRadius: '4px', border: '1px solid #3c3c3c', backgroundColor: '#252526', color: '#d4d4d4' },
+  configBox: { border: '1px solid #3c3c3c', borderRadius: '4px', marginTop: '1rem' },
+  configHeader: { backgroundColor: '#252526', padding: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #3c3c3c' },
+  filename: { color: '#9cdcfe' },
+  editor: { backgroundColor: '#1e1e1e', padding: '1rem', whiteSpace: 'pre-wrap', minHeight: '200px', color: '#d4d4d4' },
+  buttonGroup: { display: 'flex', gap: '0.5rem' },
+  button: { backgroundColor: '#007acc', color: 'white', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer' },
+};
