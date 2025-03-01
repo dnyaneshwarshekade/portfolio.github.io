@@ -1,14 +1,19 @@
 import { useState } from 'react';
 
-export default function Home() {
+export default function NetworkConfigGenerator() {
   const [os, setOs] = useState('centos7');
   const [interfaceName, setInterfaceName] = useState('eth0');
   const [ipv4Address, setIpv4Address] = useState('');
   const [ipv4Netmask, setIpv4Netmask] = useState('');
   const [ipv4Gateway, setIpv4Gateway] = useState('');
+  const [ipv6Address, setIpv6Address] = useState('');
+  const [ipv6Gateway, setIpv6Gateway] = useState('');
   const [dnsServers, setDnsServers] = useState('');
+  const [macAddress, setMacAddress] = useState('');
   const [generatedConfig, setGeneratedConfig] = useState('');
   const [isHetzner, setIsHetzner] = useState(false);
+  const [useBond, setUseBond] = useState(false);
+  const [bondInterfaces, setBondInterfaces] = useState('');
 
   const netmaskToCIDR = (netmask) => {
     const parts = netmask.split('.').map(Number);
@@ -66,30 +71,61 @@ iface viifbr0 inet static
           .split(',')
           .map((dns) => `        - ${dns}`)
           .join('\n');
+
+        const addresses = [];
+        if (ipv4Address && cidr) addresses.push(`- ${ipv4Address}/${cidr}`);
+        if (ipv6Address) addresses.push(`- "${ipv6Address}"`);
+
+        let bondsSection = '';
+        let ethernetsSection = '';
+        let bridgeInterfaces = interfaceName;
         
+        if (useBond && bondInterfaces) {
+          const bondIfaces = bondInterfaces.split(',').map(i => i.trim());
+          bondsSection = `
+    bonds:
+        bond0:
+            interfaces: [${bondIfaces.join(', ')}]
+            parameters:
+                lacp-rate: fast
+                mode: 802.3ad
+                transmit-hash-policy: layer2`;
+          
+          ethernetsSection = `
+  ethernets:
+    ${bondIfaces.map(iface => `${iface}: {}`).join('\n    ')}`;
+          
+          bridgeInterfaces = 'bond0';
+        } else {
+          ethernetsSection = `
+  ethernets:
+    ${interfaceName}:
+      dhcp4: no`;
+        }
+
         const routesAndGateway = isHetzner 
           ? `      routes:
         - on-link: true
           to: 0.0.0.0/0
           via: ${ipv4Gateway}
       gateway6: fe80::1`
-          : `      gateway4: ${ipv4Gateway}`;
+          : `      gateway4: ${ipv4Gateway}
+      ${ipv6Gateway ? `gateway6: "${ipv6Gateway}"` : ''}`;
+
+        const macYaml = macAddress ? `\n      macaddress: ${macAddress}` : '';
 
         config = `network:
   version: 2
-  renderer: networkd
-  ethernets:
-    ${interfaceName}:
-      dhcp4: no
+  renderer: networkd${bondsSection}${ethernetsSection}
   bridges:
     viifbr0:
       addresses:
-        - ${ipv4Address}/${cidr}
-${routesAndGateway}
+${addresses.map(a => `        ${a}`).join('\n')}
+${routesAndGateway}${macYaml}
       nameservers:
         addresses:
 ${dnsYaml}
-      interfaces: [${interfaceName}]`;
+      interfaces: [${bridgeInterfaces}]`;
         break;
     }
 
@@ -107,18 +143,10 @@ ${dnsYaml}
     if (!generatedConfig) return;
     let filename = 'network-config';
     switch (os) {
-      case 'centos7':
-        filename = 'ifcfg-viifbr0';
-        break;
-      case 'almalinux8':
-        filename = 'bridge-setup.sh';
-        break;
-      case 'ubuntu_legacy':
-        filename = 'interfaces';
-        break;
-      case 'ubuntu_netplan':
-        filename = '01-netcfg.yaml';
-        break;
+      case 'centos7': filename = 'ifcfg-viifbr0'; break;
+      case 'almalinux8': filename = 'bridge-setup.sh'; break;
+      case 'ubuntu_legacy': filename = 'interfaces'; break;
+      case 'ubuntu_netplan': filename = '01-netcfg.yaml'; break;
     }
 
     const blob = new Blob([generatedConfig], { type: 'text/plain' });
@@ -142,16 +170,9 @@ ${dnsYaml}
               <li>Save configuration to: <code>/etc/netplan/01-netcfg.yaml</code></li>
               <li>Apply configuration: <code>sudo netplan apply</code></li>
               <li>Install required package: <code>sudo apt install bridge-utils</code></li>
-              {isHetzner && (
-                <li style={styles.note}>
-                  <strong>Hetzner Note:</strong> IPv4 gateway is configured via static routes.
-                  IPv6 gateway is set to link-local address (fe80::1).
-                </li>
-              )}
-              <li style={styles.note}>
-                <strong>Important:</strong> Replace MAC addresses and adjust IPv6 settings
-                according to your server's actual configuration.
-              </li>
+              {isHetzner && <li>Hetzner: IPv4 gateway configured via static routes</li>}
+              {useBond && <li>Bond configuration requires LACP-enabled switch</li>}
+              <li style={styles.note}>Replace all placeholder values (MAC, IPs, Gateways) with actual values</li>
             </ol>
           </div>
         );
@@ -160,13 +181,8 @@ ${dnsYaml}
           <div style={styles.instructions}>
             <h3 style={styles.instructionsTitle}>CentOS 7 Instructions</h3>
             <ol style={styles.instructionsList}>
-              <li>Save configurations to:
-                <ul>
-                  <li><code>/etc/sysconfig/network-scripts/ifcfg-viifbr0</code></li>
-                  <li><code>/etc/sysconfig/network-scripts/ifcfg-{interfaceName}</code></li>
-                </ul>
-              </li>
-              <li>Restart network service: <code>systemctl restart network</code></li>
+              <li>Save files in <code>/etc/sysconfig/network-scripts/</code></li>
+              <li>Restart network: <code>systemctl restart network</code></li>
             </ol>
           </div>
         );
@@ -175,8 +191,8 @@ ${dnsYaml}
           <div style={styles.instructions}>
             <h3 style={styles.instructionsTitle}>AlmaLinux 8 Instructions</h3>
             <ol style={styles.instructionsList}>
-              <li>Run the generated commands as root user</li>
-              <li>Verify connection: <code>nmcli connection show</code></li>
+              <li>Run commands as root user</li>
+              <li>Verify: <code>nmcli connection show</code></li>
             </ol>
           </div>
         );
@@ -185,75 +201,145 @@ ${dnsYaml}
           <div style={styles.instructions}>
             <h3 style={styles.instructionsTitle}>Ubuntu Legacy Instructions</h3>
             <ol style={styles.instructionsList}>
-              <li>Save configuration to: <code>/etc/network/interfaces</code></li>
+              <li>Save to <code>/etc/network/interfaces</code></li>
               <li>Restart networking: <code>systemctl restart networking</code></li>
-              <li>Install bridge utils: <code>sudo apt install bridge-utils</code></li>
             </ol>
           </div>
         );
-      default:
-        return null;
+      default: return null;
     }
   };
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>KVM Bridge Configuration Generator</h1>
+      <h1 style={styles.title}>Network Bridge Config Generator</h1>
 
-      {/* FORM INPUTS */}
       <div style={styles.form}>
         <label>OS Type:</label>
         <select value={os} onChange={(e) => setOs(e.target.value)} style={styles.input}>
           <option value="centos7">CentOS 7</option>
           <option value="almalinux8">AlmaLinux 8</option>
-          <option value="ubuntu_legacy">Ubuntu (Legacy / ifupdown)</option>
-          <option value="ubuntu_netplan">Ubuntu (Netplan)</option>
+          <option value="ubuntu_legacy">Ubuntu Legacy</option>
+          <option value="ubuntu_netplan">Ubuntu Netplan</option>
         </select>
 
         {os === 'ubuntu_netplan' && (
-          <label style={styles.checkboxLabel}>
+          <>
+            <label style={styles.checkboxLabel}>
+              <input
+                type="checkbox"
+                checked={isHetzner}
+                onChange={(e) => setIsHetzner(e.target.checked)}
+                style={styles.checkbox}
+              />
+              Hetzner Server
+            </label>
+
+            <label style={styles.checkboxLabel}>
+              <input
+                type="checkbox"
+                checked={useBond}
+                onChange={(e) => setUseBond(e.target.checked)}
+                style={styles.checkbox}
+              />
+              Use Bond Network
+            </label>
+
+            {useBond && (
+              <>
+                <label>Bond Interfaces (comma-separated):</label>
+                <input
+                  type="text"
+                  value={bondInterfaces}
+                  onChange={(e) => setBondInterfaces(e.target.value)}
+                  placeholder="eth0,eth1"
+                  style={styles.input}
+                />
+              </>
+            )}
+
+            <label>IPv6 Address:</label>
             <input
-              type="checkbox"
-              checked={isHetzner}
-              onChange={(e) => setIsHetzner(e.target.checked)}
-              style={styles.checkbox}
+              type="text"
+              value={ipv6Address}
+              onChange={(e) => setIpv6Address(e.target.value)}
+              placeholder="2001:db8::1/64"
+              style={styles.input}
             />
-            Hetzner Server Configuration
-          </label>
+
+            <label>IPv6 Gateway:</label>
+            <input
+              type="text"
+              value={ipv6Gateway}
+              onChange={(e) => setIpv6Gateway(e.target.value)}
+              placeholder="2001:db8::ffff"
+              style={styles.input}
+            />
+
+            <label>MAC Address:</label>
+            <input
+              type="text"
+              value={macAddress}
+              onChange={(e) => setMacAddress(e.target.value)}
+              placeholder="00:16:3e:7f:ae:93"
+              style={styles.input}
+            />
+          </>
         )}
 
-        <label>Interface Name:</label>
-        <input type="text" value={interfaceName} onChange={(e) => setInterfaceName(e.target.value)} style={styles.input} />
+        <label>Network Interface:</label>
+        <input
+          type="text"
+          value={interfaceName}
+          onChange={(e) => setInterfaceName(e.target.value)}
+          style={styles.input}
+        />
 
         <label>IPv4 Address:</label>
-        <input type="text" value={ipv4Address} onChange={(e) => setIpv4Address(e.target.value)} style={styles.input} />
+        <input
+          type="text"
+          value={ipv4Address}
+          onChange={(e) => setIpv4Address(e.target.value)}
+          style={styles.input}
+        />
 
         <label>IPv4 Netmask:</label>
-        <input type="text" value={ipv4Netmask} onChange={(e) => setIpv4Netmask(e.target.value)} style={styles.input} />
+        <input
+          type="text"
+          value={ipv4Netmask}
+          onChange={(e) => setIpv4Netmask(e.target.value)}
+          style={styles.input}
+        />
 
         <label>IPv4 Gateway:</label>
-        <input type="text" value={ipv4Gateway} onChange={(e) => setIpv4Gateway(e.target.value)} style={styles.input} />
+        <input
+          type="text"
+          value={ipv4Gateway}
+          onChange={(e) => setIpv4Gateway(e.target.value)}
+          style={styles.input}
+        />
 
         <label>DNS Servers (comma-separated):</label>
-        <input type="text" value={dnsServers} onChange={(e) => setDnsServers(e.target.value)} style={styles.input} />
+        <input
+          type="text"
+          value={dnsServers}
+          onChange={(e) => setDnsServers(e.target.value)}
+          style={styles.input}
+        />
 
-        <button onClick={generateConfig} style={styles.button}>Generate Configuration</button>
+        <button onClick={generateConfig} style={styles.button}>
+          Generate Configuration
+        </button>
       </div>
 
-      {/* INSTRUCTIONS */}
       {getInstructions()}
 
-      {/* CONFIG OUTPUT */}
       <div style={styles.configBox}>
         <div style={styles.configHeader}>
           <span style={styles.filename}>
-            {os === 'ubuntu_netplan'
-              ? '01-netcfg.yaml'
-              : os === 'almalinux8'
-              ? 'bridge-commands.sh'
-              : os === 'ubuntu_legacy'
-              ? 'interfaces'
-              : 'ifcfg-viifbr0'}
+            {os === 'ubuntu_netplan' ? '01-netcfg.yaml' :
+             os === 'almalinux8' ? 'bridge-commands.sh' :
+             os === 'ubuntu_legacy' ? 'interfaces' : 'ifcfg-viifbr0'}
           </span>
           <div style={styles.buttonGroup}>
             <button onClick={copyToClipboard} style={styles.button}>
@@ -271,20 +357,96 @@ ${dnsYaml}
 }
 
 const styles = {
-  container: { maxWidth: '800px', margin: '2rem auto', padding: '1rem', backgroundColor: '#1e1e1e', borderRadius: '4px', color: '#d4d4d4', fontFamily: 'monospace' },
-  title: { textAlign: 'center', color: '#569cd6', marginBottom: '1.5rem' },
-  form: { display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '1rem' },
-  input: { padding: '0.5rem', borderRadius: '4px', border: '1px solid #3c3c3c', backgroundColor: '#252526', color: '#d4d4d4' },
-  checkboxLabel: { display: 'flex', alignItems: 'center', gap: '8px', margin: '10px 0' },
-  checkbox: { width: '16px', height: '16px' },
-  configBox: { border: '1px solid #3c3c3c', borderRadius: '4px', marginTop: '1rem' },
-  configHeader: { backgroundColor: '#252526', padding: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #3c3c3c' },
-  filename: { color: '#9cdcfe' },
-  editor: { backgroundColor: '#1e1e1e', padding: '1rem', whiteSpace: 'pre-wrap', minHeight: '200px', color: '#d4d4d4' },
-  buttonGroup: { display: 'flex', gap: '0.5rem' },
-  button: { backgroundColor: '#007acc', color: 'white', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', border: 'none' },
-  instructions: { backgroundColor: '#252526', padding: '1rem', borderRadius: '4px', margin: '1rem 0' },
-  instructionsTitle: { color: '#569cd6', marginTop: 0 },
-  instructionsList: { lineHeight: '1.6', margin: '0.5rem 0' },
-  note: { backgroundColor: '#3a3d41', padding: '0.5rem', borderRadius: '4px', margin: '0.5rem 0' }
+  container: { 
+    maxWidth: '800px', 
+    margin: '2rem auto', 
+    padding: '1rem', 
+    backgroundColor: '#1e1e1e', 
+    borderRadius: '4px', 
+    color: '#d4d4d4', 
+    fontFamily: 'monospace' 
+  },
+  title: { 
+    textAlign: 'center', 
+    color: '#569cd6', 
+    marginBottom: '1.5rem' 
+  },
+  form: { 
+    display: 'flex', 
+    flexDirection: 'column', 
+    gap: '10px', 
+    marginBottom: '1rem' 
+  },
+  input: { 
+    padding: '0.5rem', 
+    borderRadius: '4px', 
+    border: '1px solid #3c3c3c', 
+    backgroundColor: '#252526', 
+    color: '#d4d4d4' 
+  },
+  checkboxLabel: { 
+    display: 'flex', 
+    alignItems: 'center', 
+    gap: '8px', 
+    margin: '10px 0' 
+  },
+  checkbox: { 
+    width: '16px', 
+    height: '16px' 
+  },
+  configBox: { 
+    border: '1px solid #3c3c3c', 
+    borderRadius: '4px', 
+    marginTop: '1rem' 
+  },
+  configHeader: { 
+    backgroundColor: '#252526', 
+    padding: '0.5rem', 
+    display: 'flex', 
+    justifyContent: 'space-between', 
+    alignItems: 'center', 
+    borderBottom: '1px solid #3c3c3c' 
+  },
+  filename: { 
+    color: '#9cdcfe' 
+  },
+  editor: { 
+    backgroundColor: '#1e1e1e', 
+    padding: '1rem', 
+    whiteSpace: 'pre-wrap', 
+    minHeight: '200px', 
+    color: '#d4d4d4' 
+  },
+  buttonGroup: { 
+    display: 'flex', 
+    gap: '0.5rem' 
+  },
+  button: { 
+    backgroundColor: '#007acc', 
+    color: 'white', 
+    padding: '0.5rem 1rem', 
+    borderRadius: '4px', 
+    cursor: 'pointer', 
+    border: 'none' 
+  },
+  instructions: { 
+    backgroundColor: '#252526', 
+    padding: '1rem', 
+    borderRadius: '4px', 
+    margin: '1rem 0' 
+  },
+  instructionsTitle: { 
+    color: '#569cd6', 
+    marginTop: 0 
+  },
+  instructionsList: { 
+    lineHeight: '1.6', 
+    margin: '0.5rem 0' 
+  },
+  note: { 
+    backgroundColor: '#3a3d41', 
+    padding: '0.5rem', 
+    borderRadius: '4px', 
+    margin: '0.5rem 0' 
+  }
 };
