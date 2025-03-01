@@ -10,7 +10,9 @@
     "@next/next/no-img-element": "off",
 
     // simple-import-sort
+    "simple-import-sort/imports": "off",
     "simple-import-sort/imports": "error",
     "simple-import-sort/exports": "error"
+
   }
 }

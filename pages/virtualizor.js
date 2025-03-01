@@ -5,40 +5,53 @@ import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGener
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator"; // Internal components
 
 export default function SupportPage() {
-  const [selectedTool, setSelectedTool] = useState(null);
+  const [selectedTool, setSelectedTool] = useState("network");
 
   const tools = [
-    { id: "network", name: "Network Config Generator", icon: <Network size={24} />, component: <NetworkConfigGenerator /> },
-    { id: "settings", name: "Virtualizor Installation Commands", icon: <Settings size={24} />, component: <VirtualizorCommandGenerator /> },
-    { id: "logs", name: "View Logs", icon: <FileText size={24} />, component: <p className="text-gray-400">Logs will be displayed here.</p> }
+    { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
+    { id: "settings", name: "Virtualizor Commands", icon: <Settings size={20} />, component: <VirtualizorCommandGenerator /> },
+    { id: "logs", name: "View Logs", icon: <FileText size={20} />, component: <p className="text-gray-400">Logs will be displayed here.</p> }
   ];
 
   return (
     <div className="container mx-auto p-8">
       <h1 className="text-2xl text-blue-400 text-center">Support Dashboard</h1>
-      <p className="text-gray-300 text-center mb-6">
+      <p className="text-gray-300 text-center mb-8">
         Select a tool to manage your server configurations.
       </p>
 
-      {/* Dashboard Grid */}
-      <div className="grid grid-cols-3 gap-6">
-        {tools.map((tool) => (
-          <div
-            key={tool.id}
-            onClick={() => setSelectedTool(tool.id)}
-            className={`bg-gray-800 transition cursor-pointer p-6 rounded-xl text-center flex flex-col items-center ${
-              selectedTool === tool.id ? "bg-gray-700" : "hover:bg-gray-700"
-            }`}
-          >
-            <div className="bg-gray-900 p-4 rounded-full">{tool.icon}</div>
-            <span className="text-white mt-2">{tool.name}</span>
-            
-            {/* Show the component inside the box when selected */}
-            {selectedTool === tool.id && (
-              <div className="mt-4 w-full">{tool.component}</div>
-            )}
+      {/* Tool Selection Sidebar */}
+      <div className="flex flex-col md:flex-row gap-8">
+        {/* Sidebar */}
+        <div className="w-full md:w-64 bg-gray-800 rounded-lg p-4">
+          <h2 className="text-lg text-white font-semibold mb-4">Tools</h2>
+          <ul className="space-y-2">
+            {tools.map((tool) => (
+              <li
+                key={tool.id}
+                onClick={() => setSelectedTool(tool.id)}
+                className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition ${
+                  selectedTool === tool.id
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-300 hover:bg-gray-700"
+                }`}
+              >
+                {tool.icon}
+                <span>{tool.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Main Content */}
+        <div className="flex-1 bg-gray-800 rounded-lg p-6">
+          <h2 className="text-xl text-white font-semibold mb-6">
+            {tools.find((tool) => tool.id === selectedTool)?.name}
+          </h2>
+          <div className="w-full">
+            {tools.find((tool) => tool.id === selectedTool)?.component}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );
