@@ -95,17 +95,17 @@ const VirtualizorCommandGenerator = () => {
           </label>
         )}
 
-        <label>LVM Volume Group (lvg):</label>
-        <input type="text" value={lvg} onChange={(e) => setLvg(e.target.value)} placeholder="vg" style={styles.input} />
+        {/* <label>LVM Volume Group (lvg):</label>
+        <input type="text" value={lvg} onChange={(e) => setLvg(e.target.value)} placeholder="vg" style={styles.input} /> */}
 
-        <label>Network Interface (interface):</label>
-        <input
+        {/* <label>Network Interface (interface):</label>
+        <input 
           type="text"
           value={interfaceName}
           onChange={(e) => setInterfaceName(e.target.value)}
           placeholder="eth0"
           style={styles.input}
-        />
+        /> */}
 
         <label>License Key (license):</label>
         <input type="text" value={license} onChange={(e) => setLicense(e.target.value)} placeholder="Enter license key" style={styles.input} />
