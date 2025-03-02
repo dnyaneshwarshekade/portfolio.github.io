@@ -70,6 +70,19 @@ export default function SupportPage() {
           </div>
         </div>
       </div>
+
+      {/* Footer */}
+      <footer className="mt-8 text-center text-sm text-gray-400">
+        Designed and developed by {" "}
+        <a
+          href="https://dnyaneshwarshekade.github.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-400 hover:underline"
+        >
+          dnyaneshwarshekade.github.io
+        </a>
+      </footer>
     </div>
   );
 }
