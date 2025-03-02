@@ -46,7 +46,7 @@ ONBOOT=yes`;
       case 'almalinux8':
         config = `nmcli connection add type bridge con-name viifbr0 ifname viifbr0
 nmcli connection modify viifbr0 bridge.stp no
-nmcli connection modify viifbr0 ipv4.addresses ${ipv4Address}/${cidr} ipv4.gateway ${ipv4Gateway} ipv4.dns ${dnsServers.replace(/,/g, ' ')} ipv4.method manual
+nmcli connection modify viifbr0 ipv4.addresses '${ipv4Address}/${cidr}' ipv4.gateway '${ipv4Gateway}' ipv4.dns '${dnsServers.replace(/,/g, ' ')}' ipv4.method manual
 nmcli connection modify ${interfaceName} master viifbr0
 nmcli connection modify viifbr0 connection.autoconnect-slaves 1
 nmcli connection up viifbr0
