@@ -4,6 +4,7 @@ import { Settings, Network, FileText } from "lucide-react"; // Third-party libra
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator"; // Internal components
 import TicketReplyStore  from "../components/virtualizor/TicketReplyStore";
+import IPLookup from "../components/virtualizor/IpLookup";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
@@ -12,6 +13,8 @@ export default function SupportPage() {
     { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
     { id: "settings", name: "Virtualizor Installtion Commands Generator", icon: <Settings size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "Replies", name: "common Ticket Replies", icon: <FileText size={20} />, component: <TicketReplyStore /> },
+    { id: "iplookup", name: "IP Lookup", icon: <Network size={20} />, component: <IPLookup /> },
+    
   ];
 
   return (
