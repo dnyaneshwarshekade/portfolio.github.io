@@ -5,7 +5,6 @@ import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGener
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator"; // Internal components
 import TicketReplyStore  from "../components/virtualizor/TicketReplyStore";
 import IPLookup from "../components/virtualizor/IpLookup";
-
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
 
