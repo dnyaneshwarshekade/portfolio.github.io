@@ -122,8 +122,14 @@ const IPLookup = () => {
             <DetailItem label="City" value={ipDetails.city} />
             <DetailItem label="Region" value={ipDetails.region} />
             <DetailItem label="Country" value={ipDetails.country_name} />
+            <DetailItem label="ISP" value={ipDetails.org} />
+            <DetailItem label="ASN" value={ipDetails.asn} />
+            <DetailItem label="Reverse DNS" value={ipDetails.reverse} />
             <DetailItem label="Latitude" value={ipDetails.latitude} />
             <DetailItem label="Longitude" value={ipDetails.longitude} />
+            <DetailItem label="Timezone" value={ipDetails.timezone} />
+            <DetailItem label="Currency" value={ipDetails.currency} />
+            <DetailItem label="Country Code" value={ipDetails.country_code} />
           </div>
           <MapComponent
             latitude={ipDetails.latitude}
