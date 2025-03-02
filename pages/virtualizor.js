@@ -18,7 +18,7 @@ export default function SupportPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-8">
-      <h1 className="text-2xl text-blue-400 text-center">Support Dashboard</h1>
+      <h1 className="text-2xl text-blue-400 text-center">Virtualizor Support Dashboard</h1>
       <p className="text-gray-300 text-center mb-6 sm:mb-8">
         Select a tool to manage your server configurations.
       </p>
