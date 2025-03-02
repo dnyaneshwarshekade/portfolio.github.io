@@ -1,0 +1,103 @@
+import { useState, useEffect } from 'react';
+import { ClipboardIcon } from '@heroicons/react/24/outline';
+
+const TicketManager = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const [tickets, setTickets] = useState([]);
+  const [selectedTicket, setSelectedTicket] = useState(null);
+
+  useEffect(() => {
+    const loadTickets = async () => {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      const response = await import('./tickets.json');
+      setTickets(response.default);
+      setIsLoading(false);
+    };
+    loadTickets();
+  }, []);
+
+  const filteredTickets = tickets.filter(ticket => {
+    const query = searchQuery.toLowerCase();
+    return (
+      ticket.id.toLowerCase().includes(query) ||
+      ticket.subject.toLowerCase().includes(query) ||
+      ticket.body.toLowerCase().includes(query)
+    );
+  });
+
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text);
+    alert('Copied to clipboard!');
+  };
+
+  return (
+    <div className="p-4 max-w-6xl mx-auto text-white bg-gray-900 min-h-screen">
+      <h1 className="text-2xl font-bold mb-6">Ticket Manager</h1>
+      
+      <div className="mb-6">
+        <input
+          type="text"
+          placeholder="Search tickets by ID, subject, or content..."
+          className="w-full p-2 border rounded bg-gray-800 text-white placeholder-gray-400 border-gray-700"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {isLoading ? (
+          [...Array(6)].map((_, i) => (
+            <div key={i} className="animate-pulse bg-gray-700 rounded p-4">
+              <div className="h-4 bg-gray-600 rounded w-1/3 mb-2"></div>
+              <div className="h-3 bg-gray-600 rounded w-2/3"></div>
+            </div>
+          ))
+        ) : (
+          filteredTickets.map(ticket => (
+            <div
+              key={ticket.id}
+              className="border border-gray-700 rounded p-4 bg-gray-800 hover:bg-gray-700 cursor-pointer relative"
+              onClick={() => setSelectedTicket(ticket)}
+            >
+              <div className="font-medium">{ticket.subject}</div>
+              <div className="text-sm text-gray-400 line-clamp-2 mb-2">{ticket.body}</div>
+              <button
+                className="absolute top-2 right-2 p-1 bg-gray-700 hover:bg-gray-600 rounded"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  copyToClipboard(ticket.body);
+                }}
+              >
+                <ClipboardIcon className="h-5 w-5 text-white" />
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+
+      {selectedTicket && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+          <div className="bg-gray-800 text-white rounded-lg p-6 max-w-2xl w-full border border-gray-700 relative">
+            <h2 className="text-xl font-bold mb-4">{selectedTicket.subject}</h2>
+            <p className="whitespace-pre-wrap mb-4">{selectedTicket.body}</p>
+            <button
+              className="absolute top-2 right-2 p-1 bg-gray-700 hover:bg-gray-600 rounded"
+              onClick={() => copyToClipboard(selectedTicket.body)}
+            >
+              <ClipboardIcon className="h-6 w-6 text-white" />
+            </button>
+            <button
+              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mt-4"
+              onClick={() => setSelectedTicket(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default TicketManager;

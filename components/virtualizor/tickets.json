@@ -1,0 +1,16 @@
+[
+    {
+      "id": "1",
+      "subject": "Server Downtime Issue",
+      "body": "The main production server is experiencing unexpected downtime...",
+      "status": "open",
+      "createdAt": "2023-10-15T09:00:00"
+    },
+    {
+      "id": "2",
+      "subject": "Database Connection Error",
+      "body": "Application unable to connect to the primary database...",
+      "status": "pending",
+      "createdAt": "2023-10-15T10:30:00"
+    }
+  ]

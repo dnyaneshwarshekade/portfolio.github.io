@@ -3,7 +3,7 @@ import { Settings, Network, FileText } from "lucide-react";
 
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
-import TicketReplyStore from "../components/virtualizor/TicketReplyStore";
+import TicketManager from "../components/virtualizor/TicketManager";
 import IPLookup from "../components/virtualizor/IPLookup";
 
 export default function SupportPage() {
@@ -13,7 +13,7 @@ export default function SupportPage() {
     { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
     { id: "iplookup", name: "IP Lookup for virtulizor servers", icon: <Network size={20} />, component: <IPLookup /> },   
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Settings size={20} />, component: <VirtualizorCommandGenerator /> },
-    { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketReplyStore /> },
+    { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager/> },
   ];
 
   return (
