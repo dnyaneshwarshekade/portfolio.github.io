@@ -11,9 +11,9 @@ export default function SupportPage() {
 
   const tools = [
     { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
+    { id: "iplookup", name: "IP Lookup for virtulizor servers", icon: <Network size={20} />, component: <IPLookup /> },   
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Settings size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketReplyStore /> },
-    { id: "iplookup", name: "IP Lookup", icon: <Network size={20} />, component: <IPLookup /> },
   ];
 
   return (
