@@ -4,7 +4,7 @@ import { Settings, Network, FileText } from "lucide-react"; // Third-party libra
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator"; // Internal components
 import TicketReplyStore  from "../components/virtualizor/TicketReplyStore";
-import IPLookup from "../components/virtualizor/IpLookup";
+import IPLookup from "../components/virtualizor/IPLookup";
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
 
