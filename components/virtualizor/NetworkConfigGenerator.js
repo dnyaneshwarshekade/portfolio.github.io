@@ -167,9 +167,11 @@ iface viifbr0 inet static
           <div style={styles.instructions}>
             <h3 style={styles.instructionsTitle}>Ubuntu Netplan Instructions</h3>
             <ol style={styles.instructionsList}>
-              <li>Save configuration to: <code>/etc/netplan/01-netcfg.yaml</code></li>
+              <li>Note : Take a backup of your of file</li>
+              <li>Save configuration to: <code>/etc/netplan/yourserverfilename.yaml</code></li>
               <li>Apply configuration: <code>sudo netplan apply</code></li>
               <li>Install required package: <code>sudo apt install bridge-utils</code></li>
+              <li>correct the syntax as per the kvm bridge guide from the office doc </li>
               {isHetzner && <li>Hetzner: IPv4 gateway configured via static routes</li>}
               {useBond && <li>Bond configuration requires LACP-enabled switch</li>}
               <li style={styles.note}>Replace all placeholder values (MAC, IPs, Gateways) with actual values</li>
