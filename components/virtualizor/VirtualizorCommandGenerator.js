@@ -111,7 +111,7 @@ const VirtualizorCommandGenerator = () => {
         <input type="text" value={license} onChange={(e) => setLicense(e.target.value)} placeholder="Enter license key" style={styles.input} />
 
         <label>Mirror URL (mirror_url):</label>
-        <input type="text" value={mirrorUrl} onChange={(e) => setMirrorUrl(e.target.value)} placeholder="http://mirror.example.com" style={styles.input} />
+        <input type="text" value={mirrorUrl} onChange={(e) => setMirrorUrl(e.target.value)} placeholder="s0.softaculous.com" style={styles.input} />
 
         {(kernel === 'xcp' || kernel === 'xenserver') && (
           <>

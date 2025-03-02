@@ -1,15 +1,15 @@
 [
     {
       "id": "1",
-      "subject": "Server Downtime Issue",
-      "body": "The main production server is experiencing unexpected downtime...",
+      "subject": "Password Warning",
+      "body": "The main production server is experiencing unexpected downtime...\n\nPlease change your password once your issue is resolved or if you have shared it with the support team.",
       "status": "open",
       "createdAt": "2023-10-15T09:00:00"
     },
     {
       "id": "2",
-      "subject": "Database Connection Error",
-      "body": "Application unable to connect to the primary database...",
+      "subject": "Forwaded to the devs and seniors",
+      "body": "Application unable to connect to the primary database...\n\nWe have forwarded your issue to the developers and senior team. Please wait until they respond.",
       "status": "pending",
       "createdAt": "2023-10-15T10:30:00"
     }

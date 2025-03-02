@@ -33,7 +33,7 @@ const TicketManager = () => {
 
   return (
     <div className="p-4 max-w-6xl mx-auto text-white bg-gray-900 min-h-screen">
-      <h1 className="text-2xl font-bold mb-6">Ticket Manager</h1>
+      <h1 className="text-2xl font-bold mb-6">Ticket Reply Manager</h1>
       
       <div className="mb-6">
         <input
