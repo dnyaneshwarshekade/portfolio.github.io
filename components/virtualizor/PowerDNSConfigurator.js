@@ -1,5 +1,15 @@
 import { useState } from 'react';
-import { Clipboard, Server, Terminal, ChevronRight } from 'lucide-react';
+import { 
+  Clipboard, 
+  Server, 
+  Terminal, 
+  ChevronRight, 
+  AlertTriangle, 
+  ChevronDown, 
+  Eye,
+  EyeOff,
+  ShieldAlert
+} from 'lucide-react';
 
 const PowerDNSConfigurator = () => {
   const [activeTab, setActiveTab] = useState('master');
@@ -10,11 +20,55 @@ const PowerDNSConfigurator = () => {
     masterNSIP: '',
     slaveNSIP: '',
     slaveRootPass: '',
-    slaveSSHPort: '22',
+    slaveSSHPort: '',
     slaveID: ''
   });
   const [generatedCommand, setGeneratedCommand] = useState('');
   const [copyFeedback, setCopyFeedback] = useState(null);
+  const [expandedStep, setExpandedStep] = useState(null);
+  const [showMysqlPass, setShowMysqlPass] = useState(false);
+  const [showSlavePass, setShowSlavePass] = useState(false);
+
+  const troubleshootingSteps = [
+    {
+      title: '1. Fresh VPS Setup Recommended',
+      content: `If installer fails, start with fresh VPS images to avoid lingering configuration issues.`,
+      command: 'rm -rf /etc/pdns/ /etc/mysql/ && reboot'
+    },
+    {
+      title: '2. Network Connectivity Check',
+      content: `Verify port accessibility between servers:`,
+      command: `telnet ${formData.masterNSIP} 3306\n` +
+               `telnet ${formData.masterNSIP} 53\n` +
+               `# Check both TCP/UDP for port 53`,
+      firewallCommand: `firewall-cmd --add-port=3306/tcp --permanent\n` +
+                      `firewall-cmd --add-port=53/tcp --permanent\n` +
+                      `firewall-cmd --add-port=53/udp --permanent\n` +
+                      `firewall-cmd --reload`
+    },
+    {
+      title: '3. Service Status Verification',
+      content: `Check running services on both servers:`,
+      commands: {
+        pdns: 'systemctl status pdns',
+        mysql: 'systemctl status mysql',
+        logs: 'tail -n 50 /var/log/mysql/error.log'
+      }
+    },
+    {
+      title: '4. MySQL Remote Access Configuration',
+      content: `Grant remote privileges if connection refused:`,
+      steps: [
+        `cat /etc/pdns/pdns.conf | grep gmysql-password`,
+        `mysql -u root -p`,
+        `USE mysql;`,
+        `GRANT ALL ON *.* TO root@'%' IDENTIFIED BY 'YOUR_MYSQL_PASSWORD';`,
+        `FLUSH PRIVILEGES;`
+      ]
+    }
+  ];
+
+
 
   const showFeedback = (message) => {
     setCopyFeedback(message);
@@ -31,7 +85,22 @@ const PowerDNSConfigurator = () => {
   };
 
   const generateCommand = (type) => {
-    const baseParams = [
+    if (!formData.mysqlPassword || !formData.virtServerIP || !formData.masterNSIP || !formData.slaveNSIP || !formData.slaveRootPass) {
+      showFeedback("All required fields must be filled!");
+      return;
+    }
+  
+    // Base setup commands
+    const baseCommands = [
+      'wget http://files.virtualizor.com/pdns_install.sh',
+      'chmod +x pdns_install.sh'
+    ];
+  
+    // Installation script selection (master or slave)
+    const installScript = `./${type === 'slave' ? 'pdns_slave_install.sh' : 'pdns_install.sh'}`;
+  
+    // Command parameters in a single line
+    const params = [
       `--mysql-username=${formData.mysqlUsername}`,
       `--mysql-password='${formData.mysqlPassword}'`,
       `--virt-serverip=${formData.virtServerIP}`,
@@ -39,158 +108,267 @@ const PowerDNSConfigurator = () => {
       `--slavens-ip=${formData.slaveNSIP}`,
       `--slavens-rootpass='${formData.slaveRootPass}'`
     ];
-
+  
+    // Optional parameter for non-default SSH port
     if (formData.slaveSSHPort !== '22') {
-      baseParams.push(`--slavens-sshport=${formData.slaveSSHPort}`);
+      params.push(`--slavens-sshport=${formData.slaveSSHPort}`);
     }
-
+  
+    // Additional parameter for slave configuration
     if (type === 'slave') {
       if (!formData.slaveID) {
         showFeedback("Slave ID is required!");
         return;
       }
-      baseParams.push(`--slavens-id=${formData.slaveID}`);
-      setGeneratedCommand(`./pdns_slave_install.sh ${baseParams.join(' \\\n')}`);
-    } else {
-      setGeneratedCommand(`./pdns_install.sh ${baseParams.join(' \\\n')}`);
+      params.push(`--slavens-id=${formData.slaveID}`);
+      baseCommands[0] = 'wget http://files.virtualizor.com/pdns_slave_install.sh';
+      baseCommands[1] = 'chmod +x pdns_slave_install.sh';
     }
+  
+    // Generating the full single-line command
+    const fullCommand = [
+      ...baseCommands,
+      `${installScript} ${params.join(' ')}`
+    ].join('\n');
+  
+    setGeneratedCommand(fullCommand);
   };
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
+        <header className="flex items-center gap-4 mb-6">
           <Server className="text-blue-400 h-8 w-8" />
-          PowerDNS Configuration Wizard
-        </h1>
+          <h1 className="text-3xl font-bold">PowerDNS Configuration Wizard</h1>
+        </header>
 
         {/* Tabs */}
         <div className="flex gap-4 mb-6 border-b border-gray-700">
-          <button
-            onClick={() => setActiveTab('master')}
-            className={`pb-2 px-4 ${activeTab === 'master' ? 'border-b-2 border-blue-500' : ''}`}
-          >
-            Master Setup
-          </button>
-          <button
-            onClick={() => setActiveTab('slave')}
-            className={`pb-2 px-4 ${activeTab === 'slave' ? 'border-b-2 border-blue-500' : ''}`}
-          >
-            Add Slave
-          </button>
+          {['master', 'slave', 'troubleshooting'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-2 px-4 flex items-center gap-2 ${
+                activeTab === tab 
+                  ? 'border-b-2 ' + (tab === 'troubleshooting' ? 'border-red-500' : 'border-blue-500')
+                  : ''
+              }`}
+            >
+              {tab === 'troubleshooting' && <ShieldAlert className="h-4 w-4 text-red-400" />}
+              {tab.charAt(0).toUpperCase() + tab.slice(1)}
+            </button>
+          ))}
         </div>
 
-        {/* Form */}
-        <div className="bg-gray-800 p-6 rounded-xl mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm mb-1">MySQL Username</label>
-                <input
-                  type="text"
-                  value={formData.mysqlUsername}
-                  onChange={(e) => setFormData({...formData, mysqlUsername: e.target.value})}
-                  className="w-full bg-gray-700 rounded-lg p-2"
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm mb-1">MySQL Password</label>
-                <input
-                  type="password"
-                  value={formData.mysqlPassword}
-                  onChange={(e) => setFormData({...formData, mysqlPassword: e.target.value})}
-                  className="w-full bg-gray-700 rounded-lg p-2"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm mb-1">Virtualizor Server IP</label>
-                <input
-                  type="text"
-                  value={formData.virtServerIP}
-                  onChange={(e) => setFormData({...formData, virtServerIP: e.target.value})}
-                  className="w-full bg-gray-700 rounded-lg p-2"
-                  placeholder="xxx.xxx.xxx.xxx"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm mb-1">Master NS IP</label>
-                <input
-                  type="text"
-                  value={formData.masterNSIP}
-                  onChange={(e) => setFormData({...formData, masterNSIP: e.target.value})}
-                  className="w-full bg-gray-700 rounded-lg p-2"
-                  placeholder="xxx.xxx.xxx.xxx"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm mb-1">Slave NS IP</label>
-                <input
-                  type="text"
-                  value={formData.slaveNSIP}
-                  onChange={(e) => setFormData({...formData, slaveNSIP: e.target.value})}
-                  className="w-full bg-gray-700 rounded-lg p-2"
-                  placeholder="xxx.xxx.xxx.xxx"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm mb-1">Slave Root Password</label>
-                <input
-                  type="password"
-                  value={formData.slaveRootPass}
-                  onChange={(e) => setFormData({...formData, slaveRootPass: e.target.value})}
-                  className="w-full bg-gray-700 rounded-lg p-2"
-                />
-              </div>
-
-              {activeTab === 'slave' && (
+        {/* Configuration Form */}
+        {activeTab !== 'troubleshooting' && (
+          <div className="bg-gray-800 p-6 rounded-xl mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Left Column */}
+              <div className="space-y-4">
                 <div>
-                  <label className="block text-sm mb-1">Slave ID</label>
+                  <label className="block text-sm mb-1">MySQL Username</label>
                   <input
-                    type="number"
-                    value={formData.slaveID}
-                    onChange={(e) => setFormData({...formData, slaveID: e.target.value})}
+                    type="text"
+                    value={formData.mysqlUsername}
+                    onChange={(e) => setFormData({...formData, mysqlUsername: e.target.value})}
                     className="w-full bg-gray-700 rounded-lg p-2"
-                    placeholder="Integer greater than 2"
                   />
                 </div>
-              )}
+                
+                <div>
+                  <label className="block text-sm mb-1">MySQL Password</label>
+                  <div className="relative">
+                    <input
+                      type={showMysqlPass ? "text" : "password"}
+                      value={formData.mysqlPassword}
+                      onChange={(e) => setFormData({...formData, mysqlPassword: e.target.value})}
+                      className="w-full bg-gray-700 rounded-lg p-2 pr-10"
+                    />
+                    <button
+                      onClick={() => setShowMysqlPass(!showMysqlPass)}
+                      className="absolute right-3 top-2 text-gray-400 hover:text-blue-400"
+                    >
+                      {showMysqlPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                </div>
 
-              <div>
-                <label className="block text-sm mb-1">Slave SSH Port (optional)</label>
-                <input
-                  type="number"
-                  value={formData.slaveSSHPort}
-                  onChange={(e) => setFormData({...formData, slaveSSHPort: e.target.value})}
-                  className="w-full bg-gray-700 rounded-lg p-2"
-                />
+                <div>
+                  <label className="block text-sm mb-1">Virtualizor Server IP</label>
+                  <input
+                    type="text"
+                    value={formData.virtServerIP}
+                    onChange={(e) => setFormData({...formData, virtServerIP: e.target.value})}
+                    className="w-full bg-gray-700 rounded-lg p-2"
+                    placeholder="xxx.xxx.xxx.xxx"
+                  />
+                </div>
+              </div>
+
+              {/* Right Column */}
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm mb-1">Master NS IP</label>
+                  <input
+                    type="text"
+                    value={formData.masterNSIP}
+                    onChange={(e) => setFormData({...formData, masterNSIP: e.target.value})}
+                    className="w-full bg-gray-700 rounded-lg p-2"
+                    placeholder="xxx.xxx.xxx.xxx"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm mb-1">Slave NS IP</label>
+                  <input
+                    type="text"
+                    value={formData.slaveNSIP}
+                    onChange={(e) => setFormData({...formData, slaveNSIP: e.target.value})}
+                    className="w-full bg-gray-700 rounded-lg p-2"
+                    placeholder="xxx.xxx.xxx.xxx"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm mb-1">Slave Root Password</label>
+                  <div className="relative">
+                    <input
+                      type={showSlavePass ? "text" : "password"}
+                      value={formData.slaveRootPass}
+                      onChange={(e) => setFormData({...formData, slaveRootPass: e.target.value})}
+                      className="w-full bg-gray-700 rounded-lg p-2 pr-10"
+                    />
+                    <button
+                      onClick={() => setShowSlavePass(!showSlavePass)}
+                      className="absolute right-3 top-2 text-gray-400 hover:text-blue-400"
+                    >
+                      {showSlavePass ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                </div>
+
+                {activeTab === 'slave' && (
+                  <div>
+                    <label className="block text-sm mb-1">Slave ID</label>
+                    <input
+                      type="number"
+                      value={formData.slaveID}
+                      onChange={(e) => setFormData({...formData, slaveID: e.target.value})}
+                      className="w-full bg-gray-700 rounded-lg p-2"
+                      placeholder="Integer greater than 2"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-sm mb-1">Slave SSH Port (optional)</label>
+                  <input
+                    type="number"
+                    value={formData.slaveSSHPort}
+                    onChange={(e) => setFormData({...formData, slaveSSHPort: e.target.value})}
+                    className="w-full bg-gray-700 rounded-lg p-2"
+                  />
+                </div>
               </div>
             </div>
+
+            <button
+              onClick={() => generateCommand(activeTab)}
+              className="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg flex items-center justify-center gap-2"
+              disabled={!formData.mysqlPassword || !formData.virtServerIP || !formData.masterNSIP || !formData.slaveNSIP || !formData.slaveRootPass}
+            >
+              <ChevronRight className="h-5 w-5" />
+              Generate Installation Command
+            </button>
           </div>
+        )}
 
-          <button
-            onClick={() => generateCommand(activeTab)}
-            className="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg flex items-center justify-center gap-2"
-            disabled={!formData.mysqlPassword || !formData.virtServerIP || !formData.masterNSIP || !formData.slaveNSIP || !formData.slaveRootPass}
-          >
-            <ChevronRight className="h-5 w-5" />
-            Generate Installation Command
-          </button>
-        </div>
+ {/* Add Troubleshooting tab */}
+        {/* Troubleshooting Content */}
+        {activeTab === 'troubleshooting' && (
+          <div className="bg-gray-800 p-6 rounded-xl space-y-4">
+            <h3 className="text-xl font-semibold mb-4 text-red-400">
+              <AlertTriangle className="inline mr-2 h-6 w-6" />
+              Common Issues & Solutions
+            </h3>
 
-        {/* Generated Command */}
+            {troubleshootingSteps.map((step, index) => (
+              <div key={index} className="border border-red-900/50 rounded-lg p-4">
+                <div 
+                  className="flex items-center justify-between cursor-pointer"
+                  onClick={() => setExpandedStep(expandedStep === index ? null : index)}
+                >
+                  <h4 className="font-semibold">{step.title}</h4>
+                  <ChevronDown className={`transform transition-transform ${
+                    expandedStep === index ? 'rotate-180' : ''
+                  }`} />
+                </div>
+
+                {expandedStep === index && (
+                  <div className="mt-4 space-y-4">
+                    <p className="text-gray-300">{step.content}</p>
+
+                    {step.command && (
+                      <div className="bg-black p-4 rounded-lg">
+                        <code className="text-green-400 font-mono text-sm">
+                          {step.command}
+                        </code>
+                      </div>
+                    )}
+
+                    {step.firewallCommand && (
+                      <div className="mt-4">
+                        <p className="text-sm text-gray-400 mb-2">Firewall Configuration:</p>
+                        <div className="bg-black p-4 rounded-lg">
+                          <code className="text-green-400 font-mono text-sm">
+                            {step.firewallCommand}
+                          </code>
+                        </div>
+                      </div>
+                    )}
+
+                    {step.commands && (
+                      <div className="space-y-2">
+                        {Object.entries(step.commands).map(([service, cmd]) => (
+                          <div key={service} className="bg-black p-3 rounded-lg">
+                            <div className="text-gray-400 text-sm mb-1">
+                              {service.toUpperCase()}:
+                            </div>
+                            <code className="text-green-400 font-mono text-sm">
+                              {cmd}
+                            </code>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {step.steps && (
+                      <div className="space-y-2">
+                        {step.steps.map((cmd, cmdIndex) => (
+                          <div key={cmdIndex} className="flex items-start gap-2 bg-black p-3 rounded-lg">
+                            <Terminal className="flex-shrink-0 h-4 w-4 mt-1 text-green-400" />
+                            <code className="text-green-400 font-mono text-sm">
+                              {cmd}
+                            </code>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Generated Command Section */}
         {generatedCommand && (
           <div className="bg-black p-6 rounded-xl border-2 border-gray-700">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3 text-blue-400">
                 <Terminal className="h-5 w-5" />
-                <h3 className="text-lg font-semibold">Generated Command</h3>
+                <h3 className="text-lg font-semibold">Installation Commands</h3>
               </div>
               <button
                 onClick={copyCommand}
@@ -200,7 +378,7 @@ const PowerDNSConfigurator = () => {
               </button>
             </div>
             <div className="bg-gray-900/50 p-4 rounded-lg overflow-auto">
-              <code className="text-green-400 font-mono text-sm break-all">
+              <code className="text-green-400 font-mono text-sm break-all whitespace-pre">
                 {generatedCommand}
               </code>
             </div>

@@ -83,7 +83,7 @@ export default function SupportPage() {
       </div>
 
       {/* Footer */}
-      <footer className="mt-8 text-center text-sm text-gray-400">
+      {/* <footer className="mt-8 text-center text-sm text-gray-400">
         Designed and developed by {" "}
         <a
           href="https://dnyaneshwarshekade.github.io"
@@ -93,7 +93,7 @@ export default function SupportPage() {
         >
           dnyaneshwarshekade.github.io
         </a>
-      </footer>
+      </footer> */}
     </div>
   );
 }
