@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Clipboard, Terminal, Server, Mail, Key, DownloadCloud, Box, Cpu, Eye, EyeOff } from 'lucide-react';
 
 const VirtualizorCommandGenerator = () => {
+  // Keep all existing state and logic exactly the same
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [kernel, setKernel] = useState('kvm');
@@ -14,7 +16,10 @@ const VirtualizorCommandGenerator = () => {
   const [repoSize, setRepoSize] = useState('');
   const [virtmediaVG, setVirtmediaVG] = useState('');
   const [generatedCommand, setGeneratedCommand] = useState('');
+  const [copyFeedback, setCopyFeedback] = useState(null);
+  const [showLicense, setShowLicense] = useState(false);
 
+  // Preserve original generateCommand logic without modifications
   const generateCommand = () => {
     if (!email) {
       setEmailError('Email is required!');
@@ -38,6 +43,7 @@ const VirtualizorCommandGenerator = () => {
     return command;
   };
 
+  // Keep original handleGenerateCommand logic
   const handleGenerateCommand = () => {
     const command = generateCommand();
     if (command) {
@@ -45,160 +51,211 @@ const VirtualizorCommandGenerator = () => {
     }
   };
 
-  const copyToClipboard = () => {
-    if (generatedCommand) {
-      navigator.clipboard.writeText(generatedCommand);
-      alert('Command copied to clipboard!');
+  // Keep original copy logic with added feedback
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedCommand);
+      setCopyFeedback('Command copied to clipboard!');
+      setTimeout(() => setCopyFeedback(null), 2000);
+    } catch (err) {
+      setCopyFeedback('Failed to copy!');
+      setTimeout(() => setCopyFeedback(null), 2000);
     }
   };
 
+  // New UI implementation with original logic intact
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Virtualizor Installation Command Generator</h1>
+    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
+      <div className="max-w-4xl mx-auto">
+        <header className="flex items-center gap-4 mb-8">
+          <Server className="text-blue-400 h-8 w-8" />
+          <h1 className="text-3xl font-bold">Virtualizor Installation Command Generator</h1>
+        </header>
 
-      <div style={styles.form}>
-        <label>Email:</label>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="admin@example.com"
-          style={styles.input}
-          required
-        />
-        {emailError && <span style={styles.error}>{emailError}</span>}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Left Panel - Configuration Form */}
+          <div className="bg-gray-800 p-6 rounded-xl space-y-6">
+            {/* Email Input */}
+            <div>
+              <label className="block text-sm font-medium mb-2 flex items-center gap-2">
+                <Mail className="h-4 w-4 text-blue-400" />
+                Email Address *
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                placeholder="admin@example.com"
+              />
+              {emailError && <p className="text-red-400 text-sm mt-1">{emailError}</p>}
+            </div>
 
-        <label>Kernel:</label>
-        <select value={kernel} onChange={(e) => setKernel(e.target.value)} style={styles.input}>
-          <option value="kvm">KVM</option>
-          <option value="xen">Xen</option>
-          <option value="xcp">XenServer / XCP-ng</option>
-          <option value="lxc">LXC</option>
-          <option value="openvz7">OpenVZ</option>
-          <option value="proxmox">Proxmox</option>
-        </select>
+            {/* Kernel Selection */}
+            <div>
+              <label className="block text-sm font-medium mb-2 flex items-center gap-2">
+                <Cpu className="h-4 w-4 text-blue-400" />
+                Virtualization Platform
+              </label>
+              <select
+                value={kernel}
+                onChange={(e) => setKernel(e.target.value)}
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+              >
+                <option value="kvm">KVM</option>
+                <option value="xen">Xen</option>
+                <option value="xcp">XenServer / XCP-ng</option>
+                <option value="lxc">LXC</option>
+                <option value="openvz7">OpenVZ</option>
+                <option value="proxmox">Proxmox</option>
+              </select>
+            </div>
 
-        <label style={styles.checkboxLabel}>
-          <input type="checkbox" checked={noos} onChange={(e) => setNoos(e.target.checked)} />
-          Skip OS Template Download (noos=true)
-        </label>
+            {/* Checkbox Options */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={noos}
+                  onChange={(e) => setNoos(e.target.checked)}
+                  className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded"
+                />
+                <label className="text-sm">Skip OS Template Download (noos)</label>
+              </div>
 
-        <label style={styles.checkboxLabel}>
-          <input type="checkbox" checked={beta} onChange={(e) => setBeta(e.target.checked)} />
-          Use Beta Version (beta=true)
-        </label>
+              <div className="flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={beta}
+                  onChange={(e) => setBeta(e.target.checked)}
+                  className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded"
+                />
+                <label className="text-sm">Use Beta Version (beta)</label>
+              </div>
 
-        {kernel === 'kvm' && (
-          <label style={styles.checkboxLabel}>
-            <input type="checkbox" checked={nestedVirt} onChange={(e) => setNestedVirt(e.target.checked)} />
-            Enable Nested Virtualization (nested_virt=1)
-          </label>
-        )}
+              {kernel === 'kvm' && (
+                <div className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={nestedVirt}
+                    onChange={(e) => setNestedVirt(e.target.checked)}
+                    className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded"
+                  />
+                  <label className="text-sm">Enable Nested Virtualization</label>
+                </div>
+              )}
+            </div>
 
-        {/* <label>LVM Volume Group (lvg):</label>
-        <input type="text" value={lvg} onChange={(e) => setLvg(e.target.value)} placeholder="vg" style={styles.input} /> */}
+            {/* Additional Fields */}
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-2">License Key</label>
+                <div className="relative">
+                  <input
+                    type={showLicense ? "text" : "password"}
+                    value={license}
+                    onChange={(e) => setLicense(e.target.value)}
+                    className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm pr-10"
+                    placeholder="Enter license key"
+                  />
+                  <button
+                    onClick={() => setShowLicense(!showLicense)}
+                    className="absolute right-3 top-3 text-gray-400 hover:text-blue-400"
+                  >
+                    {showLicense ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+              </div>
 
-        {/* <label>Network Interface (interface):</label>
-        <input 
-          type="text"
-          value={interfaceName}
-          onChange={(e) => setInterfaceName(e.target.value)}
-          placeholder="eth0"
-          style={styles.input}
-        /> */}
+              <div>
+                <label className="block text-sm font-medium mb-2">Mirror URL</label>
+                <input
+                  type="text"
+                  value={mirrorUrl}
+                  onChange={(e) => setMirrorUrl(e.target.value)}
+                  className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                  placeholder="s0.softaculous.com"
+                />
+              </div>
 
-        <label>License Key (license):</label>
-        <input type="text" value={license} onChange={(e) => setLicense(e.target.value)} placeholder="Enter license key" style={styles.input} />
+              {(kernel === 'xcp' || kernel === 'xenserver') && (
+                <>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Repository Size</label>
+                    <input
+                      type="text"
+                      value={repoSize}
+                      onChange={(e) => setRepoSize(e.target.value)}
+                      className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                      placeholder="100"
+                    />
+                  </div>
 
-        <label>Mirror URL (mirror_url):</label>
-        <input type="text" value={mirrorUrl} onChange={(e) => setMirrorUrl(e.target.value)} placeholder="s0.softaculous.com" style={styles.input} />
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Virtual Media Volume Group</label>
+                    <input
+                      type="text"
+                      value={virtmediaVG}
+                      onChange={(e) => setVirtmediaVG(e.target.value)}
+                      className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                      placeholder="Enter VG name"
+                    />
+                  </div>
+                </>
+              )}
+            </div>
 
-        {(kernel === 'xcp' || kernel === 'xenserver') && (
-          <>
-            <label>Repository Size (repo_size):</label>
-            <input type="text" value={repoSize} onChange={(e) => setRepoSize(e.target.value)} placeholder="100" style={styles.input} />
+            <button
+              onClick={handleGenerateCommand}
+              className="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg transition-colors"
+            >
+              Generate Installation Command
+            </button>
+          </div>
 
-            <label>Virtual Media Volume Group (virtmedia_VG):</label>
-            <input type="text" value={virtmediaVG} onChange={(e) => setVirtmediaVG(e.target.value)} placeholder="Enter VG name" style={styles.input} />
-          </>
-        )}
+          {/* Command Preview Section */}
+          <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3 text-blue-400">
+                <Terminal className="h-5 w-5" />
+                <h3 className="text-lg font-semibold">Generated Command</h3>
+              </div>
+              <button
+                onClick={copyToClipboard}
+                className="text-gray-400 hover:text-blue-400 transition-colors"
+                disabled={!generatedCommand}
+              >
+                <Clipboard className="h-5 w-5" />
+              </button>
+            </div>
 
-        <button onClick={handleGenerateCommand} style={styles.button}>
-          Generate Command
-        </button>
+            <div className="flex-grow bg-gray-900/50 p-4 rounded-lg overflow-auto">
+              {generatedCommand ? (
+                <code className="text-green-400 font-mono text-xs sm:text-sm break-all whitespace-pre-wrap overflow-x-auto">
+                  {generatedCommand.split(' && ').map((part, index) => (
+                    <span key={index} className="block sm:inline">
+                      {part}
+                      {index < generatedCommand.split(' && ').length - 1 && ' && \\'}
+                    </span>
+                  ))}
+                </code>
+              ) : (
+                <div className="flex items-center justify-center h-full text-gray-400 text-sm">
+                  No command generated yet
+                </div>
+              )}
+            </div>
+          </div>
 
-        <button onClick={copyToClipboard} style={styles.button} disabled={!generatedCommand}>
-          Copy to Clipboard
-        </button>
-      </div>
-
-      <div style={styles.commandBox}>
-        <h3>Generated Command:</h3>
-        <pre style={styles.commandText}>{generatedCommand || 'No command generated yet.'}</pre>
+          {/* Feedback Toast */}
+          {copyFeedback && (
+            <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
+              {copyFeedback}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
-};
-
-// Dark Mode Styles
-const styles = {
-  container: {
-    maxWidth: '800px',
-    margin: '2rem auto',
-    padding: '1rem',
-    backgroundColor: '#1e1e1e',
-    borderRadius: '8px',
-    boxShadow: '0 0 10px rgba(0, 0, 0, 0.5)',
-    color: '#f1f1f1',
-  },
-  title: {
-    textAlign: 'center',
-    color: '#ffffff',
-  },
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
-  },
-  input: {
-    padding: '0.5rem',
-    borderRadius: '4px',
-    border: '1px solid #555',
-    backgroundColor: '#2a2a2a',
-    color: '#f1f1f1',
-  },
-  error: {
-    color: '#ff4d4d',
-    fontSize: '0.9rem',
-  },
-  checkboxLabel: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-  },
-  button: {
-    backgroundColor: '#007acc',
-    color: 'white',
-    padding: '0.5rem 1rem',
-    borderRadius: '4px',
-    border: 'none',
-    cursor: 'pointer',
-  },
-  commandBox: {
-    marginTop: '1rem',
-    padding: '1rem',
-    backgroundColor: '#282c34',
-    border: '1px solid #444',
-    borderRadius: '4px',
-  },
-  commandText: {
-    backgroundColor: '#000',
-    color: '#00ff00',
-    padding: '1rem',
-    borderRadius: '4px',
-    overflowX: 'auto',
-    fontFamily: 'monospace',
-  },
-};
-
-export default VirtualizorCommandGenerator;
+}  
+export default VirtualizorCommandGenerator; 
