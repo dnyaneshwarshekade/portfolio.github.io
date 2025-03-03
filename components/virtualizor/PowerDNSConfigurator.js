@@ -110,7 +110,7 @@ const PowerDNSConfigurator = () => {
     ];
   
     // Optional parameter for non-default SSH port
-    if (formData.slaveSSHPort !== '22') {
+    if (formData.slaveSSHPort !== '') {
       params.push(`--slavens-sshport=${formData.slaveSSHPort}`);
     }
   
