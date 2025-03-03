@@ -1,4 +1,4 @@
-import { FaChartLine, FaCloud, FaCode, FaCogs, FaDatabase, FaDesktop,FaEnvelope, FaLinux, FaServer } from 'react-icons/fa';
+import { FaChartLine, FaCloud, FaCode, FaCogs, FaDatabase, FaDesktop,FaEnvelope, FaLinux, FaServer, FaDocker } from 'react-icons/fa';
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
 
@@ -79,6 +79,13 @@ const skills: Skill[] = [
     name: "Programming & Scripting",
     technologies: ["PHP", "Python", "Bash Scripting"],
   },
+  {
+    id: 11,
+    icon: <FaDocker />,
+    name: "Containerization & Management",
+    technologies: ["Docker", "Docker Compose", "Portainer"],
+  },
+  
 ];
 
 const Skills = () => (

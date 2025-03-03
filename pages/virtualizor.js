@@ -5,6 +5,7 @@ import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGener
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
 import TicketManager from "../components/virtualizor/TicketManager";
 import IPLookup from "../components/virtualizor/IPLookup";
+import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
@@ -14,6 +15,7 @@ export default function SupportPage() {
     { id: "iplookup", name: "IP Lookup for virtulizor servers", icon: <Network size={20} />, component: <IPLookup /> },   
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Settings size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager/> },
+    { id: "mysql ", name: "MySQL Repairor", icon: <FileText size={20} />, component: <MySqlRepairGuide/> },
   ];
 
   return (
