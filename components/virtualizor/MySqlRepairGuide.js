@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Terminal, Clipboard, Database, AlertCircle, CheckCircle, LogIn, Wrench, Clock } from "lucide-react";
+import { Terminal, Clipboard, Database, AlertCircle, CheckCircle, LogIn, Wrench, Clock,Book,ExternalLink } from "lucide-react";
 
 const MySqlRepairGuide = () => {
   const [tableName, setTableName] = useState("");
@@ -55,12 +55,29 @@ const MySqlRepairGuide = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
-      <div className="max-w-7xl mx-auto h-[calc(100vh-3rem)] flex flex-col">
-        <header className="flex items-center gap-4 mb-8">
-          <Database className="text-blue-400 h-8 w-8" />
-          <h1 className="text-3xl font-bold">MySQL Table Repair Wizard</h1>
-        </header>
+      <div className="max-w-7xl mx-auto flex flex-col h-screen">
+        {/* Header */}
+        <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-lg shadow-md w-full">
+          {/* Left: Icon & Title */}
+          <div className="flex items-center gap-3">
+            <Database className="text-blue-400 h-8 w-8" />
+            <h1 className="text-xl md:text-2xl font-semibold text-white text-center md:text-left">
+              MySQL Table Repair Wizard
+            </h1>
+          </div>
 
+          {/* Right: Official Docs Link */}
+          <a
+            href="https://www.virtualizor.com/docs/admin/repair-database/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-blue-400 hover:text-blue-500 text-sm font-medium transition duration-200 mt-3 md:mt-0"
+          >
+            <Book className="h-4 w-4" />
+            Official Docs
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </header>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 flex-grow">
           {/* Left Panel - Controls */}
           <div className="grid grid-rows-[auto_auto_auto_1fr] gap-6">

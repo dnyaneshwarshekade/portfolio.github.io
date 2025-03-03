@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Network, ExternalLink, Book } from 'lucide-react';
 
 export default function NetworkConfigGenerator() {
   const [os, setOs] = useState('centos7');
@@ -79,7 +80,7 @@ iface viifbr0 inet static
         let bondsSection = '';
         let ethernetsSection = '';
         let bridgeInterfaces = interfaceName;
-        
+
         if (useBond && bondInterfaces) {
           const bondIfaces = bondInterfaces.split(',').map(i => i.trim());
           bondsSection = `
@@ -90,11 +91,11 @@ iface viifbr0 inet static
                 lacp-rate: fast
                 mode: 802.3ad
                 transmit-hash-policy: layer2`;
-          
+
           ethernetsSection = `
   ethernets:
     ${bondIfaces.map(iface => `${iface}: {}`).join('\n    ')}`;
-          
+
           bridgeInterfaces = 'bond0';
         } else {
           ethernetsSection = `
@@ -103,7 +104,7 @@ iface viifbr0 inet static
       dhcp4: no`;
         }
 
-        const routesAndGateway = isHetzner 
+        const routesAndGateway = isHetzner
           ? `      routes:
         - on-link: true
           to: 0.0.0.0/0
@@ -214,7 +215,27 @@ iface viifbr0 inet static
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>Network Bridge Config Generator</h1>
+<header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-lg shadow-md w-full">
+      {/* Left: Icon & Title */}
+      <div className="flex items-center gap-3">
+        <Network className="text-green-400 h-8 w-8" />
+        <h1 className="text-xl md:text-2xl font-semibold text-white text-center md:text-left">
+          Network Bridge Config Generator
+        </h1>
+      </div>
+
+      {/* Right: Official Docs Link */}
+      <a 
+        href="https://www.virtualizor.com/docs/install/install-kvm/" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="flex items-center gap-2 text-blue-400 hover:text-blue-500 text-sm font-medium transition duration-200 mt-3 md:mt-0"
+      >
+        <Book className="h-4 w-4" />
+        Official Docs
+        <ExternalLink className="h-4 w-4" />
+      </a>
+    </header>
 
       <div style={styles.form}>
         <label>OS Type:</label>
@@ -340,8 +361,8 @@ iface viifbr0 inet static
         <div style={styles.configHeader}>
           <span style={styles.filename}>
             {os === 'ubuntu_netplan' ? '01-netcfg.yaml' :
-             os === 'almalinux8' ? 'bridge-commands.sh' :
-             os === 'ubuntu_legacy' ? 'interfaces' : 'ifcfg-viifbr0'}
+              os === 'almalinux8' ? 'bridge-commands.sh' :
+                os === 'ubuntu_legacy' ? 'interfaces' : 'ifcfg-viifbr0'}
           </span>
           <div style={styles.buttonGroup}>
             <button onClick={copyToClipboard} style={styles.button}>
@@ -359,96 +380,96 @@ iface viifbr0 inet static
 }
 
 const styles = {
-  container: { 
-    maxWidth: '800px', 
-    margin: '2rem auto', 
-    padding: '1rem', 
-    backgroundColor: '#1e1e1e', 
-    borderRadius: '4px', 
-    color: '#d4d4d4', 
-    fontFamily: 'monospace' 
+  container: {
+    maxWidth: '800px',
+    margin: '2rem auto',
+    padding: '1rem',
+    backgroundColor: '#1e1e1e',
+    borderRadius: '4px',
+    color: '#d4d4d4',
+    fontFamily: 'monospace'
   },
-  title: { 
-    textAlign: 'center', 
-    color: '#569cd6', 
-    marginBottom: '1.5rem' 
+  title: {
+    textAlign: 'center',
+    color: '#569cd6',
+    marginBottom: '1.5rem'
   },
-  form: { 
-    display: 'flex', 
-    flexDirection: 'column', 
-    gap: '10px', 
-    marginBottom: '1rem' 
+  form: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '10px',
+    marginBottom: '1rem'
   },
-  input: { 
-    padding: '0.5rem', 
-    borderRadius: '4px', 
-    border: '1px solid #3c3c3c', 
-    backgroundColor: '#252526', 
-    color: '#d4d4d4' 
+  input: {
+    padding: '0.5rem',
+    borderRadius: '4px',
+    border: '1px solid #3c3c3c',
+    backgroundColor: '#252526',
+    color: '#d4d4d4'
   },
-  checkboxLabel: { 
-    display: 'flex', 
-    alignItems: 'center', 
-    gap: '8px', 
-    margin: '10px 0' 
+  checkboxLabel: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    margin: '10px 0'
   },
-  checkbox: { 
-    width: '16px', 
-    height: '16px' 
+  checkbox: {
+    width: '16px',
+    height: '16px'
   },
-  configBox: { 
-    border: '1px solid #3c3c3c', 
-    borderRadius: '4px', 
-    marginTop: '1rem' 
+  configBox: {
+    border: '1px solid #3c3c3c',
+    borderRadius: '4px',
+    marginTop: '1rem'
   },
-  configHeader: { 
-    backgroundColor: '#252526', 
-    padding: '0.5rem', 
-    display: 'flex', 
-    justifyContent: 'space-between', 
-    alignItems: 'center', 
-    borderBottom: '1px solid #3c3c3c' 
+  configHeader: {
+    backgroundColor: '#252526',
+    padding: '0.5rem',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderBottom: '1px solid #3c3c3c'
   },
-  filename: { 
-    color: '#9cdcfe' 
+  filename: {
+    color: '#9cdcfe'
   },
-  editor: { 
-    backgroundColor: '#1e1e1e', 
-    padding: '1rem', 
-    whiteSpace: 'pre-wrap', 
-    minHeight: '200px', 
-    color: '#d4d4d4' 
+  editor: {
+    backgroundColor: '#1e1e1e',
+    padding: '1rem',
+    whiteSpace: 'pre-wrap',
+    minHeight: '200px',
+    color: '#d4d4d4'
   },
-  buttonGroup: { 
-    display: 'flex', 
-    gap: '0.5rem' 
+  buttonGroup: {
+    display: 'flex',
+    gap: '0.5rem'
   },
-  button: { 
-    backgroundColor: '#007acc', 
-    color: 'white', 
-    padding: '0.5rem 1rem', 
-    borderRadius: '4px', 
-    cursor: 'pointer', 
-    border: 'none' 
+  button: {
+    backgroundColor: '#007acc',
+    color: 'white',
+    padding: '0.5rem 1rem',
+    borderRadius: '4px',
+    cursor: 'pointer',
+    border: 'none'
   },
-  instructions: { 
-    backgroundColor: '#252526', 
-    padding: '1rem', 
-    borderRadius: '4px', 
-    margin: '1rem 0' 
+  instructions: {
+    backgroundColor: '#252526',
+    padding: '1rem',
+    borderRadius: '4px',
+    margin: '1rem 0'
   },
-  instructionsTitle: { 
-    color: '#569cd6', 
-    marginTop: 0 
+  instructionsTitle: {
+    color: '#569cd6',
+    marginTop: 0
   },
-  instructionsList: { 
-    lineHeight: '1.6', 
-    margin: '0.5rem 0' 
+  instructionsList: {
+    lineHeight: '1.6',
+    margin: '0.5rem 0'
   },
-  note: { 
-    backgroundColor: '#3a3d41', 
-    padding: '0.5rem', 
-    borderRadius: '4px', 
-    margin: '0.5rem 0' 
+  note: {
+    backgroundColor: '#3a3d41',
+    padding: '0.5rem',
+    borderRadius: '4px',
+    margin: '0.5rem 0'
   }
 };

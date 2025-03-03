@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { 
-  Clipboard, 
-  Server, 
-  Terminal, 
-  ChevronRight, 
-  AlertTriangle, 
-  ChevronDown, 
+import {
+  Clipboard,
+  Server,
+  Terminal,
+  ChevronRight,
+  AlertTriangle,
+  ChevronDown,
   Eye,
   EyeOff,
-  ShieldAlert
+  ShieldAlert,
+  Book,
+  ExternalLink
 } from 'lucide-react';
 
 const PowerDNSConfigurator = () => {
@@ -39,12 +41,12 @@ const PowerDNSConfigurator = () => {
       title: '2. Network Connectivity Check',
       content: `Verify port accessibility between servers:`,
       command: `telnet ${formData.masterNSIP} 3306\n` +
-               `telnet ${formData.masterNSIP} 53\n` +
-               `# Check both TCP/UDP for port 53`,
+        `telnet ${formData.masterNSIP} 53\n` +
+        `# Check both TCP/UDP for port 53`,
       firewallCommand: `firewall-cmd --add-port=3306/tcp --permanent\n` +
-                      `firewall-cmd --add-port=53/tcp --permanent\n` +
-                      `firewall-cmd --add-port=53/udp --permanent\n` +
-                      `firewall-cmd --reload`
+        `firewall-cmd --add-port=53/tcp --permanent\n` +
+        `firewall-cmd --add-port=53/udp --permanent\n` +
+        `firewall-cmd --reload`
     },
     {
       title: '3. Service Status Verification',
@@ -89,16 +91,16 @@ const PowerDNSConfigurator = () => {
       showFeedback("All required fields must be filled!");
       return;
     }
-  
+
     // Base setup commands
     const baseCommands = [
       'wget http://files.virtualizor.com/pdns_install.sh',
       'chmod +x pdns_install.sh'
     ];
-  
+
     // Installation script selection (master or slave)
     const installScript = `./${type === 'slave' ? 'pdns_slave_install.sh' : 'pdns_install.sh'}`;
-  
+
     // Command parameters in a single line
     const params = [
       `--mysql-username=${formData.mysqlUsername}`,
@@ -108,12 +110,12 @@ const PowerDNSConfigurator = () => {
       `--slavens-ip=${formData.slaveNSIP}`,
       `--slavens-rootpass='${formData.slaveRootPass}'`
     ];
-  
+
     // Optional parameter for non-default SSH port
     if (formData.slaveSSHPort !== '') {
       params.push(`--slavens-sshport=${formData.slaveSSHPort}`);
     }
-  
+
     // Additional parameter for slave configuration
     if (type === 'slave') {
       if (!formData.slaveID) {
@@ -124,22 +126,37 @@ const PowerDNSConfigurator = () => {
       baseCommands[0] = 'wget http://files.virtualizor.com/pdns_slave_install.sh';
       baseCommands[1] = 'chmod +x pdns_slave_install.sh';
     }
-  
+
     // Generating the full single-line command
     const fullCommand = [
       ...baseCommands,
       `${installScript} ${params.join(' ')}`
     ].join('\n');
-  
+
     setGeneratedCommand(fullCommand);
   };
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
       <div className="max-w-4xl mx-auto">
-        <header className="flex items-center gap-4 mb-6">
-          <Server className="text-blue-400 h-8 w-8" />
-          <h1 className="text-3xl font-bold">PowerDNS Configuration Wizard</h1>
+        <header className="flex items-center justify-between bg-gray-800 p-4 rounded-lg shadow-md">
+          {/* Left: Icon & Title */}
+          <div className="flex items-center gap-3">
+            <Server className="text-yellow-400 h-8 w-8" />
+            <h1 className="text-2xl font-semibold text-white">PowerDNS Configuration Wizard</h1>
+          </div>
+
+          {/* Right: Official Docs Link */}
+          <a
+            href="https://www.virtualizor.com/docs/admin/powerdns/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-blue-400 hover:text-blue-500 text-sm font-medium transition duration-200"
+          >
+            <Book className="h-4 w-4" />
+            Official Docs
+            <ExternalLink className="h-4 w-4" />
+          </a>
         </header>
 
         {/* Tabs */}
@@ -148,11 +165,10 @@ const PowerDNSConfigurator = () => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`pb-2 px-4 flex items-center gap-2 ${
-                activeTab === tab 
-                  ? 'border-b-2 ' + (tab === 'troubleshooting' ? 'border-red-500' : 'border-blue-500')
-                  : ''
-              }`}
+              className={`pb-2 px-4 flex items-center gap-2 ${activeTab === tab
+                ? 'border-b-2 ' + (tab === 'troubleshooting' ? 'border-red-500' : 'border-blue-500')
+                : ''
+                }`}
             >
               {tab === 'troubleshooting' && <ShieldAlert className="h-4 w-4 text-red-400" />}
               {tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -171,18 +187,18 @@ const PowerDNSConfigurator = () => {
                   <input
                     type="text"
                     value={formData.mysqlUsername}
-                    onChange={(e) => setFormData({...formData, mysqlUsername: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, mysqlUsername: e.target.value })}
                     className="w-full bg-gray-700 rounded-lg p-2"
                   />
                 </div>
-                
+
                 <div>
                   <label className="block text-sm mb-1">MySQL Password</label>
                   <div className="relative">
                     <input
                       type={showMysqlPass ? "text" : "password"}
                       value={formData.mysqlPassword}
-                      onChange={(e) => setFormData({...formData, mysqlPassword: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, mysqlPassword: e.target.value })}
                       className="w-full bg-gray-700 rounded-lg p-2 pr-10"
                     />
                     <button
@@ -199,7 +215,7 @@ const PowerDNSConfigurator = () => {
                   <input
                     type="text"
                     value={formData.virtServerIP}
-                    onChange={(e) => setFormData({...formData, virtServerIP: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, virtServerIP: e.target.value })}
                     className="w-full bg-gray-700 rounded-lg p-2"
                     placeholder="xxx.xxx.xxx.xxx"
                   />
@@ -213,7 +229,7 @@ const PowerDNSConfigurator = () => {
                   <input
                     type="text"
                     value={formData.masterNSIP}
-                    onChange={(e) => setFormData({...formData, masterNSIP: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, masterNSIP: e.target.value })}
                     className="w-full bg-gray-700 rounded-lg p-2"
                     placeholder="xxx.xxx.xxx.xxx"
                   />
@@ -224,7 +240,7 @@ const PowerDNSConfigurator = () => {
                   <input
                     type="text"
                     value={formData.slaveNSIP}
-                    onChange={(e) => setFormData({...formData, slaveNSIP: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, slaveNSIP: e.target.value })}
                     className="w-full bg-gray-700 rounded-lg p-2"
                     placeholder="xxx.xxx.xxx.xxx"
                   />
@@ -236,7 +252,7 @@ const PowerDNSConfigurator = () => {
                     <input
                       type={showSlavePass ? "text" : "password"}
                       value={formData.slaveRootPass}
-                      onChange={(e) => setFormData({...formData, slaveRootPass: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, slaveRootPass: e.target.value })}
                       className="w-full bg-gray-700 rounded-lg p-2 pr-10"
                     />
                     <button
@@ -254,7 +270,7 @@ const PowerDNSConfigurator = () => {
                     <input
                       type="number"
                       value={formData.slaveID}
-                      onChange={(e) => setFormData({...formData, slaveID: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, slaveID: e.target.value })}
                       className="w-full bg-gray-700 rounded-lg p-2"
                       placeholder="Integer greater than 2"
                     />
@@ -266,7 +282,7 @@ const PowerDNSConfigurator = () => {
                   <input
                     type="number"
                     value={formData.slaveSSHPort}
-                    onChange={(e) => setFormData({...formData, slaveSSHPort: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, slaveSSHPort: e.target.value })}
                     className="w-full bg-gray-700 rounded-lg p-2"
                   />
                 </div>
@@ -284,7 +300,7 @@ const PowerDNSConfigurator = () => {
           </div>
         )}
 
- {/* Add Troubleshooting tab */}
+        {/* Add Troubleshooting tab */}
         {/* Troubleshooting Content */}
         {activeTab === 'troubleshooting' && (
           <div className="bg-gray-800 p-6 rounded-xl space-y-4">
@@ -295,14 +311,13 @@ const PowerDNSConfigurator = () => {
 
             {troubleshootingSteps.map((step, index) => (
               <div key={index} className="border border-red-900/50 rounded-lg p-4">
-                <div 
+                <div
                   className="flex items-center justify-between cursor-pointer"
                   onClick={() => setExpandedStep(expandedStep === index ? null : index)}
                 >
                   <h4 className="font-semibold">{step.title}</h4>
-                  <ChevronDown className={`transform transition-transform ${
-                    expandedStep === index ? 'rotate-180' : ''
-                  }`} />
+                  <ChevronDown className={`transform transition-transform ${expandedStep === index ? 'rotate-180' : ''
+                    }`} />
                 </div>
 
                 {expandedStep === index && (
