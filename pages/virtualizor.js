@@ -7,6 +7,7 @@ import TicketManager from "../components/virtualizor/TicketManager";
 import IPLookup from "../components/virtualizor/IPLookup";
 import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
 import CronManager from "../components/virtualizor/CronManager";
+import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
@@ -18,6 +19,7 @@ export default function SupportPage() {
     { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
     { id: "mysql ", name: "MySQL Repairor", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={20} />, component: <CronManager /> },
+    { id: "powerdns", name: "PowerDNS Configurator", icon: <Network size={20} />, component: <PowerDNSConfigurator /> },
   ];
 
   return (
