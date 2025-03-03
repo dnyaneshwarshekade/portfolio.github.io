@@ -55,108 +55,116 @@ const MySqlRepairGuide = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <header className="flex items-center gap-4">
+      <div className="max-w-7xl mx-auto h-[calc(100vh-3rem)] flex flex-col">
+        <header className="flex items-center gap-4 mb-8">
           <Database className="text-blue-400 h-8 w-8" />
           <h1 className="text-3xl font-bold">MySQL Table Repair Wizard</h1>
         </header>
 
-        <div className="space-y-6">
-          {/* Step 1: Run Cron Job */}
-          <div className="bg-gray-800 p-6 rounded-xl border border-yellow-900/50">
-            <h2 className="text-xl font-semibold mb-4 text-yellow-400">
-              <Clock className="inline mr-2 h-5 w-5" />
-              Initial Steps
-            </h2>
-            <button
-              onClick={generateCronCommand}
-              className="w-full bg-yellow-600 hover:bg-yellow-700 p-4 rounded-lg flex items-center justify-center gap-3 transition-all"
-            >
-              <Clock className="h-5 w-5" />
-              <span>Run Cron Job</span>
-            </button>
-          </div>
-
-          {/* Step 2: Repair DB */}
-          <div className="bg-gray-800 p-6 rounded-xl border border-red-900/50">
-            <h2 className="text-xl font-semibold mb-4 text-red-400">
-              <Wrench className="inline mr-2 h-5 w-5" />
-              Repair Database
-            </h2>
-            <button
-              onClick={generateRepairDbCommand}
-              className="w-full bg-red-600 hover:bg-red-700 p-4 rounded-lg flex items-center justify-center gap-3 transition-all"
-            >
-              <Wrench className="h-5 w-5" />
-              <span>Run Repair DB</span>
-            </button>
-          </div>
-
-          {/* Step 3 & 4: Get Password & Login */}
-          <div className="bg-gray-800 p-6 rounded-xl border border-purple-900/50">
-            <h2 className="text-xl font-semibold mb-4 text-purple-400">
-              <Clipboard className="inline mr-2 h-5 w-5" />
-              MySQL Access
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <button
-                onClick={generateDbPasswordCommand}
-                className="bg-purple-600/30 hover:bg-purple-600/40 p-4 rounded-lg flex items-center gap-3 transition-all"
-              >
-                <Clipboard className="h-5 w-5 text-purple-300" />
-                <span>Get Database Password</span>
-              </button>
-
-              <button
-                onClick={generateLoginCommand}
-                className="bg-blue-600/30 hover:bg-blue-600/40 p-4 rounded-lg flex items-center gap-3 transition-all"
-              >
-                <LogIn className="h-5 w-5 text-blue-300" />
-                <span>Login to MySQL</span>
-              </button>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 flex-grow">
+          {/* Left Panel - Controls */}
+          <div className="grid grid-rows-[auto_auto_auto_1fr] gap-6">
+            {/* Initial Steps */}
+            <div className="bg-gray-800 p-5 rounded-xl border border-yellow-900/50">
+              <h2 className="text-lg font-semibold mb-3 text-yellow-400 flex items-center gap-2">
+                <Clock className="h-5 w-5" /> Initial Steps
+              </h2>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  onClick={generateCronCommand}
+                  className="bg-yellow-600/80 hover:bg-yellow-600 p-3 rounded-lg flex items-center gap-2 text-sm"
+                >
+                  <Clock className="h-4 w-4" />
+                  Run Cron Job
+                </button>
+                <button
+                  onClick={generateRepairDbCommand}
+                  className="bg-red-600/80 hover:bg-red-600 p-3 rounded-lg flex items-center gap-2 text-sm"
+                >
+                  <Wrench className="h-4 w-4" />
+                  Repair Database
+                </button>
+              </div>
             </div>
-          </div>
 
-          {/* Step 5: Table Repair */}
-          <div className="bg-gray-800 p-6 rounded-xl border border-blue-900/50">
-            <h2 className="text-xl font-semibold mb-4 text-blue-400">
-              <AlertCircle className="inline mr-2 h-5 w-5" />
-              Table Repair Process
-            </h2>
-            <label className="block text-sm font-medium">
-              Enter Table Name
+            {/* MySQL Access */}
+            <div className="bg-gray-800 p-5 rounded-xl border border-purple-900/50">
+              <h2 className="text-lg font-semibold mb-3 text-purple-400 flex items-center gap-2">
+                <Clipboard className="h-5 w-5" /> MySQL Access
+              </h2>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  onClick={generateDbPasswordCommand}
+                  className="bg-purple-600/30 hover:bg-purple-600/40 p-3 rounded-lg flex items-center gap-2 text-sm"
+                >
+                  <Clipboard className="h-4 w-4" />
+                  Get Password
+                </button>
+                <button
+                  onClick={generateLoginCommand}
+                  className="bg-blue-600/30 hover:bg-blue-600/40 p-3 rounded-lg flex items-center gap-2 text-sm"
+                >
+                  <LogIn className="h-4 w-4" />
+                  MySQL Login
+                </button>
+              </div>
+            </div>
+
+            {/* Table Repair Input */}
+            <div className="bg-gray-800 p-5 rounded-xl border border-blue-900/50">
+              <h2 className="text-lg font-semibold mb-3 text-blue-400 flex items-center gap-2">
+                <AlertCircle className="h-5 w-5" /> Table Repair
+              </h2>
               <input
                 type="text"
                 value={tableName}
                 onChange={(e) => setTableName(e.target.value)}
-                className="mt-1 block w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/50"
-                placeholder="e.g. tasks, storage_servers"
+                className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-2 text-sm mb-3"
+                placeholder="Enter table name"
               />
-            </label>
-            <button
-              onClick={generateTableRepairCommands}
-              className="w-full bg-blue-600 hover:bg-blue-700 p-4 rounded-lg flex items-center justify-center gap-3 transition-all mt-4"
-              disabled={!tableName}
-            >
-              <CheckCircle className="h-5 w-5" />
-              <span>Generate Repair Commands</span>
-            </button>
+              <button
+                onClick={generateTableRepairCommands}
+                className="w-full bg-blue-600/80 hover:bg-blue-600 p-2 rounded-lg text-sm"
+                disabled={!tableName}
+              >
+                Generate Repair Commands
+              </button>
+            </div>
+
+            {/* Status Feedback */}
+            <div className="bg-gray-800 p-5 rounded-xl border border-green-900/50 mt-auto">
+              <h2 className="text-lg font-semibold mb-2 text-green-400 flex items-center gap-2">
+                <CheckCircle className="h-5 w-5" /> System Status
+              </h2>
+              <div className="text-sm text-gray-400">
+                <p>• MySQL Service: Running</p>
+                <p>• Disk Space: 84GB Free</p>
+                <p>• Last Repair: 2 hours ago</p>
+              </div>
+            </div>
           </div>
 
-          {/* Terminal Output */}
-          <div className="bg-black p-6 rounded-xl border-2 border-gray-700">
+          {/* Right Panel - Terminal */}
+          <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col">
             <div className="flex items-center gap-3 mb-4 text-blue-400">
               <Terminal className="h-5 w-5" />
               <h3 className="text-lg font-semibold">Terminal Commands</h3>
             </div>
-
-            <div className="space-y-4 h-96 overflow-y-auto pr-2">
+            
+            <div className="flex-grow overflow-y-auto pr-2 space-y-3">
               {logs.map((log, index) => (
                 <div key={index} className="group relative">
-                  {log.instruction && <p className="text-gray-400 text-sm mb-1">{log.instruction}</p>}
-                  <div className="flex items-center justify-between bg-gray-900/50 p-3 rounded-lg">
-                    <code className="text-green-400 font-mono break-all">{log.command}</code>
-                    <button onClick={() => copyCommand(index)} className="text-gray-400 hover:text-gray-200 ml-2">
+                  {log.instruction && (
+                    <p className="text-gray-400 text-xs mb-1">{log.instruction}</p>
+                  )}
+                  <div className="flex items-center justify-between bg-gray-900/50 p-2 rounded-lg">
+                    <code className="text-green-400 text-sm font-mono break-all">
+                      {log.command}
+                    </code>
+                    <button
+                      onClick={() => copyCommand(index)}
+                      className="text-gray-400 hover:text-gray-200 ml-2 shrink-0"
+                    >
                       <Clipboard className="h-4 w-4" />
                     </button>
                   </div>
@@ -166,10 +174,13 @@ const MySqlRepairGuide = () => {
           </div>
         </div>
 
-        {copyFeedback && <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">{copyFeedback}</div>}
+        {copyFeedback && (
+          <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
+            {copyFeedback}
+          </div>
+        )}
       </div>
     </div>
   );
 };
-
 export default MySqlRepairGuide;
