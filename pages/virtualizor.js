@@ -29,7 +29,8 @@ export default function SupportPage() {
         Select a tool to manage your server configurations.
       </p>
       <p className="text-orange-500 font-bold text-center">
-        Note – This is for internal use only and not for public use. Also, this is not an official tool and is in the beta version.
+        Note – This is for internal use only and not for public use. Also, this is not an official tool and is in the beta version. 
+        If you fonund this URL from Anywhere do not use without consult with virtualizor Support Team.
       </p>
 
       {/* Mobile Dropdown */}
