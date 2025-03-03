@@ -26,6 +26,7 @@ const NetworkConfigGenerator = () => {
     return parts.reduce((acc, part) => acc + part.toString(2).replace(/0/g, '').length, 0);
   };
 
+
   const generateConfig = () => {
     let config = '';
     const cidr = netmaskToCIDR(ipv4Netmask);
