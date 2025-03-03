@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Settings, Network, FileText } from "lucide-react";
+import { Settings, Network, FileText, Database,Terminal,Globe } from "lucide-react";
 
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
@@ -12,10 +12,10 @@ export default function SupportPage() {
 
   const tools = [
     { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
-    { id: "iplookup", name: "IP Lookup for virtulizor servers", icon: <Network size={20} />, component: <IPLookup /> },   
-    { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Settings size={20} />, component: <VirtualizorCommandGenerator /> },
+    { id: "iplookup", name: "IP Lookup for virtulizor servers", icon: <Globe size={20} />, component: <IPLookup /> },   
+    { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager/> },
-    { id: "mysql ", name: "MySQL Repairor", icon: <FileText size={20} />, component: <MySqlRepairGuide/> },
+    { id: "mysql ", name: "MySQL Repairor", icon: <Database size={20} />, component: <MySqlRepairGuide/> },
   ];
 
   return (
