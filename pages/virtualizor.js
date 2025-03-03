@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Settings, Network, FileText, Database,Terminal,Globe } from "lucide-react";
+import { Settings, Network, FileText, Database, Terminal, Globe } from "lucide-react";
 
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
@@ -13,18 +13,23 @@ export default function SupportPage() {
 
   const tools = [
     { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
-    { id: "iplookup", name: "IP Lookup for virtulizor servers", icon: <Globe size={20} />, component: <IPLookup /> },   
+    { id: "iplookup", name: "IP Lookup for virtulizor servers", icon: <Globe size={20} />, component: <IPLookup /> },
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={20} />, component: <VirtualizorCommandGenerator /> },
-    { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager/> },
-    { id: "mysql ", name: "MySQL Repairor", icon: <Database size={20} />, component: <MySqlRepairGuide/> },
+    { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
+    { id: "mysql ", name: "MySQL Repairor", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={20} />, component: <CronManager /> },
   ];
 
   return (
     <div className="container mx-auto p-4 sm:p-8">
-      <h1 className="text-2xl text-blue-400 text-center">Virtualizor Support Tools to simplify work</h1>
-      <p className="text-gray-300 text-center mb-6 sm:mb-8">
+      <h1 className="text-2xl text-blue-400 text-center">
+        Virtualizor Support Tools to Simplify Work
+      </h1>
+      <p className="text-gray-300 text-center mb-2 sm:mb-4">
         Select a tool to manage your server configurations.
+      </p>
+      <p className="text-orange-500 font-bold text-center">
+        Note – This is for internal use only and not for public use. Also, this is not an official tool and is in the beta version.
       </p>
 
       {/* Mobile Dropdown */}
@@ -51,11 +56,10 @@ export default function SupportPage() {
               <li
                 key={tool.id}
                 onClick={() => setSelectedTool(tool.id)}
-                className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition ${
-                  selectedTool === tool.id
-                    ? "bg-blue-600 text-white"
-                    : "text-gray-300 hover:bg-gray-700"
-                }`}
+                className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition ${selectedTool === tool.id
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-300 hover:bg-gray-700"
+                  }`}
               >
                 {tool.icon}
                 <span>{tool.name}</span>
