@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Network, ExternalLink, Book } from 'lucide-react';
+import { Network, ExternalLink, Book, Clipboard, Download, Server, Cpu, Terminal, ChevronDown } from 'lucide-react';
 
-export default function NetworkConfigGenerator() {
+const NetworkConfigGenerator = () => {
+  // Original state management
   const [os, setOs] = useState('centos7');
   const [interfaceName, setInterfaceName] = useState('eth0');
   const [ipv4Address, setIpv4Address] = useState('');
@@ -15,7 +16,10 @@ export default function NetworkConfigGenerator() {
   const [isHetzner, setIsHetzner] = useState(false);
   const [useBond, setUseBond] = useState(false);
   const [bondInterfaces, setBondInterfaces] = useState('');
+  const [copyFeedback, setCopyFeedback] = useState(null);
+  const [expandedAdvanced, setExpandedAdvanced] = useState(false);
 
+  // Preserved original logic
   const netmaskToCIDR = (netmask) => {
     const parts = netmask.split('.').map(Number);
     if (parts.length !== 4) return '';
@@ -133,10 +137,14 @@ iface viifbr0 inet static
     setGeneratedConfig(config);
   };
 
-  const copyToClipboard = () => {
-    if (generatedConfig) {
-      navigator.clipboard.writeText(generatedConfig);
-      alert('Configuration copied to clipboard!');
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedConfig);
+      setCopyFeedback('Configuration copied to clipboard!');
+      setTimeout(() => setCopyFeedback(null), 2000);
+    } catch (err) {
+      setCopyFeedback('Failed to copy configuration!');
+      setTimeout(() => setCopyFeedback(null), 2000);
     }
   };
 
@@ -165,47 +173,44 @@ iface viifbr0 inet static
     switch (os) {
       case 'ubuntu_netplan':
         return (
-          <div style={styles.instructions}>
-            <h3 style={styles.instructionsTitle}>Ubuntu Netplan Instructions</h3>
-            <ol style={styles.instructionsList}>
-              <li>Note : Take a backup of your of file</li>
-              <li>Save configuration to: <code>/etc/netplan/yourserverfilename.yaml</code></li>
-              <li>Apply configuration: <code>sudo netplan apply</code></li>
-              <li>Install required package: <code>sudo apt install bridge-utils</code></li>
-              <li>correct the syntax as per the kvm bridge guide from the office doc </li>
-              {isHetzner && <li>Hetzner: IPv4 gateway configured via static routes</li>}
-              {useBond && <li>Bond configuration requires LACP-enabled switch</li>}
-              <li style={styles.note}>Replace all placeholder values (MAC, IPs, Gateways) with actual values</li>
+          <div className="space-y-2 text-sm">
+            <h4 className="font-semibold text-blue-400">Ubuntu Netplan Instructions</h4>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Backup existing config: <code className="text-green-400">sudo cp /etc/netplan/*.yaml ~/backup/</code></li>
+              {/* <li>Save to: <code className="text-green-400">/etc/netplan/{filename}</code></li> */}
+              <li>Apply: <code className="text-green-400">sudo netplan apply</code></li>
+              {isHetzner && <li>Hetzner: Verify static routes in configuration</li>}
+              {useBond && <li>Ensure network switch supports LACP bonding</li>}
             </ol>
           </div>
         );
       case 'centos7':
         return (
-          <div style={styles.instructions}>
-            <h3 style={styles.instructionsTitle}>CentOS 7 Instructions</h3>
-            <ol style={styles.instructionsList}>
-              <li>Save files in <code>/etc/sysconfig/network-scripts/</code></li>
-              <li>Restart network: <code>systemctl restart network</code></li>
+          <div className="space-y-2 text-sm">
+            <h4 className="font-semibold text-blue-400">CentOS 7 Instructions</h4>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Save files to: <code className="text-green-400">/etc/sysconfig/network-scripts/</code></li>
+              <li>Restart network: <code className="text-green-400">systemctl restart network</code></li>
             </ol>
           </div>
         );
       case 'almalinux8':
         return (
-          <div style={styles.instructions}>
-            <h3 style={styles.instructionsTitle}>AlmaLinux 8 Instructions</h3>
-            <ol style={styles.instructionsList}>
-              <li>Run commands as root user</li>
-              <li>Verify: <code>nmcli connection show</code></li>
+          <div className="space-y-2 text-sm">
+            <h4 className="font-semibold text-blue-400">AlmaLinux 8 Instructions</h4>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Run as root: <code className="text-green-400">chmod +x bridge-setup.sh && ./bridge-setup.sh</code></li>
+              <li>Verify: <code className="text-green-400">nmcli connection show</code></li>
             </ol>
           </div>
         );
       case 'ubuntu_legacy':
         return (
-          <div style={styles.instructions}>
-            <h3 style={styles.instructionsTitle}>Ubuntu Legacy Instructions</h3>
-            <ol style={styles.instructionsList}>
-              <li>Save to <code>/etc/network/interfaces</code></li>
-              <li>Restart networking: <code>systemctl restart networking</code></li>
+          <div className="space-y-2 text-sm">
+            <h4 className="font-semibold text-blue-400">Ubuntu Legacy Instructions</h4>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Save to: <code className="text-green-400">/etc/network/interfaces</code></li>
+              <li>Restart: <code className="text-green-400">systemctl restart networking</code></li>
             </ol>
           </div>
         );
@@ -214,262 +219,259 @@ iface viifbr0 inet static
   };
 
   return (
-    <div style={styles.container}>
-<header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-lg shadow-md w-full">
-      {/* Left: Icon & Title */}
-      <div className="flex items-center gap-3">
-        <Network className="text-green-400 h-8 w-8" />
-        <h1 className="text-xl md:text-2xl font-semibold text-white text-center md:text-left">
-          Network Bridge Config Generator
-        </h1>
-      </div>
+    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
+      <div className="max-w-6xl mx-auto">
+        <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+          <div className="flex items-center gap-3">
+            <Network className="text-blue-400 h-8 w-8" />
+            <h1 className="text-2xl font-bold">Virtualizor Network Config Generator</h1>
+          </div>
+          <a 
+            href="https://www.virtualizor.com/docs/install/install-kvm/" 
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
+          >
+            <Book className="h-4 w-4" />
+            Official Documentation
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </header>
 
-      {/* Right: Official Docs Link */}
-      <a 
-        href="https://www.virtualizor.com/docs/install/install-kvm/" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 text-blue-400 hover:text-blue-500 text-sm font-medium transition duration-200 mt-3 md:mt-0"
-      >
-        <Book className="h-4 w-4" />
-        Official Docs
-        <ExternalLink className="h-4 w-4" />
-      </a>
-    </header>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_2fr] gap-6">
+          {/* Configuration Panel */}
+          <div className="bg-gray-800 p-6 rounded-xl space-y-6">
+            <div className="space-y-4">
+              {/* OS Selection */}
+              <div>
+                <label className="block text-sm font-medium mb-2 flex items-center gap-2">
+                  <Server className="h-4 w-4 text-blue-400" />
+                  Operating System
+                </label>
+                <select
+                  value={os}
+                  onChange={(e) => setOs(e.target.value)}
+                  className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="centos7">CentOS 7</option>
+                  <option value="almalinux8">AlmaLinux 8</option>
+                  <option value="ubuntu_legacy">Ubuntu Legacy</option>
+                  <option value="ubuntu_netplan">Ubuntu Netplan</option>
+                </select>
+              </div>
 
-      <div style={styles.form}>
-        <label>OS Type:</label>
-        <select value={os} onChange={(e) => setOs(e.target.value)} style={styles.input}>
-          <option value="centos7">CentOS 7</option>
-          <option value="almalinux8">AlmaLinux 8</option>
-          <option value="ubuntu_legacy">Ubuntu Legacy</option>
-          <option value="ubuntu_netplan">Ubuntu Netplan</option>
-        </select>
-
-        {os === 'ubuntu_netplan' && (
-          <>
-            <label style={styles.checkboxLabel}>
-              <input
-                type="checkbox"
-                checked={isHetzner}
-                onChange={(e) => setIsHetzner(e.target.checked)}
-                style={styles.checkbox}
-              />
-              Hetzner Server
-            </label>
-
-            <label style={styles.checkboxLabel}>
-              <input
-                type="checkbox"
-                checked={useBond}
-                onChange={(e) => setUseBond(e.target.checked)}
-                style={styles.checkbox}
-              />
-              Use Bond Network
-            </label>
-
-            {useBond && (
-              <>
-                <label>Bond Interfaces (comma-separated):</label>
+              {/* Network Interface */}
+              <div>
+                <label className="block text-sm font-medium mb-2 flex items-center gap-2">
+                  <Cpu className="h-4 w-4 text-blue-400" />
+                  Network Interface
+                </label>
                 <input
                   type="text"
-                  value={bondInterfaces}
-                  onChange={(e) => setBondInterfaces(e.target.value)}
-                  placeholder="eth0,eth1"
-                  style={styles.input}
+                  value={interfaceName}
+                  onChange={(e) => setInterfaceName(e.target.value)}
+                  className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                  placeholder="eth0"
                 />
-              </>
-            )}
+              </div>
 
-            <label>IPv6 Address:</label>
-            <input
-              type="text"
-              value={ipv6Address}
-              onChange={(e) => setIpv6Address(e.target.value)}
-              placeholder="2001:db8::1/64"
-              style={styles.input}
-            />
+              {/* IPv4 Configuration */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-sm font-medium mb-1">IPv4 Address</label>
+                  <input
+                    type="text"
+                    value={ipv4Address}
+                    onChange={(e) => setIpv4Address(e.target.value)}
+                    className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                    placeholder="192.168.1.10"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1">Netmask</label>
+                  <input
+                    type="text"
+                    value={ipv4Netmask}
+                    onChange={(e) => setIpv4Netmask(e.target.value)}
+                    className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                    placeholder="255.255.255.0"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-1">Gateway</label>
+                  <input
+                    type="text"
+                    value={ipv4Gateway}
+                    onChange={(e) => setIpv4Gateway(e.target.value)}
+                    className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                    placeholder="192.168.1.1"
+                  />
+                </div>
+              </div>
 
-            <label>IPv6 Gateway:</label>
-            <input
-              type="text"
-              value={ipv6Gateway}
-              onChange={(e) => setIpv6Gateway(e.target.value)}
-              placeholder="2001:db8::ffff"
-              style={styles.input}
-            />
+              {/* DNS Servers */}
+              <div>
+                <label className="block text-sm font-medium mb-2">DNS Servers</label>
+                <input
+                  type="text"
+                  value={dnsServers}
+                  onChange={(e) => setDnsServers(e.target.value)}
+                  className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                  placeholder="8.8.8.8, 8.8.4.4"
+                />
+              </div>
 
-            <label>MAC Address:</label>
-            <input
-              type="text"
-              value={macAddress}
-              onChange={(e) => setMacAddress(e.target.value)}
-              placeholder="00:16:3e:7f:ae:93"
-              style={styles.input}
-            />
-          </>
-        )}
+              {/* Advanced Options */}
+              <div className="border-t border-gray-700 pt-4">
+                <button
+                  onClick={() => setExpandedAdvanced(!expandedAdvanced)}
+                  className="flex items-center gap-2 text-blue-400 hover:text-blue-300 w-full"
+                >
+                  <ChevronDown className={`transition-transform ${expandedAdvanced ? 'rotate-180' : ''}`} />
+                  <span>Advanced Configuration</span>
+                </button>
 
-        <label>Network Interface:</label>
-        <input
-          type="text"
-          value={interfaceName}
-          onChange={(e) => setInterfaceName(e.target.value)}
-          style={styles.input}
-        />
+                {expandedAdvanced && (
+                  <div className="mt-4 space-y-4">
+                    {os === 'ubuntu_netplan' && (
+                      <>
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="checkbox"
+                            checked={isHetzner}
+                            onChange={(e) => setIsHetzner(e.target.checked)}
+                            className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded"
+                          />
+                          <label className="text-sm">Hetzner Server Configuration</label>
+                        </div>
 
-        <label>IPv4 Address:</label>
-        <input
-          type="text"
-          value={ipv4Address}
-          onChange={(e) => setIpv4Address(e.target.value)}
-          style={styles.input}
-        />
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="checkbox"
+                            checked={useBond}
+                            onChange={(e) => setUseBond(e.target.checked)}
+                            className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded"
+                          />
+                          <label className="text-sm">Bond Interface confguration</label>
+                        </div>
 
-        <label>IPv4 Netmask:</label>
-        <input
-          type="text"
-          value={ipv4Netmask}
-          onChange={(e) => setIpv4Netmask(e.target.value)}
-          style={styles.input}
-        />
+                        {useBond && (
+                          <div>
+                            <label className="block text-sm font-medium mb-2">Bond Interfaces</label>
+                            <input
+                              type="text"
+                              value={bondInterfaces}
+                              onChange={(e) => setBondInterfaces(e.target.value)}
+                              className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                              placeholder="eth0, eth1"
+                            />
+                          </div>
+                        )}
 
-        <label>IPv4 Gateway:</label>
-        <input
-          type="text"
-          value={ipv4Gateway}
-          onChange={(e) => setIpv4Gateway(e.target.value)}
-          style={styles.input}
-        />
+                        <div>
+                          <label className="block text-sm font-medium mb-2">IPv6 Address</label>
+                          <input
+                            type="text"
+                            value={ipv6Address}
+                            onChange={(e) => setIpv6Address(e.target.value)}
+                            className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                            placeholder="2001:db8::1/64"
+                          />
+                        </div>
 
-        <label>DNS Servers (comma-separated):</label>
-        <input
-          type="text"
-          value={dnsServers}
-          onChange={(e) => setDnsServers(e.target.value)}
-          style={styles.input}
-        />
+                        <div>
+                          <label className="block text-sm font-medium mb-2">IPv6 Gateway</label>
+                          <input
+                            type="text"
+                            value={ipv6Gateway}
+                            onChange={(e) => setIpv6Gateway(e.target.value)}
+                            className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                            placeholder="2001:db8::ffff"
+                          />
+                        </div>
 
-        <button onClick={generateConfig} style={styles.button}>
-          Generate Configuration
-        </button>
-      </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-2">MAC Address</label>
+                          <input
+                            type="text"
+                            value={macAddress}
+                            onChange={(e) => setMacAddress(e.target.value)}
+                            className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
+                            placeholder="00:16:3e:7f:ae:93"
+                          />
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
 
-      {getInstructions()}
-
-      <div style={styles.configBox}>
-        <div style={styles.configHeader}>
-          <span style={styles.filename}>
-            {os === 'ubuntu_netplan' ? '01-netcfg.yaml' :
-              os === 'almalinux8' ? 'bridge-commands.sh' :
-                os === 'ubuntu_legacy' ? 'interfaces' : 'ifcfg-viifbr0'}
-          </span>
-          <div style={styles.buttonGroup}>
-            <button onClick={copyToClipboard} style={styles.button}>
-              Copy
-            </button>
-            <button onClick={downloadConfig} style={styles.button}>
-              Download
+            <button
+              onClick={generateConfig}
+              className="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg flex items-center justify-center gap-2 transition-colors"
+            >
+              Generate Network Configuration
             </button>
           </div>
+
+          {/* Output Panel */}
+          <div className="bg-gray-800 p-6 rounded-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold flex items-center gap-2">
+                <Terminal className="h-5 w-5 text-blue-400" />
+                Configuration Output
+              </h3>
+              <div className="flex gap-2">
+                <button
+                  onClick={copyToClipboard}
+                  className="p-2 rounded-lg bg-gray-700 hover:bg-gray-600 transition-colors"
+                  disabled={!generatedConfig}
+                >
+                  <Clipboard className="h-5 w-5" />
+                </button>
+                <button
+                  onClick={downloadConfig}
+                  className="p-2 rounded-lg bg-gray-700 hover:bg-gray-600 transition-colors"
+                  disabled={!generatedConfig}
+                >
+                  <Download className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-black p-4 rounded-lg border border-gray-700 max-h-[500px] overflow-auto">
+              {generatedConfig ? (
+                <pre className="text-green-400 font-mono text-sm whitespace-pre-wrap">
+                  {generatedConfig}
+                </pre>
+              ) : (
+                <div className="text-gray-400 text-center py-4">
+                  Generate configuration to see results
+                </div>
+              )}
+            </div>
+
+            {generatedConfig && (
+              <div className="bg-gray-700 p-4 rounded-lg">
+                <h4 className="text-sm font-semibold mb-2 flex items-center gap-2 text-blue-400">
+                  <Book className="h-4 w-4" />
+                  Implementation Instructions
+                </h4>
+                {getInstructions()}
+              </div>
+            )}
+          </div>
         </div>
-        <pre style={styles.editor}>{generatedConfig}</pre>
+
+        {copyFeedback && (
+          <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
+            {copyFeedback}
+          </div>
+        )}
       </div>
     </div>
   );
-}
-
-const styles = {
-  container: {
-    maxWidth: '800px',
-    margin: '2rem auto',
-    padding: '1rem',
-    backgroundColor: '#1e1e1e',
-    borderRadius: '4px',
-    color: '#d4d4d4',
-    fontFamily: 'monospace'
-  },
-  title: {
-    textAlign: 'center',
-    color: '#569cd6',
-    marginBottom: '1.5rem'
-  },
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
-    marginBottom: '1rem'
-  },
-  input: {
-    padding: '0.5rem',
-    borderRadius: '4px',
-    border: '1px solid #3c3c3c',
-    backgroundColor: '#252526',
-    color: '#d4d4d4'
-  },
-  checkboxLabel: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    margin: '10px 0'
-  },
-  checkbox: {
-    width: '16px',
-    height: '16px'
-  },
-  configBox: {
-    border: '1px solid #3c3c3c',
-    borderRadius: '4px',
-    marginTop: '1rem'
-  },
-  configHeader: {
-    backgroundColor: '#252526',
-    padding: '0.5rem',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderBottom: '1px solid #3c3c3c'
-  },
-  filename: {
-    color: '#9cdcfe'
-  },
-  editor: {
-    backgroundColor: '#1e1e1e',
-    padding: '1rem',
-    whiteSpace: 'pre-wrap',
-    minHeight: '200px',
-    color: '#d4d4d4'
-  },
-  buttonGroup: {
-    display: 'flex',
-    gap: '0.5rem'
-  },
-  button: {
-    backgroundColor: '#007acc',
-    color: 'white',
-    padding: '0.5rem 1rem',
-    borderRadius: '4px',
-    cursor: 'pointer',
-    border: 'none'
-  },
-  instructions: {
-    backgroundColor: '#252526',
-    padding: '1rem',
-    borderRadius: '4px',
-    margin: '1rem 0'
-  },
-  instructionsTitle: {
-    color: '#569cd6',
-    marginTop: 0
-  },
-  instructionsList: {
-    lineHeight: '1.6',
-    margin: '0.5rem 0'
-  },
-  note: {
-    backgroundColor: '#3a3d41',
-    padding: '0.5rem',
-    borderRadius: '4px',
-    margin: '0.5rem 0'
-  }
 };
+
+export default NetworkConfigGenerator;
