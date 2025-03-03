@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Settings, Network, FileText, Database, Terminal, Globe } from "lucide-react";
+import { Settings, Network, FileText, Database, Terminal, Globe, Server } from "lucide-react";
 
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
@@ -19,7 +19,7 @@ export default function SupportPage() {
     { id: "Replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
     { id: "mysql ", name: "MySQL Repairor", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={20} />, component: <CronManager /> },
-    { id: "powerdns", name: "PowerDNS Configurator", icon: <Network size={20} />, component: <PowerDNSConfigurator /> },
+    { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={20} />, component: <PowerDNSConfigurator /> },
   ];
 
   return (
