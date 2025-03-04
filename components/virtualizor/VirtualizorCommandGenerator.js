@@ -168,25 +168,41 @@ const VirtualizorCommandGenerator = () => {
               </div>
 
               <div className="relative w-full max-w-lg mx-auto">
-                <label className="block text-sm font-medium mb-2 text-white">Mirror URL</label>
-                <div className="relative group">
-                  <input
-                    type="text"
-                    value={mirrorUrl}
-                    onChange={(e) => setMirrorUrl(e.target.value)}
-                    className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
-                    placeholder="s0.softaculous.com"
-                  />
+  <label className="block text-sm font-medium mb-2 text-white">
+    Mirror URL
+  </label>
 
-                  {/* Terminal-style Tooltip - Appears on the left */}
-                  <div className="absolute right-full top-1/2 transform -translate-y-1/2 mr-2 w-auto max-w-xs bg-black text-green-400 font-mono text-xs p-3 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-95 group-hover:scale-100 z-10 border border-green-500">
-                    <span className="block text-green-300 font-bold mb-1">$ Terminal Command to check fastest URL:</span>
-                    <pre className="whitespace-pre-wrap text-green-400">
-                      for i in &#123;0..8&#125;; do echo "Checking s$i.softaculous.com"; traceroute s$i.softaculous.com; done
-                    </pre>
-                  </div>
-                </div>
-              </div>
+  <div className="relative group">
+    <input
+      type="text"
+      value={mirrorUrl}
+      onChange={(e) => setMirrorUrl(e.target.value)}
+      className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm text-white placeholder-gray-400 
+                focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
+      placeholder="s0.softaculous.com"
+    />
+
+    {/* Tooltip - Appears on hover/focus */}
+    <div className="absolute left-1/2 top-full mt-2 transform -translate-x-1/2 w-72 sm:w-80 bg-black text-green-400 font-mono text-xs p-4 rounded-lg 
+                    shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-95 group-hover:scale-100 z-10 
+                    border border-green-500">
+      {/* Tooltip Arrow */}
+      <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-black border-l border-t border-green-500 rotate-45"></div>
+
+      <span className="block text-green-300 font-bold mb-2">$ Available Virtualizor Mirrors:</span>
+      <pre className="whitespace-pre-wrap text-green-400 leading-relaxed">
+        s0 - NY, USA{'\n'}
+        s1 - Montreal, Canada{'\n'}
+        s2 - Germany{'\n'}
+        s3 - Germany{'\n'}
+        s4 - Germany{'\n'}
+        s5 - Germany{'\n'}
+        s7 - Montreal, Canada{'\n'}
+        s8 - Singapore
+      </pre>
+    </div>
+  </div>
+</div>
 
               {(kernel === 'xcp' || kernel === 'xenserver') && (
                 <>
