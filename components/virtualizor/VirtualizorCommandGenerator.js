@@ -8,7 +8,7 @@ const VirtualizorCommandGenerator = () => {
   const [kernel, setKernel] = useState('kvm');
   const [noos, setNoos] = useState(false);
   const [beta, setBeta] = useState(false);
-  const [nestedVirt, setNestedVirt] = useState(false);
+  // const [nestedVirt, setNestedVirt] = useState(false);
   const [lvg, setLvg] = useState('');
   const [interfaceName, setInterfaceName] = useState('');
   const [license, setLicense] = useState('');
@@ -178,9 +178,9 @@ const VirtualizorCommandGenerator = () => {
                     placeholder="s0.softaculous.com"
                   />
 
-                  {/* Terminal-style Tooltip */}
-                  <div className="absolute left-0 bottom-full mb-2 w-auto max-w-xs bg-black text-green-400 font-mono text-xs p-3 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 transform scale-95 group-hover:scale-100 z-10 border border-green-500">
-                    <span className="block text-green-300 font-bold mb-1">$ Terminal Command:</span>
+                  {/* Terminal-style Tooltip - Appears on the left */}
+                  <div className="absolute right-full top-1/2 transform -translate-y-1/2 mr-2 w-auto max-w-xs bg-black text-green-400 font-mono text-xs p-3 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-95 group-hover:scale-100 z-10 border border-green-500">
+                    <span className="block text-green-300 font-bold mb-1">$ Terminal Command to check fastest URL:</span>
                     <pre className="whitespace-pre-wrap text-green-400">
                       for i in &#123;0..8&#125;; do echo "Checking s$i.softaculous.com"; traceroute s$i.softaculous.com; done
                     </pre>
