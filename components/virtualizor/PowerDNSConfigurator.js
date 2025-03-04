@@ -35,7 +35,7 @@ const PowerDNSConfigurator = () => {
     {
       title: '1. Fresh VPS Setup Recommended',
       content: `If installer fails, start with fresh VPS images to avoid lingering configuration issues.`,
-      command: 'rm -rf /etc/pdns/ /etc/mysql/ && reboot'
+      command: 'reinstall the VPS with fresh OS image'
     },
     {
       title: '2. Network Connectivity Check',
