@@ -8,7 +8,7 @@ const VirtualizorCommandGenerator = () => {
   const [kernel, setKernel] = useState('kvm');
   const [noos, setNoos] = useState(false);
   const [beta, setBeta] = useState(false);
-  const [nestedVirt, setNestedVirt] = useState(false);
+  // const [nestedVirt, setNestedVirt] = useState(false);
   const [lvg, setLvg] = useState('');
   const [interfaceName, setInterfaceName] = useState('');
   const [license, setLicense] = useState('');
@@ -133,7 +133,7 @@ const VirtualizorCommandGenerator = () => {
                 <label className="text-sm">Use Beta Version (beta)</label>
               </div>
 
-              {kernel === 'kvm' && (
+              {/* {kernel === 'kvm' && (
                 <div className="flex items-center gap-3">
                   <input
                     type="checkbox"
@@ -143,7 +143,7 @@ const VirtualizorCommandGenerator = () => {
                   />
                   <label className="text-sm">Enable Nested Virtualization</label>
                 </div>
-              )}
+              )} */}
             </div>
 
             {/* Additional Fields */}
