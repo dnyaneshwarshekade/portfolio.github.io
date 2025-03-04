@@ -58,13 +58,13 @@ const VirtualizorCommandGenerator = () => {
     command += ` kernel=${kernel}`;
     if (noos) command += ' noos=true';
     if (beta) command += ' beta=true';
-    if (nestedVirt && kernel === 'kvm') command += ' nested_virt=1';
-    if (lvg) command += ` lvg=${lvg}`;
-    if (interfaceName) command += ` interface=${interfaceName}`;
+    // if (nestedVirt && kernel === 'kvm') command += ' nested_virt=1';
+    // if (lvg) command += ` lvg=${lvg}`;
+    // if (interfaceName) command += ` interface=${interfaceName}`;
     if (license) command += ` license=${license}`;
     if (mirrorUrl) command += ` mirror_url=${mirrorUrl}`;
-    if (repoSize && (kernel === 'xcp' || kernel === 'xenserver')) command += ` repo_size=${repoSize}`;
-    if (virtmediaVG && kernel === 'xcp') command += ` virtmedia_VG=${virtmediaVG}`;
+    // if (repoSize && (kernel === 'xcp' || kernel === 'xenserver')) command += ` repo_size=${repoSize}`;
+    // if (virtmediaVG && kernel === 'xcp') command += ` virtmedia_VG=${virtmediaVG}`;
 
     return command;
   };
