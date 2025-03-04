@@ -10,7 +10,8 @@ import {
   EyeOff,
   ShieldAlert,
   Book,
-  ExternalLink
+  ExternalLink,
+  Crown
 } from 'lucide-react';
 
 const PowerDNSConfigurator = () => {
@@ -159,22 +160,29 @@ const PowerDNSConfigurator = () => {
           </a>
         </header>
 
-        {/* Tabs */}
-        <div className="flex gap-4 mb-6 border-b border-gray-700">
-          {['master', 'Additional slave', 'troubleshooting'].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`pb-2 px-4 flex items-center gap-2 ${activeTab === tab
-                ? 'border-b-2 ' + (tab === 'troubleshooting' ? 'border-red-500' : 'border-blue-500')
-                : ''
-                }`}
-            >
-              {tab === 'troubleshooting' && <ShieldAlert className="h-4 w-4 text-red-400" />}
-              {tab.charAt(0).toUpperCase() + tab.slice(1)}
-            </button>
-          ))}
-        </div>
+{/* Enhanced Tabs */}
+<div className="flex gap-4 mb-6 border-b border-gray-700">
+  {['master', 'Additional slave', 'troubleshooting'].map((tab) => (
+    <button
+      key={tab}
+      onClick={() => setActiveTab(tab)}
+      className={`pb-2 px-4 flex items-center gap-2 transition-all duration-300 
+        ${activeTab === tab
+          ? 'border-b-2 ' + (tab === 'troubleshooting' ? 'border-red-500 text-red-500' : 'border-blue-500 text-blue-500')
+          : 'text-gray-400 hover:text-gray-200 hover:border-b-2 hover:border-gray-400'
+        }`}
+    >
+      {/* Icons for Tabs */}
+      {tab === 'master' && <Crown className="h-4 w-4" />}
+      {tab === 'Additional slave' && <Server className="h-4 w-4" />}
+      {tab === 'troubleshooting' && <ShieldAlert className="h-4 w-4" />}
+
+      <span className="font-medium text-sm sm:text-base">
+        {tab.charAt(0).toUpperCase() + tab.slice(1)}
+      </span>
+    </button>
+  ))}
+</div>
 
         {/* Configuration Form */}
         {activeTab !== 'troubleshooting' && (
