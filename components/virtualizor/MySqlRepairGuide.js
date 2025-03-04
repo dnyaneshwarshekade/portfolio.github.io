@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Terminal, Clipboard, Database, AlertCircle, CheckCircle, LogIn, Wrench, Clock,Book,ExternalLink } from "lucide-react";
+import { Terminal, Clipboard, Database, AlertCircle, CheckCircle, LogIn, Wrench, Clock, Book, ExternalLink,ExclamationTriangle } from "lucide-react";
 
 const MySqlRepairGuide = () => {
   const [tableName, setTableName] = useState("");
@@ -146,58 +146,77 @@ const MySqlRepairGuide = () => {
               >
                 Generate Repair Commands
               </button>
-            </div>
+              <div className="bg-gray-800 p-5 rounded-xl border border-green-900/50 mt-auto">
+                <h2 className="text-lg font-semibold mb-2 text-green-400 flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5" /> System Status
+                </h2>
+                <div className="text-sm text-gray-400">
+                  <p>• MySQL Service: <span className="text-green-400">Running</span></p>
+                  <p>• Disk Space: <span className="text-red-400">0 GB Free</span> <span className="text-gray-500"># check with command <code className="bg-gray-700 px-1 rounded">df -h</code></span></p>
+                  <p>• Last Repair: 2 hours ago</p>
+                </div>
 
-            {/* Status Feedback */}
-            <div className="bg-gray-800 p-5 rounded-xl border border-green-900/50 mt-auto">
-              <h2 className="text-lg font-semibold mb-2 text-green-400 flex items-center gap-2">
-                <CheckCircle className="h-5 w-5" /> System Status
-              </h2>
-              <div className="text-sm text-gray-400">
-                <p>• MySQL Service: Running</p>
-                <p>• Disk Space: 84GB Free</p>
-                <p>• Last Repair: 2 hours ago</p>
+                {/* Warning message & guide when disk is full */}
+                <div className="mt-4 p-3 rounded-lg border border-red-500 bg-red-900/20 text-red-400 text-sm">
+                  <h3 className="font-semibold flex items-center gap-2">
+                    <ExclamationTriangle className="h-5 w-5" /> Warning: Disk Space Full!
+                  </h3>
+                  <p className="mt-1">
+                    Your disk is full, which may prevent you from logging into the panel. Free up space by running:
+                  </p>
+                  <ul className="mt-2 list-disc pl-5 text-gray-300">
+                    <li>Delete old logs: <code className="bg-gray-700 px-1 rounded">rm -rf /var/log/*.log</code></li>
+                    <li>Clear unused packages: <code className="bg-gray-700 px-1 rounded">apt autoremove</code></li>
+                    <li>Find and remove large files: <code className="bg-gray-700 px-1 rounded">du -sh /* | sort -h</code></li>
+                    <li>Delete old backups: <code className="bg-gray-700 px-1 rounded">rm -rf /backups/*</code></li>
+                  </ul>
+                  <p className="mt-2">
+                    After freeing up space, restart the panel: <code className="bg-gray-700 px-1 rounded">service virtualizor restart</code>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Panel - Terminal */}
-          <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col">
-            <div className="flex items-center gap-3 mb-4 text-blue-400">
-              <Terminal className="h-5 w-5" />
-              <h3 className="text-lg font-semibold">Terminal Commands</h3>
-            </div>
-            
-            <div className="flex-grow overflow-y-auto pr-2 space-y-3">
-              {logs.map((log, index) => (
-                <div key={index} className="group relative">
-                  {log.instruction && (
-                    <p className="text-gray-400 text-xs mb-1">{log.instruction}</p>
-                  )}
-                  <div className="flex items-center justify-between bg-gray-900/50 p-2 rounded-lg">
-                    <code className="text-green-400 text-sm font-mono break-all">
-                      {log.command}
-                    </code>
-                    <button
-                      onClick={() => copyCommand(index)}
-                      className="text-gray-400 hover:text-gray-200 ml-2 shrink-0"
-                    >
-                      <Clipboard className="h-4 w-4" />
-                    </button>
-                  </div>
+
+
+
+        {/* Right Panel - Terminal */}
+        <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col h-[500px]"> {/* Added fixed height */}
+          <div className="flex items-center gap-3 mb-4 text-blue-400">
+            <Terminal className="h-5 w-5" />
+            <h3 className="text-lg font-semibold">Terminal Commands</h3>
+          </div>
+
+          <div className="flex-grow overflow-y-auto pr-2 space-y-3"> {/* This will now scroll */}
+            {logs.map((log, index) => (
+              <div key={index} className="group relative">
+                {log.instruction && (
+                  <p className="text-gray-400 text-xs mb-1">{log.instruction}</p>
+                )}
+                <div className="flex items-center justify-between bg-gray-900/50 p-2 rounded-lg">
+                  <code className="text-green-400 text-sm font-mono break-all">
+                    {log.command}
+                  </code>
+                  <button
+                    onClick={() => copyCommand(index)}
+                    className="text-gray-400 hover:text-gray-200 ml-2 shrink-0"
+                  >
+                    <Clipboard className="h-4 w-4" />
+                  </button>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
-
-        {copyFeedback && (
-          <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
-            {copyFeedback}
-          </div>
-        )}
       </div>
+      {copyFeedback && (
+        <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
+          {copyFeedback}
+        </div>
+      )}
     </div>
+    </div >
   );
 };
 export default MySqlRepairGuide;
