@@ -257,7 +257,7 @@ iface viifbr0 inet static
                   className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="centos7">CentOS 7</option>
-                  <option value="almalinux8">AlmaLinux 8</option>
+                  <option value="almalinux8">AlmaLinux 8.x/9.x</option>
                   <option value="ubuntu_legacy">Ubuntu Legacy</option>
                   <option value="ubuntu_netplan">Ubuntu Netplan</option>
                 </select>
