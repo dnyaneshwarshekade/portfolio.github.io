@@ -72,11 +72,12 @@ iface viifbr0 inet static
     bridge_maxwait 0`;
         break;
 
-        case "ubuntu_netplan":
-          const dnsYaml = dnsServers
-          .split(",")
-          .map(dns =>`- ${dns.trim()}`)
-          .join("\n");
+        case 'ubuntu_netplan':
+          const dnsList = dnsServers.split(',').map((dns) => dns.trim());
+          const dnsYaml = `nameservers:\n        addresses:\n` +
+                           dnsList.map((dns) => `          - ${dns}`).join('\n');
+        
+          console.log(dnsYaml);
         const addresses = [];
         if (ipv4Address && cidr) addresses.push(`- ${ipv4Address}/${cidr}`);
         if (ipv6Address) addresses.push(`- "${ipv6Address}"`);
@@ -128,9 +129,7 @@ iface viifbr0 inet static
 ${addresses.map(a => `        ${a}`).join('\n')}
       interfaces: [${bridgeInterfaces}]
 ${routesAndGateway}${macYaml}
-      nameservers:
-         addresses:
-          ${dnsYaml}`;
+      ${dnsYaml}`;
         break;
     }
 

@@ -25,17 +25,16 @@ network:
   version: 2
   renderer: networkd
   ethernets:
-    eth0:
+    ens3:
       dhcp4: no
   bridges:
     viifbr0:
       addresses:
         - 10.0.0.43/24
-        - "2001:cafe:face:beef::dead:dead/64"
-      interfaces: [eth0]
-      gateway4: 10.0.0.1
-      gateway6: "fe80::1"
-      macaddress: 00:16:3e:7f:ae:93
+      interfaces: [ens3]
+      gateway4: 192.168.1.1
+      
       nameservers:
-         addresses:
-          - 8.8.8.8
+        addresses:
+         - 8.8.8.8
+         - 4.4.4.4
