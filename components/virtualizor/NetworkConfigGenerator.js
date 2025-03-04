@@ -120,12 +120,12 @@ iface viifbr0 inet static
 
         const macYaml = macAddress ? `\n      macaddress: ${macAddress}` : '';
 
-        config = `network:
-        version: 2
-        renderer: networkd${bondsSection}${ethernetsSection}
-        bridges:
-          viifbr0:
-            addresses:
+  config = `network:
+  version: 2
+  renderer: networkd${bondsSection}${ethernetsSection}
+  bridges:
+    viifbr0:
+      addresses:
       ${addresses.map(a => `        ${a}`).join('\n')}
             interfaces: [${bridgeInterfaces}]
       ${routesAndGateway}${macYaml}
@@ -230,7 +230,7 @@ iface viifbr0 inet static
             <h1 className="text-2xl font-bold">Virtualizor Network Config Generator</h1>
           </div>
           <a 
-            href="https://www.virtualizor.com/docs/install/install-kvm/" 
+            href="https://www.virtualizor.com/docs/kvm-bridge/" 
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
@@ -257,7 +257,7 @@ iface viifbr0 inet static
                   className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="centos7">CentOS 7</option>
-                  <option value="almalinux8">AlmaLinux 8.x/9.x</option>
+                  <option value="almalinux8">AlmaLinux 8</option>
                   <option value="ubuntu_legacy">Ubuntu Legacy</option>
                   <option value="ubuntu_netplan">Ubuntu Netplan</option>
                 </select>
