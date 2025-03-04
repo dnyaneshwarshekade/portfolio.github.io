@@ -154,7 +154,7 @@ iface viifbr0 inet static
     let filename = 'network-config';
     switch (os) {
       case 'centos7': filename = 'ifcfg-viifbr0'; break;
-      case 'almalinux8': filename = 'bridge-setup.sh'; break;
+      case 'almalinux8/9.x': filename = 'nmcli connection '; break;
       case 'ubuntu_legacy': filename = 'interfaces'; break;
       case 'ubuntu_netplan': filename = '01-netcfg.yaml'; break;
     }
