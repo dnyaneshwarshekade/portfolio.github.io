@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Terminal, Clipboard, Database, AlertCircle, CheckCircle, LogIn, Wrench, Clock, Book, ExternalLink,ExclamationTriangle } from "lucide-react";
+import { Terminal, Clipboard, Database, AlertCircle, CheckCircle, LogIn, Wrench, Clock, Book, ExternalLink, ExclamationTriangle } from "lucide-react";
 
 const MySqlRepairGuide = () => {
   const [tableName, setTableName] = useState("");
@@ -181,41 +181,41 @@ const MySqlRepairGuide = () => {
 
 
 
-        {/* Right Panel - Terminal */}
-        <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col h-[500px]"> {/* Added fixed height */}
-          <div className="flex items-center gap-3 mb-4 text-blue-400">
-            <Terminal className="h-5 w-5" />
-            <h3 className="text-lg font-semibold">Terminal Commands</h3>
-          </div>
+          {/* Right Panel - Terminal */}
+          <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col h-[500px]"> {/* Added fixed height */}
+            <div className="flex items-center gap-3 mb-4 text-blue-400">
+              <Terminal className="h-5 w-5" />
+              <h3 className="text-lg font-semibold">Terminal Commands</h3>
+            </div>
 
-          <div className="flex-grow overflow-y-auto pr-2 space-y-3"> {/* This will now scroll */}
-            {logs.map((log, index) => (
-              <div key={index} className="group relative">
-                {log.instruction && (
-                  <p className="text-gray-400 text-xs mb-1">{log.instruction}</p>
-                )}
-                <div className="flex items-center justify-between bg-gray-900/50 p-2 rounded-lg">
-                  <code className="text-green-400 text-sm font-mono break-all">
-                    {log.command}
-                  </code>
-                  <button
-                    onClick={() => copyCommand(index)}
-                    className="text-gray-400 hover:text-gray-200 ml-2 shrink-0"
-                  >
-                    <Clipboard className="h-4 w-4" />
-                  </button>
+            <div className="flex-grow overflow-y-auto pr-2 space-y-3"> {/* This will now scroll */}
+              {logs.map((log, index) => (
+                <div key={index} className="group relative">
+                  {log.instruction && (
+                    <p className="text-gray-400 text-xs mb-1">{log.instruction}</p>
+                  )}
+                  <div className="flex items-center justify-between bg-gray-900/50 p-2 rounded-lg">
+                    <code className="text-green-400 text-sm font-mono break-all">
+                      {log.command}
+                    </code>
+                    <button
+                      onClick={() => copyCommand(index)}
+                      className="text-gray-400 hover:text-gray-200 ml-2 shrink-0"
+                    >
+                      <Clipboard className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
+        {copyFeedback && (
+          <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
+            {copyFeedback}
+          </div>
+        )}
       </div>
-      {copyFeedback && (
-        <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
-          {copyFeedback}
-        </div>
-      )}
-    </div>
     </div >
   );
 };
