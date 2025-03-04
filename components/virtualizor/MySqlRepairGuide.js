@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Terminal, Clipboard, Database, AlertCircle, CheckCircle, LogIn, Wrench, Clock, Book, ExternalLink, ExclamationTriangle } from "lucide-react";
+import { Terminal, Clipboard, Database, AlertCircle, CheckCircle, LogIn, Wrench, Clock, Book, ExternalLink } from "lucide-react";
 
 const MySqlRepairGuide = () => {
   const [tableName, setTableName] = useState("");
@@ -55,30 +55,24 @@ const MySqlRepairGuide = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
-      <div className="max-w-7xl mx-auto flex flex-col h-screen">
-        {/* Header */}
-        <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-lg shadow-md w-full">
-          {/* Left: Icon & Title */}
+      <div className="max-w-8xl mx-auto flex flex-col h-screen">
+      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
           <div className="flex items-center gap-3">
             <Database className="text-blue-400 h-8 w-8" />
-            <h1 className="text-xl md:text-2xl font-semibold text-white text-center md:text-left">
-              MySQL Table Repair Wizard
-            </h1>
+            <h1 className="text-2xl font-bold">Virtualizor Database table repair</h1>
           </div>
-
-          {/* Right: Official Docs Link */}
-          <a
-            href="https://www.virtualizor.com/docs/admin/repair-database/"
+          <a 
+            href="https://www.virtualizor.com/docs/admin/repair-database/" 
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-blue-400 hover:text-blue-500 text-sm font-medium transition duration-200 mt-3 md:mt-0"
+            className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
           >
             <Book className="h-4 w-4" />
-            Official Docs
+            Official Documentation
             <ExternalLink className="h-4 w-4" />
           </a>
         </header>
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 flex-grow">
+        <div className="grid grid-cols-2 lg:grid-cols-[1fr_2fr] gap-8 flex-grow">
           {/* Left Panel - Controls */}
           <div className="grid grid-rows-[auto_auto_auto_1fr] gap-6">
             {/* Initial Steps */}
@@ -146,40 +140,8 @@ const MySqlRepairGuide = () => {
               >
                 Generate Repair Commands
               </button>
-              <div className="bg-gray-800 p-5 rounded-xl border border-green-900/50 mt-auto">
-                <h2 className="text-lg font-semibold mb-2 text-green-400 flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5" /> System Status
-                </h2>
-                <div className="text-sm text-gray-400">
-                  <p>• MySQL Service: <span className="text-green-400">Running</span></p>
-                  <p>• Disk Space: <span className="text-red-400">0 GB Free</span> <span className="text-gray-500"># check with command <code className="bg-gray-700 px-1 rounded">df -h</code></span></p>
-                  <p>• Last Repair: 2 hours ago</p>
-                </div>
-
-                {/* Warning message & guide when disk is full */}
-                <div className="mt-4 p-3 rounded-lg border border-red-500 bg-red-900/20 text-red-400 text-sm">
-                  <h3 className="font-semibold flex items-center gap-2">
-                    <ExclamationTriangle className="h-5 w-5" /> Warning: Disk Space Full!
-                  </h3>
-                  <p className="mt-1">
-                    Your disk is full, which may prevent you from logging into the panel. Free up space by running:
-                  </p>
-                  <ul className="mt-2 list-disc pl-5 text-gray-300">
-                    <li>Delete old logs: <code className="bg-gray-700 px-1 rounded">rm -rf /var/log/*.log</code></li>
-                    <li>Clear unused packages: <code className="bg-gray-700 px-1 rounded">apt autoremove</code></li>
-                    <li>Find and remove large files: <code className="bg-gray-700 px-1 rounded">du -sh /* | sort -h</code></li>
-                    <li>Delete old backups: <code className="bg-gray-700 px-1 rounded">rm -rf /backups/*</code></li>
-                  </ul>
-                  <p className="mt-2">
-                    After freeing up space, restart the panel: <code className="bg-gray-700 px-1 rounded">service virtualizor restart</code>
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
-
-
-
 
           {/* Right Panel - Terminal */}
           <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col h-[500px]"> {/* Added fixed height */}
@@ -216,7 +178,7 @@ const MySqlRepairGuide = () => {
           </div>
         )}
       </div>
-    </div >
+    </div>
   );
 };
 export default MySqlRepairGuide;
