@@ -30,10 +30,12 @@ network:
   bridges:
     viifbr0:
       addresses:
-              - 10.1.1.43/24
-            interfaces: [eth0]
-            gateway4: 192.168.1.1
-      
-            nameservers:
-              addresses:
-              - 8.8.8.8
+        - 10.1.1.43/24
+        - "2001:cafe:face:beef::dead:dead/64"
+      interfaces: [eth0]
+      gateway4: 192.168.1.1
+      gateway6: "2001:ddd"
+      macaddress: 00:44:#33
+      nameservers:
+        addresses:
+            - 8.8.8.8
