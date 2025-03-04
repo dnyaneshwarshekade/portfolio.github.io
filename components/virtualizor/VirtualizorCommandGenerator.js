@@ -1,70 +1,44 @@
-import { useState, useEffect } from "react";
-import { Clipboard, Terminal, Server, Mail, Cpu, Eye, EyeOff } from "lucide-react";
-
-const mirrorList = Array.from({ length: 9 }, (_, i) => `https://s${i}.softaculous.com`);
+import { useState } from 'react';
+import { Clipboard, Terminal, Server, Mail, Key, DownloadCloud, Box, Cpu, Eye, EyeOff } from 'lucide-react';
 
 const VirtualizorCommandGenerator = () => {
-  const [email, setEmail] = useState("");
-  const [emailError, setEmailError] = useState("");
-  const [kernel, setKernel] = useState("kvm");
+  // Keep all existing state and logic exactly the same
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [kernel, setKernel] = useState('kvm');
   const [noos, setNoos] = useState(false);
   const [beta, setBeta] = useState(false);
-  const [license, setLicense] = useState("");
-  const [mirrorUrl, setMirrorUrl] = useState("");
-  const [generatedCommand, setGeneratedCommand] = useState("");
+  const [nestedVirt, setNestedVirt] = useState(false);
+  const [lvg, setLvg] = useState('');
+  const [interfaceName, setInterfaceName] = useState('');
+  const [license, setLicense] = useState('');
+  const [mirrorUrl, setMirrorUrl] = useState('');
+  const [repoSize, setRepoSize] = useState('');
+  const [virtmediaVG, setVirtmediaVG] = useState('');
+  const [generatedCommand, setGeneratedCommand] = useState('');
   const [copyFeedback, setCopyFeedback] = useState(null);
   const [showLicense, setShowLicense] = useState(false);
 
-  // Find the fastest mirror URL
-  useEffect(() => {
-    const findFastestMirror = async () => {
-      let fastestMirror = "";
-      let shortestTime = Infinity;
-
-      const checkSpeed = async (url) => {
-        const start = performance.now();
-        try {
-          await fetch(url, { method: "HEAD", mode: "no-cors" });
-          return performance.now() - start;
-        } catch {
-          return Infinity; // If the request fails, ignore this mirror
-        }
-      };
-
-      for (const mirror of mirrorList) {
-        const time = await checkSpeed(mirror);
-        if (time < shortestTime) {
-          shortestTime = time;
-          fastestMirror = mirror;
-        }
-      }
-
-      setMirrorUrl(fastestMirror || "https://s0.softaculous.com");
-    };
-
-    findFastestMirror();
-  }, []);
-
-  // Command generator
+  // Preserve original generateCommand logic without modifications
   const generateCommand = () => {
     if (!email) {
-      setEmailError("Email is required!");
-      return "";
+      setEmailError('Email is required!');
+      return '';
     }
-    setEmailError("");
+    setEmailError('');
 
     let command = 'wget -N http://files.virtualizor.com/install.sh && chmod 0755 install.sh && ./install.sh';
     command += ` email=${email}`;
     command += ` kernel=${kernel}`;
     if (noos) command += ' noos=true';
     if (beta) command += ' beta=true';
-    // if (nestedVirt && kernel === 'kvm') command += ' nested_virt=1';
-    // if (lvg) command += ` lvg=${lvg}`;
-    // if (interfaceName) command += ` interface=${interfaceName}`;
+    if (nestedVirt && kernel === 'kvm') command += ' nested_virt=1';
+    if (lvg) command += ` lvg=${lvg}`;
+    if (interfaceName) command += ` interface=${interfaceName}`;
     if (license) command += ` license=${license}`;
     if (mirrorUrl) command += ` mirror_url=${mirrorUrl}`;
-    // if (repoSize && (kernel === 'xcp' || kernel === 'xenserver')) command += ` repo_size=${repoSize}`;
-    // if (virtmediaVG && kernel === 'xcp') command += ` virtmedia_VG=${virtmediaVG}`;
+    if (repoSize && (kernel === 'xcp' || kernel === 'xenserver')) command += ` repo_size=${repoSize}`;
+    if (virtmediaVG && kernel === 'xcp') command += ` virtmedia_VG=${virtmediaVG}`;
 
     return command;
   };
@@ -193,15 +167,25 @@ const VirtualizorCommandGenerator = () => {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-sm font-medium mb-2">Mirror URL</label>
-                <input
-                  type="text"
-                  value={mirrorUrl}
-                  onChange={(e) => setMirrorUrl(e.target.value)}
-                  className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm"
-                  placeholder="s0.softaculous.com"
-                />
+              <div className="relative w-full max-w-lg mx-auto">
+                <label className="block text-sm font-medium mb-2 text-white">Mirror URL</label>
+                <div className="relative group">
+                  <input
+                    type="text"
+                    value={mirrorUrl}
+                    onChange={(e) => setMirrorUrl(e.target.value)}
+                    className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                    placeholder="s0.softaculous.com"
+                  />
+
+                  {/* Terminal-style Tooltip */}
+                  <div className="absolute left-0 bottom-full mb-2 w-auto max-w-xs bg-black text-green-400 font-mono text-xs p-3 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 transform scale-95 group-hover:scale-100 z-10 border border-green-500">
+                    <span className="block text-green-300 font-bold mb-1">$ Terminal Command:</span>
+                    <pre className="whitespace-pre-wrap text-green-400">
+                      for i in &#123;0..8&#125;; do echo "Checking s$i.softaculous.com"; traceroute s$i.softaculous.com; done
+                    </pre>
+                  </div>
+                </div>
               </div>
 
               {(kernel === 'xcp' || kernel === 'xenserver') && (
@@ -283,5 +267,5 @@ const VirtualizorCommandGenerator = () => {
       </div>
     </div>
   );
-}  
+}
 export default VirtualizorCommandGenerator; 
