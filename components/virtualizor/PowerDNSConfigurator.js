@@ -161,7 +161,7 @@ const PowerDNSConfigurator = () => {
 
         {/* Tabs */}
         <div className="flex gap-4 mb-6 border-b border-gray-700">
-          {['master', 'slave', 'troubleshooting'].map((tab) => (
+          {['master', 'Additional slave', 'troubleshooting'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
