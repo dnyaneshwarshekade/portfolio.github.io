@@ -179,7 +179,7 @@ iface viifbr0 inet static
             <ol className="list-decimal list-inside space-y-1">
               <li>Backup existing config: <code className="text-green-400">sudo cp /etc/netplan/*.yaml ~/backup/</code></li>
               {/* <li>Save to: <code className="text-green-400">/etc/netplan/{filename}</code></li> */}
-              <li>Apply: <code className="text-green-400">sudo netplan apply</code></li>
+              <li>Apply: <code className="text-green-400">sudo netplan generate sudo netplan apply</code></li>
               {isHetzner && <li>Hetzner: Verify static routes in configuration</li>}
               {useBond && <li>Ensure network switch supports LACP bonding</li>}
             </ol>
@@ -200,8 +200,8 @@ iface viifbr0 inet static
           <div className="space-y-2 text-sm">
             <h4 className="font-semibold text-blue-400">AlmaLinux 8 Instructions</h4>
             <ol className="list-decimal list-inside space-y-1">
-              <li>Run as root: <code className="text-green-400">chmod +x bridge-setup.sh && ./bridge-setup.sh</code></li>
-              <li>Verify: <code className="text-green-400">nmcli connection show</code></li>
+              <li>Run as root: <code className="text-green-400">brctl show</code></li>
+              <li>Verify: <code className="text-green-400">nmcli connection show if bridge name start with 'System eno1 ' then need to type this into the interface</code></li>
             </ol>
           </div>
         );
