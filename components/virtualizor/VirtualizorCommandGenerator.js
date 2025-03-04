@@ -1,31 +1,57 @@
-import { useState } from 'react';
-import { Clipboard, Terminal, Server, Mail, Key, DownloadCloud, Box, Cpu, Eye, EyeOff } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { Clipboard, Terminal, Server, Mail, Cpu, Eye, EyeOff } from "lucide-react";
+
+const mirrorList = Array.from({ length: 9 }, (_, i) => `https://s${i}.softaculous.com`);
 
 const VirtualizorCommandGenerator = () => {
-  // Keep all existing state and logic exactly the same
-  const [email, setEmail] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [kernel, setKernel] = useState('kvm');
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [kernel, setKernel] = useState("kvm");
   const [noos, setNoos] = useState(false);
   const [beta, setBeta] = useState(false);
-  // const [nestedVirt, setNestedVirt] = useState(false);
-  const [lvg, setLvg] = useState('');
-  const [interfaceName, setInterfaceName] = useState('');
-  const [license, setLicense] = useState('');
-  const [mirrorUrl, setMirrorUrl] = useState('');
-  const [repoSize, setRepoSize] = useState('');
-  const [virtmediaVG, setVirtmediaVG] = useState('');
-  const [generatedCommand, setGeneratedCommand] = useState('');
+  const [license, setLicense] = useState("");
+  const [mirrorUrl, setMirrorUrl] = useState("");
+  const [generatedCommand, setGeneratedCommand] = useState("");
   const [copyFeedback, setCopyFeedback] = useState(null);
   const [showLicense, setShowLicense] = useState(false);
 
-  // Preserve original generateCommand logic without modifications
+  // Find the fastest mirror URL
+  useEffect(() => {
+    const findFastestMirror = async () => {
+      let fastestMirror = "";
+      let shortestTime = Infinity;
+
+      const checkSpeed = async (url) => {
+        const start = performance.now();
+        try {
+          await fetch(url, { method: "HEAD", mode: "no-cors" });
+          return performance.now() - start;
+        } catch {
+          return Infinity; // If the request fails, ignore this mirror
+        }
+      };
+
+      for (const mirror of mirrorList) {
+        const time = await checkSpeed(mirror);
+        if (time < shortestTime) {
+          shortestTime = time;
+          fastestMirror = mirror;
+        }
+      }
+
+      setMirrorUrl(fastestMirror || "https://s0.softaculous.com");
+    };
+
+    findFastestMirror();
+  }, []);
+
+  // Command generator
   const generateCommand = () => {
     if (!email) {
-      setEmailError('Email is required!');
-      return '';
+      setEmailError("Email is required!");
+      return "";
     }
-    setEmailError('');
+    setEmailError("");
 
     let command = 'wget -N http://files.virtualizor.com/install.sh && chmod 0755 install.sh && ./install.sh';
     command += ` email=${email}`;
