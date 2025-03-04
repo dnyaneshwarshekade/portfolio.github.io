@@ -91,7 +91,8 @@ iface viifbr0 inet static
           bondsSection = `
     bonds:
         bond0:
-            interfaces: [${bondIfaces.join(', ')}]
+            interfaces: 
+            ${bondIfaces.map((iface, index) => index === 0 ? `- ${iface}` : `            - ${iface}`).join('\n')}
             parameters:
                 lacp-rate: fast
                 mode: 802.3ad
