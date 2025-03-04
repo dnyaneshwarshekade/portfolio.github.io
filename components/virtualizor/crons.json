@@ -1,412 +1,58 @@
 {
-    "crons": [
-      {
-        "name": "_restorevps",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/_restorevps",
-        "description": "Internal VPS restoration script",
-        "category": "Recovery"
-      },
-      {
-        "name": "_vpsbackups",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/_vpsbackups",
-        "description": "VPS backup management internal utility",
-        "category": "Backup"
-      },
-      {
-        "name": "acme",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/acme.sh",
-        "description": "SSL certificate automation using ACME protocol",
-        "category": "Security"
-      },
-      {
-        "name": "addvs",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/addvs",
-        "description": "Add new virtual server instance",
-        "category": "Provisioning"
-      },
-      {
-        "name": "backuply_restorevps_plan",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/backuply_restorevps_plan",
-        "description": "Backup restoration plan manager",
-        "category": "Backup"
-      },
-      {
-        "name": "backuply_vpsbackups_plan",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/backuply_vpsbackups_plan",
-        "description": "VPS backup schedule manager",
-        "category": "Backup"
-      },
-      {
-        "name": "backupnow_plan",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/backupnow_plan",
-        "description": "Immediate backup execution handler",
-        "category": "Backup"
-      },
-      {
-        "name": "backupvps",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/backupvps",
-        "description": "Main VPS backup processor",
-        "category": "Backup"
-      },
-      {
-        "name": "billing",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/billing",
-        "description": "Billing system integration",
-        "category": "Billing"
-      },
-      {
-        "name": "billing_unsuspend",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/billing_unsuspend",
-        "description": "Service suspension removal handler",
-        "category": "Billing"
-      },
-      {
-        "name": "bulk_vps_firewall_apply",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/bulk_vps_firewall_apply",
-        "description": "Mass firewall rule applicator",
-        "category": "Security"
-      },
-      {
-        "name": "calculate_bandwidth",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/calculate_bandwidth",
-        "description": "Network usage calculator",
-        "category": "Monitoring"
-      },
-      {
-        "name": "clear_all_notifications",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/clear_all_notifications",
-        "description": "System notifications cleaner",
-        "category": "Maintenance"
-      },
-      {
-        "name": "convert_disks",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/convert_disks",
-        "description": "Virtual disk format converter",
-        "category": "Storage"
-      },
-      {
-        "name": "createtemplate",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/createtemplate",
-        "description": "OS template creation utility",
-        "category": "Provisioning"
-      },
-      {
-        "name": "cron",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/cron",
-        "description": "Main cron job scheduler",
-        "category": "Scheduling"
-      },
-      {
-        "name": "cron2",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/cron2",
-        "description": "Secondary cron job handler",
-        "category": "Scheduling"
-      },
-      {
-        "name": "cronh",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/cronh",
-        "description": "Hourly maintenance tasks",
-        "category": "Maintenance"
-      },
-      {
-        "name": "cronm",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/cronm",
-        "description": "Monthly maintenance tasks",
-        "category": "Maintenance"
-      },
-      {
-        "name": "databasebackups",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/databasebackups",
-        "description": "Database backup manager",
-        "category": "Backup"
-      },
-      {
-        "name": "db_restore",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/db_restore",
-        "description": "Database restoration utility",
-        "category": "Recovery"
-      },
-      {
-        "name": "deletevs",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/deletevs",
-        "description": "Virtual server deletion handler",
-        "category": "Provisioning"
-      },
-      {
-        "name": "disable_2fa",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/disable_2fa",
-        "description": "Two-factor authentication disabler",
-        "category": "Security"
-      },
-      {
-        "name": "download_iso",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/download_iso",
-        "description": "ISO image download manager",
-        "category": "Storage"
-      },
-      {
-        "name": "emps",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/emps",
-        "description": "EMPS framework integration",
-        "category": "System"
-      },
-      {
-        "name": "emps.test",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/emps.test",
-        "description": "EMPS testing interface",
-        "category": "Testing"
-      },
-      {
-        "name": "export_as_csv",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/export_as_csv",
-        "description": "Data export to CSV format",
-        "category": "Reporting"
-      },
-      {
-        "name": "firewalltest",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/firewalltest",
-        "description": "Firewall rule validator",
-        "category": "Security"
-      },
-      {
-        "name": "fix_lxc_conf",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/fix_lxc_conf",
-        "description": "LXC configuration repair tool",
-        "category": "Troubleshooting"
-      },
-      {
-        "name": "fix_prox_imported_disks",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/fix_prox_imported_disks",
-        "description": "Proxmox imported disks fixer",
-        "category": "Storage"
-      },
-      {
-        "name": "getmprog",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/getmprog",
-        "description": "Migration progress tracker",
-        "category": "Migration"
-      },
-      {
-        "name": "guestfs_fix",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/guestfs_fix",
-        "description": "Guest filesystem repair tool",
-        "category": "Recovery"
-      },
-      {
-        "name": "hascript",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/hascript",
-        "description": "High availability script handler",
-        "category": "HA"
-      },
-      {
-        "name": "inc",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/inc",
-        "description": "Common includes loader",
-        "category": "System"
-      },
-      {
-        "name": "installha",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/installha",
-        "description": "HA environment installer",
-        "category": "HA"
-      },
-      {
-        "name": "installha_master",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/installha_master",
-        "description": "Master node HA setup",
-        "category": "HA"
-      },
-      {
-        "name": "iommu_grp",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/iommu_grp.sh",
-        "description": "IOMMU group manager",
-        "category": "Hardware"
-      },
-      {
-        "name": "iscript",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/iscript",
-        "description": "Installation script handler",
-        "category": "Provisioning"
-      },
-      {
-        "name": "list_status",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/list_status",
-        "description": "Service status lister",
-        "category": "Monitoring"
-      },
-      {
-        "name": "live_migrate",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/live_migrate.sh",
-        "description": "Live migration handler",
-        "category": "Migration"
-      },
-      {
-        "name": "log_rotation",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/log_rotation",
-        "description": "Log rotation manager",
-        "category": "Maintenance"
-      },
-      {
-        "name": "migrate",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate",
-        "description": "Generic migration handler",
-        "category": "Migration"
-      },
-      {
-        "name": "migrate2",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate2",
-        "description": "Alternative migration engine",
-        "category": "Migration"
-      },
-      {
-        "name": "migrate2_master",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate2_master",
-        "description": "Master node migration controller",
-        "category": "Migration"
-      },
-      {
-        "name": "migrate_dd",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate_dd.sh",
-        "description": "Block-level migration using dd",
-        "category": "Migration"
-      },
-      {
-        "name": "migrate_disk2",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate_disk2",
-        "description": "Secondary disk migration handler",
-        "category": "Migration"
-      },
-      {
-        "name": "migrate_disk_dd",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate_disk_dd.sh",
-        "description": "Disk migration using dd utility",
-        "category": "Migration"
-      },
-      {
-        "name": "migrate_disk_master",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate_disk_master",
-        "description": "Master disk migration controller",
-        "category": "Migration"
-      },
-      {
-        "name": "migrate_master",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate_master",
-        "description": "Master migration controller",
-        "category": "Migration"
-      },
-      {
-        "name": "migrate_openvz",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/migrate_openvz.sh",
-        "description": "OpenVZ container migration",
-        "category": "Migration"
-      },
-      {
-        "name": "multi_deletevps",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/multi_deletevps",
-        "description": "Bulk VPS deletion handler",
-        "category": "Provisioning"
-      },
-      {
-        "name": "multi_migrate2_master",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/multi_migrate2_master",
-        "description": "Multi-host migration controller",
-        "category": "Migration"
-      },
-      {
-        "name": "multivirt",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/multivirt",
-        "description": "Multi-hypervisor manager",
-        "category": "System"
-      },
-      {
-        "name": "openvz_features",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/openvz_features",
-        "description": "OpenVZ feature manager",
-        "category": "Configuration"
-      },
-      {
-        "name": "os",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/os",
-        "description": "Operating system manager",
-        "category": "Provisioning"
-      },
-      {
-        "name": "ovztransfer",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/ovztransfer.sh",
-        "description": "OpenVZ transfer utility",
-        "category": "Migration"
-      },
-      {
-        "name": "passthrough_config",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/passthrough_config",
-        "description": "Hardware passthrough configurator",
-        "category": "Hardware"
-      },
-      {
-        "name": "powercron",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/powercron",
-        "description": "Power management scheduler",
-        "category": "Power"
-      },
-      {
-        "name": "proxmox_ha",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/proxmox_ha",
-        "description": "Proxmox HA cluster manager",
-        "category": "HA"
-      },
-      {
-        "name": "reattach_vm_brnet",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/reattach_vm_brnet",
-        "description": "VM network interface reattacher",
-        "category": "Networking"
-      },
-      {
-        "name": "rebuild",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/rebuild",
-        "description": "Server rebuild handler",
-        "category": "Maintenance"
-      },
-      {
-        "name": "remove_xmrig",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/remove_xmrig.sh",
-        "description": "XMRig miner removal tool",
-        "category": "Security"
-      },
-      {
-        "name": "repair_db",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/repair_db",
-        "description": "Database repair utility",
-        "category": "Recovery"
-      },
-      {
-        "name": "rescuevs",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/rescuevs",
-        "description": "VPS rescue mode manager",
-        "category": "Recovery"
-      },
-      {
-        "name": "restart",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/restart.sh",
-        "description": "Service restarter",
-        "category": "Maintenance"
-      },
-      {
-        "name": "restore_xcp_util",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/restore_xcp_util.sh",
-        "description": "XenServer restoration utility",
-        "category": "Recovery"
-      },
-      {
-        "name": "restorevps_plan",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/restorevps_plan",
-        "description": "VPS restoration plan executor",
-        "category": "Recovery"
-      },
-      {
-        "name": "restorevps_plan_netops",
-        "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/restorevps_plan_netops",
-        "description": "Network operations restoration",
-        "category": "Recovery"
-      }
-    ]
-}  
+  "crons": [
+    {
+      "name": "cron.php",
+      "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/cron.php",
+      "description": "Runs daily to sync with the Virtualizor license server. It also checks for Virtualizor updates and, if available, proceeds with an auto-update based on master settings.",
+      "category": "System Maintenance"
+    },
+    {
+      "name": "calculate_bandwidth",
+      "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/calculate_bandwidth.php",
+      "description": "Calculates bandwidth usage for VPSes when run on a per-server basis.",
+      "category": "Resource Management"
+    },
+    {
+      "name": "cronm.php",
+      "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/cronm.php",
+      "description": "Runs every 8 minutes to handle VPS, User, and Network suspensions. Also manages WHMCS callbacks.",
+      "category": "Account Management"
+    },
+    {
+      "name": "cronh.php",
+      "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/cronh.php",
+      "description": "Handles various recovery tasks:\n- Repairs database\n- Deletes unnecessary logs\n- Caches server resources\n- Notifies about offline slave servers\n- Deletes extra OS templates and ISO files\n- (If enabled) Deletes OS templates every time\n- (If Master) Syncs with slaves\n- Resets Master MySQL bin logs\n- Repairs the to_master table",
+      "category": "Recovery"
+    },
+    {
+      "name": "virt_check.php",
+      "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/virt_check.php",
+      "description": "Checks if the Virtualizor service is offline and attempts to restart it. (Do not run manually.)",
+      "category": "Service Monitoring"
+    },
+    {
+      "name": "emps.php",
+      "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/emps.php",
+      "description": "Upgrades the Virtualizor EMPS stack.",
+      "category": "Software Updates"
+    }
+  ],
+  "cron_files": [
+    {
+      "file": "/etc/cron.d/virtualizor",
+      "description": "Contains the entries for all Virtualizor cron jobs."
+    },
+    {
+      "file": "/etc/cron.d/virtualizor-powercron",
+      "description": "Stores the scheduling information for the self-shutdown feature available in the Enduser panel."
+    },
+    {
+      "file": "/etc/cron.d/virtualizor-firewalltest",
+      "description": "Manages stopping the firewall when enabled in testing mode from the panel."
+    },
+    {
+      "file": "/etc/cron.d/virtualizor-backups-b461",
+      "description": "Created when a backup plan is scheduled. The 'b461' in the filename represents the backup plan ID."
+    }
+  ]
+}
