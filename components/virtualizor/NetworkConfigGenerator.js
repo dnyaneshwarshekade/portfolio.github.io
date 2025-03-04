@@ -129,7 +129,7 @@ ${addresses.map(a => `        ${a}`).join('\n')}
       interfaces: [${bridgeInterfaces}]
 ${routesAndGateway}${macYaml}
       nameservers:
-        addresses:
+         addresses:
           ${dnsYaml}`;
         break;
     }
