@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Clipboard, ClipboardCheck, Loader2, Search, ChevronDown, Server, Wifi, WifiOff,Book,ExternalLink } from "lucide-react";
+import { Clipboard, ClipboardCheck, Loader2, Search, ChevronDown, Server, Wifi, WifiOff, Book, ExternalLink } from "lucide-react";
 
 function PortChecker() {
-  const [ip, setIp] = useState("");
+  const [input, setInput] = useState(""); // Combined input for IP or domain
   const [ports, setPorts] = useState("");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -23,25 +23,43 @@ function PortChecker() {
     important: { label: "Important Ports", ports: [80, 443, 22, 21, 53, 3306, 8080] },
   };
 
+  
   const preprocessInput = (input) => {
     let cleanedInput = input.replace(/https?:\/\//, "");
     const parts = cleanedInput.split(":");
 
     if (parts.length >= 2) {
-      const ipPart = parts[0].trim();
+      const ipOrDomainPart = parts[0].trim();
       const portPart = parts.slice(1).join(":").trim();
       const extractedPorts = portPart.match(/\d+/g) || [];
-      setIp(ipPart);
+      setInput(ipOrDomainPart);
       setPorts(extractedPorts.join(","));
     } else {
-      setIp(cleanedInput.trim());
+      setInput(cleanedInput.trim());
       setPorts("");
     }
   };
 
+  const resolveDomainToIP = async (domain) => {
+    try {
+      const response = await fetch(
+        `https://mardanisportsindia.org/dns_lookup.php?domain=${encodeURIComponent(domain)}`
+      );
+      if (!response.ok) throw new Error("Failed to resolve domain");
+      const data = await response.json();
+      if (data.addresses?.length > 0) {
+        return data.addresses[0].ip; // Use the first IP address
+      } else {
+        throw new Error("No IP address found for the domain");
+      }
+    } catch (err) {
+      throw new Error("Domain resolution failed");
+    }
+  };
+
   const checkPorts = async () => {
-    if (!ip.trim()) {
-      setError("Please enter an IP address.");
+    if (!input.trim()) {
+      setError("Please enter an IP address or domain.");
       return;
     }
 
@@ -50,6 +68,10 @@ function PortChecker() {
     setResult(null);
 
     try {
+      // Check if the input is a domain or IP
+      const isDomain = /[a-zA-Z]/.test(input); // Simple check for letters
+      const ipToCheck = isDomain ? await resolveDomainToIP(input) : input;
+
       const userPorts = ports.split(",")
         .map((port) => parseInt(port.trim()))
         .filter((port) => !isNaN(port));
@@ -63,7 +85,7 @@ function PortChecker() {
       }
 
       const portResponse = await fetch(
-        `https://mardanisportsindia.org/port-checker.php?ip=${ip}&ports=${allPorts.join(",")}`
+        `https://mardanisportsindia.org/port-checker.php?ip=${ipToCheck}&ports=${allPorts.join(",")}`
       );
       if (!portResponse.ok) throw new Error(`HTTP Error: ${portResponse.status}`);
       const portData = await portResponse.json();
@@ -71,7 +93,7 @@ function PortChecker() {
       if (portData.error) {
         setError(portData.error);
       } else {
-        setResult({ ...portData, userPorts });
+        setResult({ ...portData, userPorts, domain: isDomain ? input : null, ip: ipToCheck });
       }
     } catch (err) {
       console.error("Port check error:", err);
@@ -94,52 +116,64 @@ function PortChecker() {
   };
 
   const selectedLabel = portOptions[selectedOption]?.label || "Custom Ports";
-  const filteredPorts = result ? Object.entries(result.ports).filter(([port]) => port.toString().includes(searchQuery)) : [];
-  const sortedPorts = filteredPorts.sort(([_, statusA], [__, statusB]) => (statusA === "open" ? -1 : 1));
+
+  // Filter and sort ports: search query matches first, then open ports
+  const filteredPorts = result
+    ? Object.entries(result.ports)
+        .filter(([port]) => port.toString().includes(searchQuery))
+        .sort(([portA, statusA], [portB, statusB]) => {
+          const isSearchMatchA = portA.includes(searchQuery);
+          const isSearchMatchB = portB.includes(searchQuery);
+
+          if (isSearchMatchA && !isSearchMatchB) return -1;
+          if (!isSearchMatchA && isSearchMatchB) return 1;
+          return statusA === "open" ? -1 : 1;
+        })
+    : [];
 
   return (
     <div className="flex flex-col gap-8 p-4 md:p-8 bg-gray-900 min-h-screen">
       {/* Header Section */}
       <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
-          <div className="flex items-center gap-3">
-            <Server className="text-blue-400 h-8 w-8" />
-            <h1 className="text-2xl font-bold">Virtualizor Port Checker</h1>
-          </div>
-          <a 
-            href="https://en.wikipedia.org/wiki/Port_scanner" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
-          >
-            <Book className="h-4 w-4" />
-            Official Documentation
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </header>
+        <div className="flex items-center gap-3">
+          <Server className="text-blue-400 h-8 w-8" />
+          <h1 className="text-2xl font-bold">Virtualizor Port Checker</h1>
+        </div>
+        <a 
+          href="https://en.wikipedia.org/wiki/Port_scanner" 
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
+        >
+          <Book className="h-4 w-4" />
+          Official Documentation
+          <ExternalLink className="h-4 w-4" />
+        </a>
+      </header>
 
       {/* Main Input Card */}
       <div className="bg-gray-800 rounded-xl p-6 shadow-xl">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {/* IP Input */}
+          {/* IP/Domain Input */}
           <div className="space-y-2">
             <label className="text-gray-300 text-sm font-medium flex items-center gap-2">
               <Wifi className="w-4 h-4" />
-              IP Address
+              IP Address or Domain
             </label>
             <div className="relative">
               <input
-                value={ip}
+                value={input}
                 onChange={(e) => {
-                  setIp(e.target.value);
+                  setInput(e.target.value);
                   preprocessInput(e.target.value);
                 }}
-                placeholder="192.168.1.1"
+                placeholder="192.168.1.1 or example.com"
                 className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white placeholder-gray-400
                          focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
               />
-              {ip && (
+              {input && (
                 <button
-                  onClick={() => setIp('')}
+                  onClick={() => setInput('')}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
                 >
                   ✕
@@ -244,8 +278,18 @@ function PortChecker() {
             <div className="space-y-1">
               <h3 className="text-xl font-semibold text-white flex items-center gap-2">
                 Scan Results
-                <span className="text-sm bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">
-                  {result.ip}
+                <span className="text-sm bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full flex items-center gap-2">
+                  {result.domain ? `${result.domain} (${result.ip})` : result.ip}
+                  <button
+                    onClick={() => copyToClipboard(result.ip)}
+                    className="text-gray-400 hover:text-white transition-colors"
+                  >
+                    {copied === result.ip ? (
+                      <ClipboardCheck className="w-4 h-4 text-green-400" />
+                    ) : (
+                      <Clipboard className="w-4 h-4" />
+                    )}
+                  </button>
                 </span>
               </h3>
               <p className="text-gray-400 text-sm">
@@ -269,7 +313,7 @@ function PortChecker() {
 
           {/* Port Status Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {sortedPorts.map(([port, status]) => (
+            {filteredPorts.map(([port, status]) => (
               <div
                 key={port}
                 className={`p-4 rounded-lg border-2 transition-all ${
@@ -291,7 +335,11 @@ function PortChecker() {
                     onClick={() => copyToClipboard(port)}
                     className="text-gray-400 hover:text-white transition-colors"
                   >
-                    {copied ? <ClipboardCheck className="w-4 h-4" /> : <Clipboard className="w-4 h-4" />}
+                    {copied === port ? (
+                      <ClipboardCheck className="w-4 h-4 text-green-400" />
+                    ) : (
+                      <Clipboard className="w-4 h-4" />
+                    )}
                   </button>
                 </div>
                 <div className="mt-2">
