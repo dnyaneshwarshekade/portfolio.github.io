@@ -133,7 +133,7 @@ function PortChecker() {
                   setIp(e.target.value);
                   preprocessInput(e.target.value);
                 }}
-                placeholder="example.com or 192.168.1.1"
+                placeholder="192.168.1.1"
                 className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white placeholder-gray-400
                          focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
               />
