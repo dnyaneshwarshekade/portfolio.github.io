@@ -11,6 +11,7 @@ import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator
 import PortChecker from "../components/virtualizor/PortChecker";
 import DnsLookup from "../components/virtualizor/DnsLookup";
 import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI";
+import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
 
 
 export default function SupportPage() {
@@ -32,6 +33,7 @@ export default function SupportPage() {
     { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
     { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={24} />, component: <VirtualizorAPI /> },
+    { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} />, component: <TextCompareEditor /> },
   ];
 
   // Check if content needs scrolling
