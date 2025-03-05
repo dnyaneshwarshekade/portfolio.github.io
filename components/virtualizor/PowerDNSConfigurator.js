@@ -98,25 +98,29 @@ const PowerDNSConfigurator = () => {
     ];
 
     // Installation script selection (master or slave)
-    const installScript = `./${type === 'slave' ? 'pdns_slave_install.sh' : 'pdns_install.sh'}`;
+    const installScript = type === 'Additional slave' ? './pdns_slave_install.sh' : './pdns_install.sh';
 
     // Command parameters in a single line
     const params = [
       `--mysql-username=${formData.mysqlUsername}`,
       `--mysql-password='${formData.mysqlPassword}'`,
-      `--virt-serverip=${formData.virtServerIP}`,
+      `--virt-serverip=${formData.virtServerIP} \\`,  // Add `\` only here
       `--masterns-ip=${formData.masterNSIP}`,
       `--slavens-ip=${formData.slaveNSIP}`,
-      `--slavens-rootpass='${formData.slaveRootPass}'`
+      `--slavens-rootpass='${formData.slaveRootPass}'`,
+      `--slavens-sshport=${formData.slaveSSHPort}`
     ];
+    
+    // Join without extra `\`
+    const command = params.join(" ");
 
-    // Optional parameter for non-default SSH port
-    if (formData.slaveSSHPort !== '') {
-      params.push(`--slavens-sshport=${formData.slaveSSHPort}`);
-    }
+    // // Optional parameter for non-default SSH port
+    // if (formData.slaveSSHPort !== '') {
+    //   params.push(`--slavens-sshport=${formData.slaveSSHPort}`);
+    // }
 
     // Additional parameter for slave configuration
-    if (type === 'slave') {
+    if (type === 'Additional slave') {
       if (!formData.slaveID) {
         showFeedback("Slave ID is required!");
         return;
@@ -265,7 +269,7 @@ const PowerDNSConfigurator = () => {
                   </div>
                 </div>
 
-                {activeTab === 'slave' && (
+                {activeTab === 'Additional slave' && (
                   <div>
                     <label className="block text-sm mb-2 text-gray-300">Slave ID</label>
                     <input
@@ -279,7 +283,7 @@ const PowerDNSConfigurator = () => {
                 )}
 
                 <div>
-                  <label className="block text-sm mb-2 text-gray-300">Slave SSH Port (optional)</label>
+                  <label className="block text-sm mb-2 text-gray-300">Slave SSH Port</label>
                   <input
                     type="number"
                     value={formData.slaveSSHPort}
