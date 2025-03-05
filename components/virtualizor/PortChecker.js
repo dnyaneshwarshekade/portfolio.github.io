@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { Clipboard, ClipboardCheck, Loader2 } from "lucide-react";
 
-const DetailItem = ({ label, value }) => (
-  <div className="p-3 bg-gray-800 border border-gray-700 rounded-lg shadow-md">
-    <p className="text-xs text-gray-400">{label}</p>
-    <p className="text-sm font-semibold text-gray-200">{value ?? "N/A"}</p>
-  </div>
-);
-
 const PortChecker = () => {
   const [host, setHost] = useState("");
   const [port, setPort] = useState("");
@@ -44,7 +37,16 @@ const PortChecker = () => {
     setResult(null);
 
     try {
-      const response = await fetch(`https://api.mcsrvstat.us/2/${encodeURIComponent(host)}`);
+      const response = await fetch("https://portchecker.io/api/query", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          host: host,
+          ports: [portNumber],
+        }),
+      });
 
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
@@ -52,20 +54,15 @@ const PortChecker = () => {
 
       const data = await response.json();
 
-      if (!data.ip || !data.port) {
-        throw new Error("Invalid API response.");
-      }
-
-      if (data.ip && data.port === portNumber) {
-        setResult({
-          ip: data.ip,
-          port: data.port,
-          status: "Open",
-          players: data.players?.online + " / " + data.players?.max,
-          version: data.version,
-        });
+      if (data.error) {
+        setError(data.msg || "Failed to check port.");
       } else {
-        setError(`Port ${portNumber} on ${host} is closed or unreachable.`);
+        setResult({
+          host: data.host,
+          port: data.check[0].port,
+          status: data.check[0].status ? "Open" : "Closed",
+          message: data.msg,
+        });
       }
     } catch (err) {
       console.error("Error checking port:", err);
@@ -106,6 +103,7 @@ const PortChecker = () => {
     <div className="p-4 sm:p-6 bg-gray-900 text-gray-200 rounded-xl shadow-lg max-w-4xl mx-auto border border-gray-800">
       <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">Custom Port Checker</h2>
 
+      {/* Input Fields */}
       <div className="flex flex-col md:flex-row gap-2 mb-4">
         <input
           type="text"
@@ -161,13 +159,13 @@ const PortChecker = () => {
         <div className="space-y-4">
           <h3 className="text-lg md:text-xl font-semibold text-white text-center">Port Check Result</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <DetailItem label="IP" value={result.ip} />
+            <DetailItem label="Host" value={result.host} />
             <DetailItem label="Port" value={result.port} />
             <DetailItem label="Status" value={result.status} />
-            <DetailItem label="Version" value={result.version} />
-            <DetailItem label="Players (If applicable)" value={result.players} />
+            <DetailItem label="Message" value={result.message} />
           </div>
 
+          {/* Copy Result Button */}
           <div className="flex justify-center">
             <button
               onClick={() => copyToClipboard(JSON.stringify(result, null, 2))}
@@ -191,5 +189,12 @@ const PortChecker = () => {
     </div>
   );
 };
+
+const DetailItem = ({ label, value }) => (
+  <div className="p-3 bg-gray-800 border border-gray-700 rounded-lg shadow-md">
+    <p className="text-xs text-gray-400">{label}</p>
+    <p className="text-sm font-semibold text-gray-200">{value || "N/A"}</p>
+  </div>
+);
 
 export default PortChecker;
