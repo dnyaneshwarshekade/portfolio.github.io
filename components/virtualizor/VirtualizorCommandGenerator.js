@@ -172,22 +172,23 @@ const VirtualizorCommandGenerator = () => {
     Mirror URL
   </label>
 
-  <div className="relative group">
+  <div className="relative group flex items-center">
     <input
       type="text"
       value={mirrorUrl}
       onChange={(e) => setMirrorUrl(e.target.value)}
       className="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-sm text-white placeholder-gray-400 
-                focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
+        focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
       placeholder="s0.softaculous.com"
     />
 
     {/* Tooltip - Appears on hover/focus */}
-    <div className="absolute left-1/2 top-full mt-2 transform -translate-x-1/2 w-72 sm:w-80 bg-black text-green-400 font-mono text-xs p-4 rounded-lg 
-                    shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-95 group-hover:scale-100 z-10 
-                    border border-green-500">
+    <div className="absolute left-full ml-3 top-1/2 transform -translate-y-1/2 w-72 sm:w-80 bg-black text-green-400 font-mono text-xs p-4 rounded-lg 
+      shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 scale-95 group-hover:scale-100 z-10 
+      border border-green-500">
+      
       {/* Tooltip Arrow */}
-      <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-black border-l border-t border-green-500 rotate-45"></div>
+      <div className="absolute top-1/2 -left-2 transform -translate-y-1/2 w-4 h-4 bg-black border-t border-r border-green-500 rotate-45"></div>
 
       <span className="block text-green-300 font-bold mb-2">$ Available Virtualizor Mirrors:</span>
       <pre className="whitespace-pre-wrap text-green-400 leading-relaxed">
