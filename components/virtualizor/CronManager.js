@@ -7,7 +7,7 @@ const CronManager = () => {
   const [selectedCron, setSelectedCron] = useState(null);
   const [copyFeedback, setCopyFeedback] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
+  const itemsPerPage = 4;
 
   const filteredCrons = cronsData.crons.filter(cron =>
     cron.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -42,14 +42,15 @@ const CronManager = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
-      <div className="max-w-7xl mx-auto h-[calc(100vh-3rem)] flex flex-col">
-        <header className="flex items-center gap-4 mb-6">
+    <div className="h-full w-full flex flex-col bg-gray-900 text-gray-100 p-6">
+      <div className="max-w-7xl mx-auto flex flex-col h-full">
+        <header className="flex items-center gap-4 mb-4">
           <Server className="text-blue-400 h-8 w-8" />
-          <h1 className="text-3xl font-bold">Virtualizor Cron Manager</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">Virtualizor Cron Manager</h1>
         </header>
 
-        <div className="mb-6 relative">
+        {/* Search Input */}
+        <div className="mb-4">
           <div className="flex items-center bg-gray-800 rounded-lg px-4 py-3">
             <Search className="text-gray-400 h-5 w-5 mr-3" />
             <input
@@ -65,40 +66,38 @@ const CronManager = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 flex-grow">
-          {/* Left Column */}
-          <div className="flex flex-col">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto pr-2 flex-grow">
-              {currentCrons.map((cron) => (
-                <div
-                  key={cron.name}
-                  onClick={() => setSelectedCron(cron)}
-                  className={`group p-4 rounded-xl border cursor-pointer transition-all relative overflow-hidden ${
-                    selectedCron?.name === cron.name 
-                      ? 'border-blue-500 bg-blue-900/20'
-                      : 'border-gray-700 hover:border-blue-400 hover:bg-gray-800'
-                  }`}
-                >
-                  {/* Shimmer Effect */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute -inset-full bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer" />
-                  </div>
-
-                  {/* Content */}
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-3 mb-2">
-                      <Clock className="h-5 w-5 text-blue-400" />
-                      <h3 className="font-semibold text-lg">{cron.name}</h3>
-                    </div>
-                    <p className="text-sm text-gray-400">{cron.description}</p>
-                    <div className="mt-2 flex items-center gap-2">
-                      <span className="text-xs px-2 py-1 bg-gray-700 rounded-md">
-                        {cron.category}
-                      </span>
+        {/* Main Content */}
+        <div className="flex-grow overflow-hidden flex flex-col md:flex-row gap-6">
+          {/* Left Panel - List of Crons */}
+          <div className="flex-1 flex flex-col min-h-0">
+            <div className="overflow-auto flex-1 pr-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {currentCrons.map((cron) => (
+                  <div
+                    key={cron.name}
+                    onClick={() => setSelectedCron(cron)}
+                    className={`group p-4 rounded-xl border cursor-pointer transition-all relative overflow-hidden ${
+                      selectedCron?.name === cron.name 
+                        ? 'border-blue-500 bg-blue-900/20'
+                        : 'border-gray-700 hover:border-blue-400 hover:bg-gray-800'
+                    }`}
+                  >
+                    {/* Content */}
+                    <div className="relative z-10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <Clock className="h-5 w-5 text-blue-400" />
+                        <h3 className="font-semibold text-lg">{cron.name}</h3>
+                      </div>
+                      <p className="text-sm text-gray-400">{cron.description}</p>
+                      <div className="mt-2 flex items-center gap-2">
+                        <span className="text-xs px-2 py-1 bg-gray-700 rounded-md">
+                          {cron.category}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
             {/* Pagination Controls */}
@@ -130,8 +129,8 @@ const CronManager = () => {
             </div>
           </div>
 
-          {/* Right Column - Command Preview */}
-          <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col">
+          {/* Right Panel - Command Preview */}
+          <div className="w-full md:w-1/3 bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col min-h-0">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3 text-blue-400">
                 <Terminal className="h-5 w-5" />
