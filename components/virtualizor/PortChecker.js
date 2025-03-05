@@ -1,34 +1,28 @@
 import { useState } from "react";
 import { Clipboard, ClipboardCheck, Loader2 } from "lucide-react";
 
-const PortChecker = () => {
-  const [host, setHost] = useState("");
-  const [port, setPort] = useState("");
+function PortChecker() {
+  const [ip, setIp] = useState("");
+  const [ports, setPorts] = useState("");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const isValidHost = (host) => {
-    const ipPattern = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
-    const domainPattern = /^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,}$/i;
-    return ipPattern.test(host) || domainPattern.test(host);
+  const isValidIp = (ip) => {
+    const ipPattern =
+      /^(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){3}$/;
+    return ipPattern.test(ip);
   };
 
-  const checkPort = async () => {
-    if (!host.trim() || !port.trim()) {
-      setError("Please enter both Host and Port.");
+  const checkPorts = async () => {
+    if (!ip.trim() || !ports.trim()) {
+      setError("Please enter both IP and Ports.");
       return;
     }
 
-    if (!isValidHost(host)) {
-      setError("Please enter a valid IP address or domain name.");
-      return;
-    }
-
-    const portNumber = Number(port);
-    if (isNaN(portNumber) || portNumber <= 0 || portNumber > 65535) {
-      setError("Please enter a valid port number (1-65535).");
+    if (!isValidIp(ip)) {
+      setError("Please enter a valid IPv4 address.");
       return;
     }
 
@@ -37,36 +31,20 @@ const PortChecker = () => {
     setResult(null);
 
     try {
-      const response = await fetch("https://portchecker.io/api/query", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          host: host,
-          ports: [portNumber],
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
+      const response = await fetch(
+        `https://mardanisportsindia.org/port-checker.php?ip=${ip}&ports=${ports}`
+      );
+      if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
 
       const data = await response.json();
-
       if (data.error) {
-        setError(data.msg || "Failed to check port.");
+        setError(data.error);
       } else {
-        setResult({
-          host: data.host,
-          port: data.check[0].port,
-          status: data.check[0].status ? "Open" : "Closed",
-          message: data.msg,
-        });
+        setResult(data);
       }
     } catch (err) {
-      console.error("Error checking port:", err);
-      setError("An error occurred while checking the port. Please try again.");
+      console.error("Error:", err);
+      setError("An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -79,122 +57,105 @@ const PortChecker = () => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy text:", err);
-      setError("Failed to copy text to clipboard.");
+      console.error("Copy error:", err);
+      setError("Failed to copy text.");
     }
   };
 
-  const clearInputs = () => {
-    setHost("");
-    setPort("");
-    setResult(null);
-    setError("");
+  // Helper function to check if a port is predefined
+  const isPredefinedPort = (port) => {
+    const predefinedRanges = [
+      { start: 4081, end: 4085 },
+      { start: 5900, end: 6000 },
+    ];
+    return predefinedRanges.some((range) => port >= range.start && port <= range.end);
   };
 
-  const commonPorts = [
-    { label: "HTTP (80)", value: 80 },
-    { label: "HTTPS (443)", value: 443 },
-    { label: "FTP (21)", value: 21 },
-    { label: "SSH (22)", value: 22 },
-    { label: "Minecraft (25565)", value: 25565 },
-  ];
-
   return (
-    <div className="p-4 sm:p-6 bg-gray-900 text-gray-200 rounded-xl shadow-lg max-w-4xl mx-auto border border-gray-800">
-      <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">Custom Port Checker</h2>
-
-      {/* Input Fields */}
-      <div className="flex flex-col md:flex-row gap-2 mb-4">
+    <div className="flex flex-col gap-6">
+      {/* Input Section */}
+      <div className="flex flex-col md:flex-row gap-4">
         <input
           type="text"
-          value={host}
-          onChange={(e) => setHost(e.target.value)}
-          placeholder="Enter Host (e.g., example.com or 192.168.1.1)"
-          className="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400"
+          value={ip}
+          onChange={(e) => setIp(e.target.value)}
+          placeholder="Enter IP (e.g., 95.216.37.244)"
+          className="p-3 border-2 border-gray-700 bg-gray-800 rounded-lg text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition-all flex-1"
         />
-        <select
-          value={port}
-          onChange={(e) => setPort(e.target.value)}
-          className="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400"
-        >
-          <option value="">Select a common port</option>
-          {commonPorts.map((port) => (
-            <option key={port.value} value={port.value}>
-              {port.label}
-            </option>
-          ))}
-        </select>
         <input
-          type="number"
-          value={port}
-          onChange={(e) => setPort(e.target.value)}
-          placeholder="Enter Port Number"
-          className="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400"
+          type="text"
+          value={ports}
+          onChange={(e) => setPorts(e.target.value)}
+          placeholder="Enter Ports (comma-separated, e.g., 80,443,8080)"
+          className="p-3 border-2 border-gray-700 bg-gray-800 rounded-lg text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition-all flex-1"
         />
         <button
-          onClick={checkPort}
+          onClick={checkPorts}
           disabled={loading}
-          className="w-full md:w-auto p-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2"
+          className="p-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold flex items-center justify-center transition-all disabled:bg-blue-400 disabled:cursor-not-allowed"
         >
           {loading ? (
-            <>
-              <Loader2 className="animate-spin" size={18} />
-              Checking...
-            </>
+            <Loader2 className="animate-spin h-6 w-6" />
           ) : (
-            "Check Port"
+            "Check Ports"
           )}
-        </button>
-        <button
-          onClick={clearInputs}
-          className="w-full md:w-auto p-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700"
-        >
-          Clear
         </button>
       </div>
 
-      {error && <p className="text-red-400 text-center mb-4 text-sm sm:text-base">{error}</p>}
+      {/* Error Message */}
+      {error && (
+        <p className="text-red-400 bg-red-900 p-3 rounded-lg text-center">
+          {error}
+        </p>
+      )}
 
+      {/* Result Section */}
       {result && (
-        <div className="space-y-4">
-          <h3 className="text-lg md:text-xl font-semibold text-white text-center">Port Check Result</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <DetailItem label="Host" value={result.host} />
-            <DetailItem label="Port" value={result.port} />
-            <DetailItem label="Status" value={result.status} />
-            <DetailItem label="Message" value={result.message} />
+        <div className="bg-gray-800 p-6 rounded-lg">
+          <h3 className="text-xl font-semibold mb-4 text-blue-400">Result</h3>
+          <p className="mb-4">IP: {result.ip}</p>
+          <div className="space-y-2">
+            {Object.entries(result.ports).map(([port, status]) => (
+              <p
+                key={port}
+                className={`flex items-center gap-2 ${
+                  isPredefinedPort(port) ? "text-yellow-400" : "text-white"
+                }`}
+              >
+                <span>Port {port}:</span>
+                <span
+                  className={`font-semibold ${
+                    status === "open" ? "text-green-400" : "text-red-400"
+                  }`}
+                >
+                  {status.toUpperCase()}
+                </span>
+                {isPredefinedPort(port) && (
+                  <span className="text-sm text-gray-400">(Predefined)</span>
+                )}
+              </p>
+            ))}
           </div>
-
-          {/* Copy Result Button */}
-          <div className="flex justify-center">
-            <button
-              onClick={() => copyToClipboard(JSON.stringify(result, null, 2))}
-              className="flex items-center gap-2 p-2 bg-gray-800 border border-gray-700 rounded-lg hover:bg-gray-700 transition"
-            >
-              {copied ? (
-                <>
-                  <ClipboardCheck size={18} color="green" />
-                  <span className="text-sm text-gray-200">Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Clipboard size={18} />
-                  <span className="text-sm text-gray-200">Copy Result</span>
-                </>
-              )}
-            </button>
-          </div>
+          <button
+            onClick={() => copyToClipboard(JSON.stringify(result, null, 2))}
+            className="mt-4 bg-gray-700 hover:bg-gray-600 p-2 rounded-lg flex items-center justify-center gap-2 w-full transition-all"
+          >
+            {copied ? (
+              <>
+                <ClipboardCheck size={18} color="green" />
+                <span>Copied!</span>
+              </>
+            ) : (
+              <>
+                <Clipboard size={18} />
+                <span>Copy Result</span>
+              </>
+            )}
+          </button>
         </div>
       )}
     </div>
   );
-};
-
-const DetailItem = ({ label, value }) => (
-  <div className="p-3 bg-gray-800 border border-gray-700 rounded-lg shadow-md">
-    <p className="text-xs text-gray-400">{label}</p>
-    <p className="text-sm font-semibold text-gray-200">{value || "N/A"}</p>
-  </div>
-);
+}
 
 export default PortChecker;
