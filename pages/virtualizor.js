@@ -8,6 +8,8 @@ import IPLookup from "../components/virtualizor/IPLookup";
 import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
 import CronManager from "../components/virtualizor/CronManager";
 import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
+import PortChecker from "../components/virtualizor/PortChecker";
+
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
@@ -24,6 +26,7 @@ export default function SupportPage() {
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
+    { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
   ];
 
   // Check if content needs scrolling
