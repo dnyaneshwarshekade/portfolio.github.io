@@ -11,23 +11,25 @@ import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator
 import PortChecker from "../components/virtualizor/PortChecker";
 import DnsLookup from "../components/virtualizor/DnsLookup";
 
+
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
-  const [searchQuery, setSearchQuery] = useState(""); 
+  const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [shouldScroll, setShouldScroll] = useState(false);
   const contentRef = useRef(null);
 
   const tools = [
-    { id: "iplookup", name: "IP Lookup for Virtualizor Servers", icon: <Globe size={24} />, component: <IPLookup /> },
-    { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
-    { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
     { id: "network", name: "Network Config Generator", icon: <Network size={24} />, component: <NetworkConfigGenerator /> },
+    { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
+    { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
+    { id: "dns", name: "DNS Lookup", icon: <Search size={24} />, component: <DnsLookup /> },
+    { id: "iplookup", name: "IP Lookup for Virtualizor Servers", icon: <Globe size={24} />, component: <IPLookup /> },
+    // { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
     { id: "replies", name: "Common Ticket Replies", icon: <FileText size={24} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
-    { id: "dns", name: "DNS Lookup", icon: <Search size={24} />, component: <DnsLookup /> },
   ];
 
   // Check if content needs scrolling
@@ -60,11 +62,12 @@ export default function SupportPage() {
         <button
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
           className="w-full flex items-center justify-between p-4 bg-gray-800 border border-gray-700 rounded-lg text-lg font-medium 
-          focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+    focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
         >
-          {tools.find((tool) => tool.id === selectedTool)?.name}
+          {tools.find((tool) => tool.id === selectedTool)?.name || "Virtualizor"}
           <ChevronDown size={20} className={`transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
         </button>
+
         {isDropdownOpen && (
           <div className="absolute w-full bg-gray-800 border border-gray-700 rounded-lg mt-2 z-10 max-h-60 overflow-auto">
             {filteredTools.map((tool) => (
@@ -107,10 +110,10 @@ export default function SupportPage() {
                 key={tool.id}
                 onClick={() => setSelectedTool(tool.id)}
                 className={`flex items-center gap-4 p-4 rounded-lg cursor-pointer transition-all duration-300 
-                ${selectedTool === tool.id 
-                  ? "bg-blue-600 text-white shadow-lg scale-105" 
-                  : "text-gray-400 hover:bg-gray-700 hover:scale-105"
-                }`}
+                ${selectedTool === tool.id
+                    ? "bg-blue-600 text-white shadow-lg scale-105"
+                    : "text-gray-400 hover:bg-gray-700 hover:scale-105"
+                  }`}
               >
                 {tool.icon}
                 <span>{tool.name}</span>
@@ -122,9 +125,8 @@ export default function SupportPage() {
         {/* Main Content - Scrolls Only If Needed */}
         <div
           ref={contentRef}
-          className={`flex-1 bg-gray-850 rounded-xl p-6 shadow-md border border-gray-700 ${
-            shouldScroll ? "overflow-auto" : "overflow-hidden"
-          }`}
+          className={`flex-1 bg-gray-850 rounded-xl p-6 shadow-md border border-gray-700 ${shouldScroll ? "overflow-auto" : "overflow-hidden"
+            }`}
         >
           <h2 className="text-xl text-white font-semibold mb-6">
             {/* {tools.find((tool) => tool.id === selectedTool)?.name} */}
