@@ -71,8 +71,6 @@ const PowerDNSConfigurator = () => {
     }
   ];
 
-
-
   const showFeedback = (message) => {
     setCopyFeedback(message);
     setTimeout(() => setCopyFeedback(null), 2000);
@@ -140,14 +138,11 @@ const PowerDNSConfigurator = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
       <div className="max-w-4xl mx-auto">
-        <header className="flex items-center justify-between bg-gray-800 p-4 rounded-lg shadow-md">
-          {/* Left: Icon & Title */}
+        <header className="flex items-center justify-between bg-gray-800 p-6 rounded-xl shadow-lg mb-6">
           <div className="flex items-center gap-3">
             <Server className="text-yellow-400 h-8 w-8" />
             <h1 className="text-2xl font-semibold text-white">PowerDNS Configuration Wizard</h1>
           </div>
-
-          {/* Right: Official Docs Link */}
           <a
             href="https://www.virtualizor.com/docs/admin/powerdns/"
             target="_blank"
@@ -160,58 +155,56 @@ const PowerDNSConfigurator = () => {
           </a>
         </header>
 
-{/* Enhanced Tabs */}
-<div className="flex gap-4 mb-6 border-b border-gray-700">
-  {['master', 'Additional slave', 'troubleshooting'].map((tab) => (
-    <button
-      key={tab}
-      onClick={() => setActiveTab(tab)}
-      className={`pb-2 px-4 flex items-center gap-2 transition-all duration-300 
-        ${activeTab === tab
-          ? 'border-b-2 ' + (tab === 'troubleshooting' ? 'border-red-500 text-red-500' : 'border-blue-500 text-blue-500')
-          : 'text-gray-400 hover:text-gray-200 hover:border-b-2 hover:border-gray-400'
-        }`}
-    >
-      {/* Icons for Tabs */}
-      {tab === 'master' && <Crown className="h-4 w-4" />}
-      {tab === 'Additional slave' && <Server className="h-4 w-4" />}
-      {tab === 'troubleshooting' && <ShieldAlert className="h-4 w-4" />}
-
-      <span className="font-medium text-sm sm:text-base">
-        {tab.charAt(0).toUpperCase() + tab.slice(1)}
-      </span>
-    </button>
-  ))}
-</div>
+        {/* Enhanced Tabs */}
+        <div className="flex gap-4 mb-6 border-b border-gray-700">
+          {['master', 'Additional slave', 'troubleshooting'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-2 px-4 flex items-center gap-2 transition-all duration-300 
+                ${activeTab === tab
+                  ? 'border-b-2 ' + (tab === 'troubleshooting' ? 'border-red-500 text-red-500' : 'border-blue-500 text-blue-500')
+                  : 'text-gray-400 hover:text-gray-200 hover:border-b-2 hover:border-gray-400'
+                }`}
+            >
+              {tab === 'master' && <Crown className="h-4 w-4" />}
+              {tab === 'Additional slave' && <Server className="h-4 w-4" />}
+              {tab === 'troubleshooting' && <ShieldAlert className="h-4 w-4" />}
+              <span className="font-medium text-sm sm:text-base">
+                {tab.charAt(0).toUpperCase() + tab.slice(1)}
+              </span>
+            </button>
+          ))}
+        </div>
 
         {/* Configuration Form */}
         {activeTab !== 'troubleshooting' && (
-          <div className="bg-gray-800 p-6 rounded-xl mb-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-gray-800 p-6 rounded-xl mb-6 shadow-lg">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Left Column */}
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm mb-1">MySQL Username</label>
+                  <label className="block text-sm mb-2 text-gray-300">MySQL Username</label>
                   <input
                     type="text"
                     value={formData.mysqlUsername}
                     onChange={(e) => setFormData({ ...formData, mysqlUsername: e.target.value })}
-                    className="w-full bg-gray-700 rounded-lg p-2"
+                    className="w-full bg-gray-700 rounded-lg p-3 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm mb-1">MySQL Password</label>
+                  <label className="block text-sm mb-2 text-gray-300">MySQL Password</label>
                   <div className="relative">
                     <input
                       type={showMysqlPass ? "text" : "password"}
                       value={formData.mysqlPassword}
                       onChange={(e) => setFormData({ ...formData, mysqlPassword: e.target.value })}
-                      className="w-full bg-gray-700 rounded-lg p-2 pr-10"
+                      className="w-full bg-gray-700 rounded-lg p-3 pr-10 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     />
                     <button
                       onClick={() => setShowMysqlPass(!showMysqlPass)}
-                      className="absolute right-3 top-2 text-gray-400 hover:text-blue-400"
+                      className="absolute right-3 top-3 text-gray-400 hover:text-blue-400 transition-colors"
                     >
                       {showMysqlPass ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
@@ -219,12 +212,12 @@ const PowerDNSConfigurator = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm mb-1">Virtualizor Server IP</label>
+                  <label className="block text-sm mb-2 text-gray-300">Virtualizor Server IP</label>
                   <input
                     type="text"
                     value={formData.virtServerIP}
                     onChange={(e) => setFormData({ ...formData, virtServerIP: e.target.value })}
-                    className="w-full bg-gray-700 rounded-lg p-2"
+                    className="w-full bg-gray-700 rounded-lg p-3 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     placeholder="xxx.xxx.xxx.xxx"
                   />
                 </div>
@@ -233,39 +226,39 @@ const PowerDNSConfigurator = () => {
               {/* Right Column */}
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm mb-1">Master NS IP</label>
+                  <label className="block text-sm mb-2 text-gray-300">Master NS IP</label>
                   <input
                     type="text"
                     value={formData.masterNSIP}
                     onChange={(e) => setFormData({ ...formData, masterNSIP: e.target.value })}
-                    className="w-full bg-gray-700 rounded-lg p-2"
+                    className="w-full bg-gray-700 rounded-lg p-3 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     placeholder="xxx.xxx.xxx.xxx"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm mb-1">Slave NS IP</label>
+                  <label className="block text-sm mb-2 text-gray-300">Slave NS IP</label>
                   <input
                     type="text"
                     value={formData.slaveNSIP}
                     onChange={(e) => setFormData({ ...formData, slaveNSIP: e.target.value })}
-                    className="w-full bg-gray-700 rounded-lg p-2"
+                    className="w-full bg-gray-700 rounded-lg p-3 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     placeholder="xxx.xxx.xxx.xxx"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm mb-1">Slave Root Password</label>
+                  <label className="block text-sm mb-2 text-gray-300">Slave Root Password</label>
                   <div className="relative">
                     <input
                       type={showSlavePass ? "text" : "password"}
                       value={formData.slaveRootPass}
                       onChange={(e) => setFormData({ ...formData, slaveRootPass: e.target.value })}
-                      className="w-full bg-gray-700 rounded-lg p-2 pr-10"
+                      className="w-full bg-gray-700 rounded-lg p-3 pr-10 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     />
                     <button
                       onClick={() => setShowSlavePass(!showSlavePass)}
-                      className="absolute right-3 top-2 text-gray-400 hover:text-blue-400"
+                      className="absolute right-3 top-3 text-gray-400 hover:text-blue-400 transition-colors"
                     >
                       {showSlavePass ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
@@ -274,24 +267,24 @@ const PowerDNSConfigurator = () => {
 
                 {activeTab === 'slave' && (
                   <div>
-                    <label className="block text-sm mb-1">Slave ID</label>
+                    <label className="block text-sm mb-2 text-gray-300">Slave ID</label>
                     <input
                       type="number"
                       value={formData.slaveID}
                       onChange={(e) => setFormData({ ...formData, slaveID: e.target.value })}
-                      className="w-full bg-gray-700 rounded-lg p-2"
+                      className="w-full bg-gray-700 rounded-lg p-3 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                       placeholder="Integer greater than 2"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-sm mb-1">Slave SSH Port (optional)</label>
+                  <label className="block text-sm mb-2 text-gray-300">Slave SSH Port (optional)</label>
                   <input
                     type="number"
                     value={formData.slaveSSHPort}
                     onChange={(e) => setFormData({ ...formData, slaveSSHPort: e.target.value })}
-                    className="w-full bg-gray-700 rounded-lg p-2"
+                    className="w-full bg-gray-700 rounded-lg p-3 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -299,7 +292,7 @@ const PowerDNSConfigurator = () => {
 
             <button
               onClick={() => generateCommand(activeTab)}
-              className="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg flex items-center justify-center gap-2"
+              className="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-lg flex items-center justify-center gap-2 text-white font-semibold transition-colors duration-200"
               disabled={!formData.mysqlPassword || !formData.virtServerIP || !formData.masterNSIP || !formData.slaveNSIP || !formData.slaveRootPass}
             >
               <ChevronRight className="h-5 w-5" />
@@ -308,10 +301,9 @@ const PowerDNSConfigurator = () => {
           </div>
         )}
 
-        {/* Add Troubleshooting tab */}
         {/* Troubleshooting Content */}
         {activeTab === 'troubleshooting' && (
-          <div className="bg-gray-800 p-6 rounded-xl space-y-4">
+          <div className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-lg">
             <h3 className="text-xl font-semibold mb-4 text-red-400">
               <AlertTriangle className="inline mr-2 h-6 w-6" />
               Common Issues & Solutions
@@ -387,7 +379,7 @@ const PowerDNSConfigurator = () => {
 
         {/* Generated Command Section */}
         {generatedCommand && (
-          <div className="bg-black p-6 rounded-xl border-2 border-gray-700">
+          <div className="bg-black p-6 rounded-xl border-2 border-gray-700 shadow-lg">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3 text-blue-400">
                 <Terminal className="h-5 w-5" />
@@ -409,7 +401,7 @@ const PowerDNSConfigurator = () => {
         )}
 
         {copyFeedback && (
-          <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
+          <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg shadow-lg">
             {copyFeedback}
           </div>
         )}

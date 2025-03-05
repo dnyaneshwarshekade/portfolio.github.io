@@ -61,7 +61,7 @@ export default function SupportPage() {
           className="w-full flex items-center justify-between p-4 bg-gray-800 border border-gray-700 rounded-lg text-lg font-medium 
           focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
         >
-          {/* {tools.find((tool) => tool.id === selectedTool)?.name} */}
+          {tools.find((tool) => tool.id === selectedTool)?.name}
           <ChevronDown size={20} className={`transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
         </button>
         {isDropdownOpen && (

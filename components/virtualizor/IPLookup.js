@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Clipboard, ClipboardCheck } from "lucide-react";
+import { Clipboard, ClipboardCheck,Network,Book,ExternalLink } from "lucide-react";
 import dynamic from "next/dynamic";
 
 // Dynamically import the MapComponent to avoid SSR issues
@@ -75,8 +75,23 @@ const IPLookup = () => {
 
   return (
     <div className="p-4 sm:p-6 bg-gray-900 text-gray-200 rounded-xl shadow-lg max-w-4xl mx-auto border border-gray-800">
-      <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">IP Lookup</h2>
-      
+      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+        <div className="flex items-center gap-3">
+          <Network className="text-blue-400 h-8 w-8" />
+          <h1 className="text-2xl font-bold">Virtualizor IP LookUp</h1>
+        </div>
+        <a
+          href="https://ipapi.co"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
+        >
+          <Book className="h-4 w-4" />
+          Official Documentation
+          <ExternalLink className="h-4 w-4" />
+        </a>
+      </header>
+
       {/* Current IP Display */}
       <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-gray-800 rounded-lg border border-gray-700">
         <p className="text-xs sm:text-sm text-gray-400">Your Current IP Addresses</p>
