@@ -81,7 +81,7 @@ const IPLookup = () => {
           <h1 className="text-2xl font-bold">Virtualizor IP LookUp</h1>
         </div>
         <a
-          href="https://ipapi.co"
+          href="https://en.wikipedia.org/wiki/IP_address"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"

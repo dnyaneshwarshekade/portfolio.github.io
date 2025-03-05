@@ -106,7 +106,7 @@ function PortChecker() {
             <h1 className="text-2xl font-bold">Virtualizor Port Checker</h1>
           </div>
           <a 
-            href="https://portchecker.io/" 
+            href="https://en.wikipedia.org/wiki/Port_scanner" 
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
