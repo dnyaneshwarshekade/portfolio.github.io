@@ -139,7 +139,7 @@ const IPDomainLookup = () => {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Enter IP Address or Domain"
+          placeholder="Enter IP Address i.e 127.0.0.1 or Domain i.e example.com"
           className="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400"
         />
         <button onClick={fetchDetails} disabled={loading} className="w-full md:w-auto p-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
