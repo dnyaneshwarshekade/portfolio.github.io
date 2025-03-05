@@ -4,7 +4,7 @@ import { Settings, Network, FileText, Database, Terminal, Globe, Server, Search,
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
 import TicketManager from "../components/virtualizor/TicketManager";
-import IPLookup from "../components/virtualizor/IPLookup";
+import IPDomainLookup from "../components/virtualizor/IPDomainLookup";
 import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
 import CronManager from "../components/virtualizor/CronManager";
 import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
@@ -26,7 +26,7 @@ export default function SupportPage() {
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
     { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
     { id: "dns", name: "DNS Lookup", icon: <Search size={24} />, component: <DnsLookup /> },
-    { id: "iplookup", name: "IP Lookup for Virtualizor Servers", icon: <Globe size={24} />, component: <IPLookup /> },
+    { id: "ipdomainlookup", name: "IP & Domain Lookup for Virtualizor Servers", icon: <Globe size={24} />, component: <IPDomainLookup /> },
     // { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
     { id: "replies", name: "Common Ticket Replies", icon: <FileText size={24} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
