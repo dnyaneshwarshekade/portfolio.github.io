@@ -127,7 +127,7 @@ iface viifbr0 inet static
     viifbr0:
       addresses:
 ${addresses.map(a => `        ${a}`).join('\n')}
-      interfaces: [${bridgeInterfaces}]
+      interfaces: [ ${bridgeInterfaces} ]
 ${routesAndGateway}${macYaml}
       ${dnsYaml}`;
         break;
