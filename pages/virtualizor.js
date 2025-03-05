@@ -9,11 +9,11 @@ import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
 import CronManager from "../components/virtualizor/CronManager";
 import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
 import PortChecker from "../components/virtualizor/PortChecker";
-
+import DnsLookup from "../components/virtualizor/DnsLookup";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(""); 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [shouldScroll, setShouldScroll] = useState(false);
   const contentRef = useRef(null);
@@ -27,6 +27,7 @@ export default function SupportPage() {
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
+    { id: "dns", name: "DNS Lookup", icon: <Search size={24} />, component: <DnsLookup /> },
   ];
 
   // Check if content needs scrolling
