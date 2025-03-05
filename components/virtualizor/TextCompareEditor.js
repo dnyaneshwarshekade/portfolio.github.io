@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import {
   Clipboard,
   ClipboardCheck,
@@ -6,12 +6,22 @@ import {
   ArrowLeftRight,
   X,
   ListChecks,
+  WrapText,
+  ZoomIn,
+  ZoomOut,
+  Undo,
+  Redo,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 // localStorage keys
 const STORAGE_KEYS = {
   LEFT_TEXT: 'compareEditorLeftText',
-  RIGHT_TEXT: 'compareEditorRightText'
+  RIGHT_TEXT: 'compareEditorRightText',
+  THEME: 'compareEditorTheme',
+  WORD_WRAP: 'compareEditorWordWrap',
+  CASE_SENSITIVE: 'compareEditorCaseSensitive',
 };
 
 export default function TextCompareEditor() {
@@ -24,6 +34,21 @@ export default function TextCompareEditor() {
   const [findText, setFindText] = useState('');
   const [copied, setCopied] = useState({ left: false, right: false });
   const [diffMode, setDiffMode] = useState(false);
+  const [caseSensitive, setCaseSensitive] = useState(() => 
+    localStorage.getItem(STORAGE_KEYS.CASE_SENSITIVE) === 'true'
+  );
+  const [wordWrap, setWordWrap] = useState(() => 
+    localStorage.getItem(STORAGE_KEYS.WORD_WRAP) === 'true'
+  );
+  const [theme, setTheme] = useState(() => 
+    localStorage.getItem(STORAGE_KEYS.THEME) || 'dark'
+  );
+  const [zoomLevel, setZoomLevel] = useState(100);
+  const [undoStack, setUndoStack] = useState({ left: [], right: [] });
+  const [redoStack, setRedoStack] = useState({ left: [], right: [] });
+
+  const leftTextRef = useRef(leftText);
+  const rightTextRef = useRef(rightText);
 
   // Persist to localStorage
   useEffect(() => {
@@ -33,6 +58,18 @@ export default function TextCompareEditor() {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.RIGHT_TEXT, rightText);
   }, [rightText]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.THEME, theme);
+  }, [theme]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.WORD_WRAP, wordWrap);
+  }, [wordWrap]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.CASE_SENSITIVE, caseSensitive);
+  }, [caseSensitive]);
 
   const copyToClipboard = useCallback((text, side) => {
     navigator.clipboard.writeText(text);
@@ -88,17 +125,81 @@ export default function TextCompareEditor() {
 
   const handleReplace = useCallback(() => {
     if (!findText) return;
-    const regex = new RegExp(findText, 'gi');
+    const regex = new RegExp(findText, caseSensitive ? 'g' : 'gi');
     setLeftText(leftText.replace(regex, ''));
     setRightText(rightText.replace(regex, ''));
-  }, [findText, leftText, rightText]);
+  }, [findText, leftText, rightText, caseSensitive]);
 
   const computeDifferences = () => {
     return leftText.split('\n').filter((line, index) => line !== rightText.split('\n')[index]).length;
   };
 
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  const toggleWordWrap = useCallback(() => {
+    setWordWrap((prev) => !prev);
+  }, []);
+
+  const toggleCaseSensitive = useCallback(() => {
+    setCaseSensitive((prev) => !prev);
+  }, []);
+
+  const handleZoomIn = useCallback(() => {
+    setZoomLevel((prev) => Math.min(prev + 10, 200));
+  }, []);
+
+  const handleZoomOut = useCallback(() => {
+    setZoomLevel((prev) => Math.max(prev - 10, 50));
+  }, []);
+
+  const handleUndo = useCallback((side) => {
+    if (side === 'left') {
+      if (undoStack.left.length === 0) return;
+      const lastText = undoStack.left[undoStack.left.length - 1];
+      setRedoStack((prev) => ({ ...prev, left: [...prev.left, leftText] }));
+      setLeftText(lastText);
+      setUndoStack((prev) => ({ ...prev, left: prev.left.slice(0, -1) }));
+    } else {
+      if (undoStack.right.length === 0) return;
+      const lastText = undoStack.right[undoStack.right.length - 1];
+      setRedoStack((prev) => ({ ...prev, right: [...prev.right, rightText] }));
+      setRightText(lastText);
+      setUndoStack((prev) => ({ ...prev, right: prev.right.slice(0, -1) }));
+    }
+  }, [undoStack, redoStack, leftText, rightText]);
+
+  const handleRedo = useCallback((side) => {
+    if (side === 'left') {
+      if (redoStack.left.length === 0) return;
+      const lastText = redoStack.left[redoStack.left.length - 1];
+      setUndoStack((prev) => ({ ...prev, left: [...prev.left, leftText] }));
+      setLeftText(lastText);
+      setRedoStack((prev) => ({ ...prev, left: prev.left.slice(0, -1) }));
+    } else {
+      if (redoStack.right.length === 0) return;
+      const lastText = redoStack.right[redoStack.right.length - 1];
+      setUndoStack((prev) => ({ ...prev, right: [...prev.right, rightText] }));
+      setRightText(lastText);
+      setRedoStack((prev) => ({ ...prev, right: prev.right.slice(0, -1) }));
+    }
+  }, [undoStack, redoStack, leftText, rightText]);
+
+  const handleTextChange = useCallback((side, newText) => {
+    if (side === 'left') {
+      setUndoStack((prev) => ({ ...prev, left: [...prev.left, leftTextRef.current] }));
+      setLeftText(newText);
+      leftTextRef.current = newText;
+    } else {
+      setUndoStack((prev) => ({ ...prev, right: [...prev.right, rightTextRef.current] }));
+      setRightText(newText);
+      rightTextRef.current = newText;
+    }
+  }, []);
+
   return (
-    <div className="h-screen flex flex-col bg-[#1e1e1e] text-[#d4d4d4]">
+    <div className={`h-screen flex flex-col ${theme === 'dark' ? 'bg-[#1e1e1e] text-[#d4d4d4]' : 'bg-[#ffffff] text-[#000000]'}`}>
       <div className="p-3 bg-[#252526] flex items-center gap-4 border-b border-[#3c3c3c]">
         <ActionButton onClick={() => setDiffMode(!diffMode)} active={diffMode}>
           <ListChecks size={16} className="text-[#569cd6]" />
@@ -119,6 +220,24 @@ export default function TextCompareEditor() {
             <Replace size={16} />
             <span>Replace</span>
           </ActionButton>
+          <ActionButton onClick={toggleCaseSensitive} active={caseSensitive}>
+            <span>Aa</span>
+          </ActionButton>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <ActionButton onClick={toggleWordWrap} active={wordWrap}>
+            <WrapText size={16} />
+          </ActionButton>
+          <ActionButton onClick={handleZoomIn}>
+            <ZoomIn size={16} />
+          </ActionButton>
+          <ActionButton onClick={handleZoomOut}>
+            <ZoomOut size={16} />
+          </ActionButton>
+          <ActionButton onClick={toggleTheme}>
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </ActionButton>
         </div>
       </div>
 
@@ -128,7 +247,7 @@ export default function TextCompareEditor() {
             key={side}
             side={side}
             text={side === 'left' ? leftText : rightText}
-            setText={side === 'left' ? setLeftText : setRightText}
+            setText={(newText) => handleTextChange(side, newText)}
             copyToClipboard={copyToClipboard}
             copied={copied[side]}
             clearText={clearText}
@@ -136,6 +255,11 @@ export default function TextCompareEditor() {
             diffMode={diffMode}
             highlightDifferences={highlightDifferences}
             otherText={side === 'left' ? rightText : leftText}
+            wordWrap={wordWrap}
+            zoomLevel={zoomLevel}
+            handleUndo={() => handleUndo(side)}
+            handleRedo={() => handleRedo(side)}
+            theme={theme}
           />
         ))}
       </div>
@@ -177,38 +301,68 @@ const EditorPane = ({
   diffMode,
   highlightDifferences,
   otherText,
-}) => (
-  <div className="flex-1 flex flex-col border-r border-[#3c3c3c]">
-    <div className="p-2 bg-[#252526] flex items-center justify-between border-b border-[#3c3c3c]">
-      <div className="flex items-center gap-2">
-        {side === 'right' && (
-          <ActionButton onClick={swapTexts}>
-            <ArrowLeftRight size={16} />
+  wordWrap,
+  zoomLevel,
+  handleUndo,
+  handleRedo,
+  theme,
+}) => {
+  const lines = text.split('\n');
+  const otherLines = otherText.split('\n');
+
+  return (
+    <div className="flex-1 flex flex-col border-r border-[#3c3c3c]">
+      <div className="p-2 bg-[#252526] flex items-center justify-between border-b border-[#3c3c3c]">
+        <div className="flex items-center gap-2">
+          {side === 'right' && (
+            <ActionButton onClick={swapTexts}>
+              <ArrowLeftRight size={16} />
+            </ActionButton>
+          )}
+          <ActionButton onClick={() => copyToClipboard(text, side)}>
+            {copied ? <ClipboardCheck size={16} /> : <Clipboard size={16} />}
           </ActionButton>
-        )}
-        <ActionButton onClick={() => copyToClipboard(text, side)}>
-          {copied ? <ClipboardCheck size={16} /> : <Clipboard size={16} />}
-        </ActionButton>
-        <ActionButton onClick={() => clearText(side)}>
-          <X size={16} />
-        </ActionButton>
+          <ActionButton onClick={() => clearText(side)}>
+            <X size={16} />
+          </ActionButton>
+          <ActionButton onClick={handleUndo}>
+            <Undo size={16} />
+          </ActionButton>
+          <ActionButton onClick={handleRedo}>
+            <Redo size={16} />
+          </ActionButton>
+        </div>
+        <span className="text-sm text-[#858585] font-medium">
+          {side === 'left' ? 'ORIGINAL' : 'MODIFIED'}
+        </span>
       </div>
-      <span className="text-sm text-[#858585] font-medium">
-        {side === 'left' ? 'ORIGINAL' : 'MODIFIED'}
-      </span>
-    </div>
 
-    <textarea
-      value={text}
-      onChange={(e) => setText(e.target.value)}
-      className={`flex-1 p-4 bg-[#1e1e1e] resize-none outline-none font-mono text-sm ${
-        diffMode ? 'hidden' : 'block'
-      }`}
-      placeholder="Enter or paste text here..."
-    />
+      <div className="flex-1 flex overflow-hidden">
+        {/* Line Numbers */}
+        <div className="w-10 p-4 text-right border-r border-[#3c3c3c] text-sm text-[#858585]">
+          {lines.map((_, index) => (
+            <div key={index} className="h-5">
+              {index + 1}
+            </div>
+          ))}
+        </div>
 
-    <div className={`flex-1 p-4 overflow-auto font-mono text-sm ${diffMode ? 'block' : 'hidden'} bg-[#1e1e1e]`}>
-      {highlightDifferences(text, otherText)}
+        {/* Text Editor */}
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          className={`flex-1 p-4 ${theme === 'dark' ? 'bg-[#1e1e1e] text-[#d4d4d4]' : 'bg-[#ffffff] text-[#000000]'} resize-none outline-none font-mono text-sm ${
+            diffMode ? 'hidden' : 'block'
+          }`}
+          style={{ whiteSpace: wordWrap ? 'pre-wrap' : 'pre', fontSize: `${zoomLevel}%` }}
+          placeholder="Enter or paste text here..."
+        />
+
+        {/* Diff View */}
+        <div className={`flex-1 p-4 overflow-auto font-mono text-sm ${diffMode ? 'block' : 'hidden'} ${theme === 'dark' ? 'bg-[#1e1e1e] text-[#d4d4d4]' : 'bg-[#ffffff] text-[#000000]'}`}>
+          {highlightDifferences(text, otherText)}
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+};
