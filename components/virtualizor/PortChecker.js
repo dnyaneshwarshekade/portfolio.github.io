@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Clipboard, ClipboardCheck, Loader2 } from "lucide-react";
+import { Clipboard, ClipboardCheck, Loader2, Search,ServerCogIcon  } from "lucide-react";
 
 function PortChecker() {
   const [ip, setIp] = useState("");
@@ -8,6 +8,7 @@ function PortChecker() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [searchQuery, setSearchQuery] = useState(""); // For port search
 
   const isValidIp = (ip) => {
     const ipPattern =
@@ -71,15 +72,30 @@ function PortChecker() {
     return predefinedRanges.some((range) => port >= range.start && port <= range.end);
   };
 
+  // Filter ports based on search query
+  const filteredPorts = result
+    ? Object.entries(result.ports).filter(([port]) =>
+        port.toString().includes(searchQuery)
+      )
+    : [];
+
+  // Separate open and closed ports
+  const openPorts = filteredPorts.filter(([_, status]) => status === "open");
+  const closedPorts = filteredPorts.filter(([_, status]) => status === "closed");
+
   return (
     <div className="flex flex-col gap-6">
+              <header className="flex items-center gap-4 mb-4">
+          <ServerCogIcon className="text-blue-400 h-8 w-8" />
+          <h1 className="text-2xl md:text-3xl font-bold">Port Checker</h1>
+        </header>
       {/* Input Section */}
       <div className="flex flex-col md:flex-row gap-4">
         <input
           type="text"
           value={ip}
           onChange={(e) => setIp(e.target.value)}
-          placeholder="Enter IP (e.g., 95.216.37.244)"
+          placeholder="Enter IP (e.g., 127.0.0.1)"
           className="p-3 border-2 border-gray-700 bg-gray-800 rounded-lg text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition-all flex-1"
         />
         <input
@@ -114,31 +130,73 @@ function PortChecker() {
         <div className="bg-gray-800 p-6 rounded-lg">
           <h3 className="text-xl font-semibold mb-4 text-blue-400">Result</h3>
           <p className="mb-4">IP: {result.ip}</p>
-          <div className="space-y-2">
-            {Object.entries(result.ports).map(([port, status]) => (
-              <p
-                key={port}
-                className={`flex items-center gap-2 ${
-                  isPredefinedPort(port) ? "text-yellow-400" : "text-white"
-                }`}
-              >
-                <span>Port {port}:</span>
-                <span
-                  className={`font-semibold ${
-                    status === "open" ? "text-green-400" : "text-red-400"
-                  }`}
-                >
-                  {status.toUpperCase()}
-                </span>
-                {isPredefinedPort(port) && (
-                  <span className="text-sm text-gray-400">(Predefined)</span>
-                )}
-              </p>
-            ))}
+
+          {/* Search Bar */}
+          <div className="relative mb-6">
+            <Search className="absolute left-3 top-3 text-gray-400" size={20} />
+            <input
+              type="text"
+              placeholder="Search ports..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full p-3 pl-10 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           </div>
+
+          {/* Open Ports Section */}
+          {openPorts.length > 0 && (
+            <div className="mb-6">
+              <h4 className="text-lg font-semibold text-green-400 mb-4">
+                Open Ports
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {openPorts.map(([port, status]) => (
+                  <div
+                    key={port}
+                    className="bg-gray-700 p-4 rounded-lg shadow-md"
+                  >
+                    <p className="text-white">
+                      Port: <span className="font-semibold">{port}</span>
+                    </p>
+                    <p className="text-green-400">Status: {status.toUpperCase()}</p>
+                    {isPredefinedPort(port) && (
+                      <p className="text-sm text-gray-400">(Predefined)</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Closed Ports Section */}
+          {closedPorts.length > 0 && (
+            <div>
+              <h4 className="text-lg font-semibold text-red-400 mb-4">
+                Closed Ports
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {closedPorts.map(([port, status]) => (
+                  <div
+                    key={port}
+                    className="bg-gray-700 p-4 rounded-lg shadow-md"
+                  >
+                    <p className="text-white">
+                      Port: <span className="font-semibold">{port}</span>
+                    </p>
+                    <p className="text-red-400">Status: {status.toUpperCase()}</p>
+                    {isPredefinedPort(port) && (
+                      <p className="text-sm text-gray-400">(Predefined)</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Copy Result Button */}
           <button
             onClick={() => copyToClipboard(JSON.stringify(result, null, 2))}
-            className="mt-4 bg-gray-700 hover:bg-gray-600 p-2 rounded-lg flex items-center justify-center gap-2 w-full transition-all"
+            className="mt-6 bg-gray-700 hover:bg-gray-600 p-2 rounded-lg flex items-center justify-center gap-2 w-full transition-all"
           >
             {copied ? (
               <>
