@@ -10,6 +10,7 @@ import CronManager from "../components/virtualizor/CronManager";
 import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
 import PortChecker from "../components/virtualizor/PortChecker";
 import DnsLookup from "../components/virtualizor/DnsLookup";
+import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI";
 
 
 export default function SupportPage() {
@@ -30,6 +31,7 @@ export default function SupportPage() {
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
+    { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={24} />, component: <VirtualizorAPI /> },
   ];
 
   // Check if content needs scrolling
