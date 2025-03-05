@@ -41,7 +41,6 @@ IPADDR=${ipv4Address}
 NETMASK=${ipv4Netmask}
 GATEWAY=${ipv4Gateway}
 ONBOOT=yes
-DNS1=${dnsServers}
 
 # /etc/sysconfig/network-scripts/ifcfg-${interfaceName}
 DEVICE=${interfaceName}
