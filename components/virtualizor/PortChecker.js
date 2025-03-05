@@ -160,7 +160,7 @@ function PortChecker() {
                     </p>
                     <p className="text-green-400">Status: {status.toUpperCase()}</p>
                     {isPredefinedPort(port) && (
-                      <p className="text-sm text-gray-400">(Predefined)</p>
+                      <p className="text-sm text-gray-400">(Virtualizor Panel Ports)</p>
                     )}
                   </div>
                 ))}
