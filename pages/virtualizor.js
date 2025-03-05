@@ -19,14 +19,14 @@ export default function SupportPage() {
   const contentRef = useRef(null);
 
   const tools = [
-    { id: "network", name: "Network Config Generator", icon: <Network size={24} />, component: <NetworkConfigGenerator /> },
     { id: "iplookup", name: "IP Lookup for Virtualizor Servers", icon: <Globe size={24} />, component: <IPLookup /> },
+    { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
+    { id: "network", name: "Network Config Generator", icon: <Network size={24} />, component: <NetworkConfigGenerator /> },
     { id: "replies", name: "Common Ticket Replies", icon: <FileText size={24} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
-    { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
   ];
 
   // Check if content needs scrolling
