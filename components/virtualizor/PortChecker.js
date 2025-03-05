@@ -124,7 +124,7 @@ function PortChecker() {
           <div className="space-y-2">
             <label className="text-gray-300 text-sm font-medium flex items-center gap-2">
               <Wifi className="w-4 h-4" />
-              IP/Domain
+              IP Address
             </label>
             <div className="relative">
               <input
