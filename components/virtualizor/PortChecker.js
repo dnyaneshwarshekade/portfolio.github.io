@@ -23,7 +23,7 @@ function PortChecker() {
     important: { label: "Important Ports", ports: [80, 443, 22, 21, 53, 3306, 8080] },
   };
 
-  
+
   const preprocessInput = (input) => {
     let cleanedInput = input.replace(/https?:\/\//, "");
     const parts = cleanedInput.split(":");
@@ -358,7 +358,7 @@ function PortChecker() {
         <div className="bg-red-500/20 border border-red-500/30 p-4 rounded-lg flex items-center gap-3">
           <WifiOff className="w-5 h-5 text-red-400" />
           <div>
-            <p className="text-red-400 font-medium">Connection Error</p>
+            <p className="text-red-400 font-medium">Human Error</p>
             <p className="text-red-400/80 text-sm">{error}</p>
           </div>
         </div>
