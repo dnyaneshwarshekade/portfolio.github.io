@@ -4,8 +4,7 @@ import * as React from 'react';
 import * as PropTypes from 'prop-types';
 import cn from 'classnames';
 
-import { computeLineInformation, DiffMethod, DiffType } from './compute-lines';
-
+import { computeLineInformation, DiffMethod, DiffType } from './compute-lines.ts';
 // Emotion CSS styles and logic for the DiffViewer component
 const computeStyles = (
   styleOverride,
