@@ -15,6 +15,7 @@ import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
 // import VerifyLicenseIframe from "../components/virtualizor/VerifyLicenseIframe";
 // import BashScriptManager from "../components/virtualizor/BashScriptManager";
 import Chatbot from "../components/virtualizor/Chatbot";
+import TextCompare from "../components/virtualizor/TextCompare";
 
 
 
@@ -36,10 +37,11 @@ export default function SupportPage() {
     { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
     { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={24} />, component: <VirtualizorAPI /> },
-    { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} />, component: <TextCompareEditor /> },
+    // { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} />, component: <TextCompareEditor /> },
     // { id: "verifylicense", name: "Verify License", icon: <Settings size={24} />, component: <VerifyLicenseIframe /> },
     // { id: "bashscripts", name: "Bash Script Manager", icon: <Terminal size={24} />, component: <BashScriptManager /> },
-    { id: "chatbot", name: "Chatbot", icon: <Terminal size={24} />, component: <Chatbot /> },
+    // { id: "chatbot", name: "Chatbot", icon: <Terminal size={24} />, component: <Chatbot /> },
+    { id: "textcompare", name: "Text Compare", icon: <Terminal size={24} />, component: <TextCompare /> },
   ];
 
   // Check if content needs scrolling
