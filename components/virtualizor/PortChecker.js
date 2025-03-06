@@ -284,7 +284,7 @@ function PortChecker() {
             <div className="space-y-1">
               <h3 className="text-xl font-semibold text-white flex items-center gap-2">
                 Scan Results
-                <span className="text-sm bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full flex items-center gap-2">
+                <span className="text-sm bg-red-500/20 text-red-400 px-3 py-1 rounded-full flex items-center gap-2">
                   {result.domain ? `${result.domain} (${result.ip})` : result.ip}
                   <button
                     onClick={() => copyToClipboard(result.ip)}
