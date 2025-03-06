@@ -49,7 +49,7 @@ function PortChecker() {
   const resolveDomainToIP = async (domain) => {
     try {
       const response = await fetch(
-        `https://mardanisportsindia.org/dns_lookup.php?domain=${encodeURIComponent(domain)}`
+        `https://api.agni-byte.com/dns_lookup.php?domain=${encodeURIComponent(domain)}`
       );
       if (!response.ok) throw new Error("Failed to resolve domain");
       const data = await response.json();
@@ -91,7 +91,7 @@ function PortChecker() {
       }
 
       const portResponse = await fetch(
-        `https://mardanisportsindia.org/port-checker.php?ip=${ipToCheck}&ports=${allPorts.join(",")}`
+        `https://api.agni-byte.com/port-checker.php?ip=${ipToCheck}&ports=${allPorts.join(",")}`
       );
       if (!portResponse.ok) throw new Error(`HTTP Error: ${portResponse.status}`);
       const portData = await portResponse.json();

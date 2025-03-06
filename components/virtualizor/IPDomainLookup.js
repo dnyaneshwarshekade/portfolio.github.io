@@ -63,7 +63,7 @@ const IPDomainLookup = () => {
         }
       } else {
         // Assume input is a domain
-        const dnsResponse = await fetch(`https://mardanisportsindia.org/dns_lookup.php?domain=${encodeURIComponent(inputValue)}`);
+        const dnsResponse = await fetch(`https://api.agni-byte.com/dns_lookup.php?domain=${encodeURIComponent(inputValue)}`);
         if (!dnsResponse.ok) {
           const errorData = await dnsResponse.json();
           throw new Error(errorData.error || "Failed to fetch DNS data");
