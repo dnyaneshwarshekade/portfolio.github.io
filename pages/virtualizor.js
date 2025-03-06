@@ -14,6 +14,8 @@ import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI";
 import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
 // import VerifyLicenseIframe from "../components/virtualizor/VerifyLicenseIframe";
 // import BashScriptManager from "../components/virtualizor/BashScriptManager";
+import Chatbot from "../components/virtualizor/Chatbot";
+
 
 
 export default function SupportPage() {
@@ -37,7 +39,7 @@ export default function SupportPage() {
     { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} />, component: <TextCompareEditor /> },
     // { id: "verifylicense", name: "Verify License", icon: <Settings size={24} />, component: <VerifyLicenseIframe /> },
     // { id: "bashscripts", name: "Bash Script Manager", icon: <Terminal size={24} />, component: <BashScriptManager /> },
-    
+    { id: "chatbot", name: "Chatbot", icon: <Terminal size={24} />, component: <Chatbot /> },
   ];
 
   // Check if content needs scrolling
