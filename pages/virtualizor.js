@@ -9,12 +9,9 @@ import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
 import CronManager from "../components/virtualizor/CronManager";
 import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
 import PortChecker from "../components/virtualizor/PortChecker";
-// import DnsLookup from "../components/virtualizor/DnsLookup";
 import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI";
 import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
-// import VerifyLicenseIframe from "../components/virtualizor/VerifyLicenseIframe";
-// import BashScriptManager from "../components/virtualizor/BashScriptManager";
-
+import IPCalculator from "../components/virtualizor/IPCalculator";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
@@ -27,7 +24,6 @@ export default function SupportPage() {
     { id: "network", name: "Network Config Generator", icon: <Network size={24} />, component: <NetworkConfigGenerator /> },
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
     { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
-    // { id: "dns", name: "DNS Lookup", icon: <Search size={24} />, component: <DnsLookup /> },
     { id: "ipdomainlookup", name: "IP & Domain Lookup for Virtualizor Servers", icon: <Globe size={24} />, component: <IPDomainLookup /> },
     { id: "replies", name: "Common Ticket Replies", icon: <FileText size={24} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
@@ -35,8 +31,7 @@ export default function SupportPage() {
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
     { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={24} />, component: <VirtualizorAPI /> },
     { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} />, component: <TextCompareEditor /> },
-    // { id: "verifylicense", name: "Verify License", icon: <Settings size={24} />, component: <VerifyLicenseIframe /> },
-    // { id: "bashscripts", name: "Bash Script Manager", icon: <Terminal size={24} />, component: <BashScriptManager /> },
+    { id: "ipcalculator", name: "IP Subnet Calculator", icon: <Network size={24} />, component: <IPCalculator /> },
     
   ];
 
