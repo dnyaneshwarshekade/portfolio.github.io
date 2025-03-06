@@ -35,6 +35,11 @@
       "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/emps.php",
       "description": "Upgrades the Virtualizor EMPS stack.",
       "category": "Software Updates"
+    },
+    {"name": "billing.php",
+    "command": "/usr/local/emps/bin/php /usr/local/virtualizor/scripts/billing.php",
+    "description": "is the cron file name which handles the usage and invoicing of cloud users.",
+    "category": "Billing Invoice"
     }
   ],
   "cron_files": [
