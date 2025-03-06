@@ -13,7 +13,12 @@ import {
   Redo,
   Sun,
   Moon,
+  ArrowLeft,
+  ArrowRight,
+  Copy,
+  Download,
 } from 'lucide-react';
+import { diffWords, diffLines } from 'diff';
 
 // localStorage keys
 const STORAGE_KEYS = {
@@ -46,6 +51,7 @@ export default function TextCompareEditor() {
   const [zoomLevel, setZoomLevel] = useState(100);
   const [undoStack, setUndoStack] = useState({ left: [], right: [] });
   const [redoStack, setRedoStack] = useState({ left: [], right: [] });
+  const [currentDiffIndex, setCurrentDiffIndex] = useState(0);
 
   const leftTextRef = useRef(leftText);
   const rightTextRef = useRef(rightText);
@@ -98,26 +104,26 @@ export default function TextCompareEditor() {
   }, [leftText, rightText]);
 
   const highlightDifferences = (text, compareText) => {
-    return text.split('\n').map((line, index) => {
-      const compareLine = compareText.split('\n')[index] || '';
-      const isDifferent = line !== compareLine;
+    const differences = diffLines(text, compareText);
+
+    return differences.map((part, index) => {
+      const { added, removed, value } = part;
+      const className = added ? 'bg-green-500/20' : removed ? 'bg-red-500/20' : '';
 
       return (
-        <div
-          key={index}
-          className={`relative ${isDifferent ? 'pl-3 border-l-2 border-blue-500' : ''}`}
-        >
-          {line.split('').map((char, charIndex) => {
-            const compareChar = compareLine[charIndex] || '';
-            return (
-              <span
-                key={charIndex}
-                className={char !== compareChar ? 'text-red-400' : ''}
-              >
-                {char}
-              </span>
-            );
-          })}
+        <div key={index} id={`diff-${index}`} className={`${className} p-1`}>
+          {value.split('\n').map((line, lineIndex) => (
+            <div key={lineIndex} className="flex">
+              {diffWords(line, compareText.split('\n')[lineIndex] || '').map((word, wordIndex) => (
+                <span
+                  key={wordIndex}
+                  className={word.added ? 'bg-green-500/50' : word.removed ? 'bg-red-500/50' : ''}
+                >
+                  {word.value}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       );
     });
@@ -198,6 +204,43 @@ export default function TextCompareEditor() {
     }
   }, []);
 
+  const differences = diffLines(leftText, rightText);
+  const diffIndices = differences
+    .map((part, index) => (part.added || part.removed ? index : -1))
+    .filter((index) => index !== -1);
+
+  const handleNextDiff = () => {
+    if (currentDiffIndex < diffIndices.length - 1) {
+      setCurrentDiffIndex(currentDiffIndex + 1);
+    }
+  };
+
+  const handlePrevDiff = () => {
+    if (currentDiffIndex > 0) {
+      setCurrentDiffIndex(currentDiffIndex - 1);
+    }
+  };
+
+  const handleCopyToLeft = () => {
+    setLeftText(rightText);
+  };
+
+  const handleCopyToRight = () => {
+    setRightText(leftText);
+  };
+
+  const handleExport = () => {
+    const blob = new Blob([`Left Text:\n${leftText}\n\nRight Text:\n${rightText}`], {
+      type: 'text/plain',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'text_comparison.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className={`h-screen flex flex-col ${theme === 'dark' ? 'bg-[#1e1e1e] text-[#d4d4d4]' : 'bg-[#ffffff] text-[#000000]'}`}>
       <div className="p-3 bg-[#252526] flex items-center gap-4 border-b border-[#3c3c3c]">
@@ -237,6 +280,10 @@ export default function TextCompareEditor() {
           </ActionButton>
           <ActionButton onClick={toggleTheme}>
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </ActionButton>
+          <ActionButton onClick={handleExport}>
+            <Download size={16} />
+            <span>Export</span>
           </ActionButton>
         </div>
       </div>
