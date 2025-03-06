@@ -154,7 +154,7 @@ export default function SupportPage() {
           }`}
         >
           <h2 className="text-xl text-white font-semibold mb-6">
-            {tools.find((tool) => tool.id === selectedTool)?.name}
+            {/* {tools.find((tool) => tool.id === selectedTool)?.name} */}
           </h2>
           <div className="w-full h-full">
             {tools.find((tool) => tool.id === selectedTool)?.component}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ClipboardIcon } from '@heroicons/react/24/outline';
+import { Book,ExternalLink,Network } from 'lucide-react';
 
 const TicketManager = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -33,7 +34,22 @@ const TicketManager = () => {
 
   return (
     <div className="p-4 max-w-6xl mx-auto text-white bg-gray-900 min-h-screen">
-      <h1 className="text-2xl font-bold mb-6">Ticket Reply Manager</h1>
+      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+          <div className="flex items-center gap-3">
+            <Book className="text-blue-400 h-8 w-8" />
+            <h1 className="text-2xl font-bold">Virtualizor Ticket Replies</h1>
+          </div>
+          <a 
+            href="https://softaculous.deskuss.com/" 
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
+          >
+            <Book className="h-4 w-4" />
+            Official Ticketing Tool
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </header>
       
       <div className="mb-6">
         <input

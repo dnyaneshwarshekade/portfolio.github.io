@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clipboard, Terminal, Server, Mail, Key, DownloadCloud, Box, Cpu, Eye, EyeOff } from 'lucide-react';
+import { Clipboard, Terminal, Server, Mail, Key, DownloadCloud, Box, Cpu, Eye, EyeOff,Network,Book,ExternalLink } from 'lucide-react';
 
 const VirtualizorCommandGenerator = () => {
   // Keep all existing state and logic exactly the same
@@ -67,9 +67,21 @@ const VirtualizorCommandGenerator = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
       <div className="max-w-4xl mx-auto">
-        <header className="flex items-center gap-4 mb-8">
-          <Server className="text-blue-400 h-8 w-8" />
-          <h1 className="text-3xl font-bold">Virtualizor Installation Command Generator</h1>
+      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+          <div className="flex items-center gap-3">
+            <Network className="text-blue-400 h-8 w-8" />
+            <h1 className="text-2xl font-bold">Virtualizor Network Config Generator</h1>
+          </div>
+          <a 
+            href="https://www.virtualizor.com/docs/install/" 
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
+          >
+            <Book className="h-4 w-4" />
+            Official Documentation
+            <ExternalLink className="h-4 w-4" />
+          </a>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
