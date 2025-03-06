@@ -9,11 +9,8 @@ import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
 import CronManager from "../components/virtualizor/CronManager";
 import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
 import PortChecker from "../components/virtualizor/PortChecker";
-// import DnsLookup from "../components/virtualizor/DnsLookup";
 import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI";
 import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
-// import VerifyLicenseIframe from "../components/virtualizor/VerifyLicenseIframe";
-
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("network");
@@ -23,28 +20,24 @@ export default function SupportPage() {
   const contentRef = useRef(null);
 
   const tools = [
-    { id: "network", name: "Network Config Generator", icon: <Network size={24} />, component: <NetworkConfigGenerator /> },
-    { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
-    { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
-    // { id: "dns", name: "DNS Lookup", icon: <Search size={24} />, component: <DnsLookup /> },
-    { id: "ipdomainlookup", name: "IP & Domain Lookup for Virtualizor Servers", icon: <Globe size={24} />, component: <IPDomainLookup /> },
-    { id: "replies", name: "Common Ticket Replies", icon: <FileText size={24} />, component: <TicketManager /> },
-    { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
-    { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
-    { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
-    { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={24} />, component: <VirtualizorAPI /> },
-    { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} />, component: <TextCompareEditor /> },
-    // { id: "verifylicense", name: "Verify License", icon: <Settings size={24} />, component: <VerifyLicenseIframe /> },
+    { id: "network", name: "Network Config Generator", icon: <Network size={24} color="#4CAF50" />, component: <NetworkConfigGenerator /> },
+    { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} color="#FF9800" />, component: <VirtualizorCommandGenerator /> },
+    { id: "port", name: "Port Checker", icon: <Network size={24} color="#03A9F4" />, component: <PortChecker /> },
+    { id: "ipdomainlookup", name: "IP & Domain Lookup for Virtualizor Servers", icon: <Globe size={24} color="#9C27B0" />, component: <IPDomainLookup /> },
+    { id: "replies", name: "Common Ticket Replies", icon: <FileText size={24} color="#FF5722" />, component: <TicketManager /> },
+    { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} color="#3F51B5" />, component: <MySqlRepairGuide /> },
+    { id: "cron", name: "Cron Manager", icon: <Settings size={24} color="#009688" />, component: <CronManager /> },
+    { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} color="#E91E63" />, component: <PowerDNSConfigurator /> },
+    { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={24} color="#FFC107" />, component: <VirtualizorAPI /> },
+    { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} color="#673AB7" />, component: <TextCompareEditor /> },
   ];
 
-  // Check if content needs scrolling
   useEffect(() => {
     if (contentRef.current) {
       setShouldScroll(contentRef.current.scrollHeight > contentRef.current.clientHeight);
     }
   }, [selectedTool]);
 
-  // Filter tools based on search query
   const filteredTools = tools.filter((tool) => tool.name.toLowerCase().includes(searchQuery.toLowerCase()));
 
   return (
@@ -94,7 +87,7 @@ export default function SupportPage() {
       {/* Main Content - Dynamic Scrolling */}
       <div className="flex-grow flex overflow-hidden">
         {/* Sidebar (Hidden on Mobile, Visible on Desktop) */}
-        <div className="hidden md:flex w-64 bg-gray-850 p-4 shadow-lg flex-col overflow-auto">
+        <div className="hidden md:flex w-64 bg-gray-800 p-4 shadow-lg flex-col overflow-auto">
           <h2 className="text-lg text-white font-semibold mb-4">Tools</h2>
 
           {/* Search Bar */}
@@ -103,7 +96,7 @@ export default function SupportPage() {
             <input
               type="text"
               placeholder="Search tools..."
-              className="w-full p-3 pl-10 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 pl-10 bg-gray-700 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>

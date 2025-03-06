@@ -21,7 +21,7 @@ export default function VirtualizorAPI() {
 
     try {
       const url = `https://${inputs.hostname}:4083/index.php?act=vpsmanage&svs=${inputs.vpsId}&api=json&apikey=${inputs.apiKey}&apipass=${inputs.apiPass}`;
-      
+
       const response = await fetch(url, {
         method: 'GET',
         headers: {
@@ -48,12 +48,12 @@ export default function VirtualizorAPI() {
 
   return (
     <div className="p-6 bg-gray-800 rounded-lg shadow-xl border border-gray-700">
-<h2 className="text-2xl font-bold text-blue-400 mb-6 flex items-center gap-2">
-  <Terminal size={24} /> VPS Info API Tester
-</h2>
-<p className="text-red-500 border-l-4 border-red-500 pl-2 font-semibold">
-  ⚠️ Note – This is under development and not working currently.
-</p>
+      <h2 className="text-2xl font-bold text-blue-400 mb-6 flex items-center gap-2">
+        <Terminal size={24} /> VPS Info API Tester
+      </h2>
+      <p className="text-red-500 border-l-4 border-red-500 pl-2 font-semibold">
+        ⚠️ Note – This is under development and not working currently.
+      </p>
 
       <div className="space-y-4">
         {/* Connection Details */}
@@ -67,7 +67,7 @@ export default function VirtualizorAPI() {
               placeholder="e.g., panel.yourhost.com"
               className="w-full p-3 bg-gray-700 rounded-lg"
               value={inputs.hostname}
-              onChange={(e) => setInputs({...inputs, hostname: e.target.value})}
+              onChange={(e) => setInputs({ ...inputs, hostname: e.target.value })}
             />
           </div>
 
@@ -80,7 +80,7 @@ export default function VirtualizorAPI() {
               placeholder="Your API Key"
               className="w-full p-3 bg-gray-700 rounded-lg"
               value={inputs.apiKey}
-              onChange={(e) => setInputs({...inputs, apiKey: e.target.value})}
+              onChange={(e) => setInputs({ ...inputs, apiKey: e.target.value })}
             />
           </div>
 
@@ -93,7 +93,7 @@ export default function VirtualizorAPI() {
               placeholder="Your API Password"
               className="w-full p-3 bg-gray-700 rounded-lg"
               value={inputs.apiPass}
-              onChange={(e) => setInputs({...inputs, apiPass: e.target.value})}
+              onChange={(e) => setInputs({ ...inputs, apiPass: e.target.value })}
             />
           </div>
 
@@ -104,7 +104,7 @@ export default function VirtualizorAPI() {
               placeholder="Enter VPS ID"
               className="w-full p-3 bg-gray-700 rounded-lg"
               value={inputs.vpsId}
-              onChange={(e) => setInputs({...inputs, vpsId: e.target.value})}
+              onChange={(e) => setInputs({ ...inputs, vpsId: e.target.value })}
             />
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function VirtualizorAPI() {
         {/* Advanced Options */}
         <div className="border-t border-gray-700 pt-4">
           <button
-            onClick={() => setInputs({...inputs, showAdvanced: !inputs.showAdvanced})}
+            onClick={() => setInputs({ ...inputs, showAdvanced: !inputs.showAdvanced })}
             className="text-gray-400 hover:text-blue-400 flex items-center gap-2"
           >
             <ChevronDown size={18} className={`transition-transform ${inputs.showAdvanced ? 'rotate-180' : ''}`} />
