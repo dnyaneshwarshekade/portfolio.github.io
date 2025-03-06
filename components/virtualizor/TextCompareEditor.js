@@ -131,10 +131,13 @@ export default function TextCompareEditor() {
 
   const handleReplace = useCallback(() => {
     if (!findText) return;
+  
     const regex = new RegExp(findText, caseSensitive ? 'g' : 'gi');
-    setLeftText(leftText.replace(regex, ''));
-    setRightText(rightText.replace(regex, ''));
-  }, [findText, leftText, rightText, caseSensitive]);
+  
+    // Use functional updates to ensure we're working with the latest state
+    setLeftText((prevLeftText) => prevLeftText.replace(regex, ''));
+    setRightText((prevRightText) => prevRightText.replace(regex, ''));
+  }, [findText, caseSensitive]);
 
   const computeDifferences = () => {
     return leftText.split('\n').filter((line, index) => line !== rightText.split('\n')[index]).length;
