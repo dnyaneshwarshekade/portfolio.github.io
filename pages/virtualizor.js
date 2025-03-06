@@ -9,9 +9,10 @@ import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
 import CronManager from "../components/virtualizor/CronManager";
 import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
 import PortChecker from "../components/virtualizor/PortChecker";
-import DnsLookup from "../components/virtualizor/DnsLookup";
+// import DnsLookup from "../components/virtualizor/DnsLookup";
 import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI";
 import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
+// import VerifyLicenseIframe from "../components/virtualizor/VerifyLicenseIframe";
 
 
 export default function SupportPage() {
@@ -33,6 +34,7 @@ export default function SupportPage() {
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
     { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={24} />, component: <VirtualizorAPI /> },
     { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} />, component: <TextCompareEditor /> },
+    // { id: "verifylicense", name: "Verify License", icon: <Settings size={24} />, component: <VerifyLicenseIframe /> },
   ];
 
   // Check if content needs scrolling
