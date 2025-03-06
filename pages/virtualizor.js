@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Settings, Network, FileText, Database, Terminal, Globe, Server, Search, ChevronDown } from "lucide-react";
+import { Settings, Network, FileText, Database, Terminal, Server, Search, Menu } from "lucide-react";
 
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
@@ -11,42 +11,54 @@ import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator
 import PortChecker from "../components/virtualizor/PortChecker";
 import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI";
 import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
-import IPCalculator from "../components/virtualizor/IPCalculator";
+import NetworkTools from "../components/virtualizor/NetworkTools";
+import IPv4Calculator from "../components/virtualizor/IPv4Calculator";
+import IPv6Calculator from "../components/virtualizor/IPv6Calculator";
 
 export default function SupportPage() {
-  const [selectedTool, setSelectedTool] = useState("network");
+  const [selectedTool, setSelectedTool] = useState("networking");
+  const [networkingTool, setNetworkingTool] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [shouldScroll, setShouldScroll] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const contentRef = useRef(null);
 
   const tools = [
-    { id: "network", name: "Network Config Generator", icon: <Network size={24} />, component: <NetworkConfigGenerator /> },
-    { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={24} />, component: <VirtualizorCommandGenerator /> },
-    { id: "port", name: "Port Checker", icon: <Network size={24} />, component: <PortChecker /> },
-    { id: "ipdomainlookup", name: "IP & Domain Lookup for Virtualizor Servers", icon: <Globe size={24} />, component: <IPDomainLookup /> },
-    { id: "replies", name: "Common Ticket Replies", icon: <FileText size={24} />, component: <TicketManager /> },
-    { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={24} />, component: <MySqlRepairGuide /> },
-    { id: "cron", name: "Cron Manager", icon: <Settings size={24} />, component: <CronManager /> },
-    { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={24} />, component: <PowerDNSConfigurator /> },
-    { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={24} />, component: <VirtualizorAPI /> },
-    { id: "textcompare", name: "Text Compare Editor", icon: <Search size={24} />, component: <TextCompareEditor /> },
-    { id: "ipcalculator", name: "IP Subnet Calculator", icon: <Network size={24} />, component: <IPCalculator /> },
-    
+    {
+      id: "networking",
+      name: "Networking Tools",
+      icon: <Network size={20} />, // Consistent icon size
+      component: (
+        <>
+          {networkingTool === "all" && <NetworkTools />}
+          {networkingTool === "port" && <PortChecker />}
+          {networkingTool === "lookup" && <IPDomainLookup />}
+          {networkingTool === "ipv4" && <IPv4Calculator />}
+          {networkingTool === "ipv6" && <IPv6Calculator />}
+        </>
+      ),
+    },
+    { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
+    { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={20} />, component: <VirtualizorCommandGenerator /> },
+    { id: "replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
+    { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
+    { id: "cron", name: "Cron Manager", icon: <Settings size={20} />, component: <CronManager /> },
+    { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={20} />, component: <PowerDNSConfigurator /> },
+    { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={20} />, component: <VirtualizorAPI /> },
+    { id: "textcompare", name: "Text Compare Editor", icon: <Search size={20} />, component: <TextCompareEditor /> },
   ];
 
-  // Check if content needs scrolling
   useEffect(() => {
     if (contentRef.current) {
       setShouldScroll(contentRef.current.scrollHeight > contentRef.current.clientHeight);
     }
-  }, [selectedTool]);
+  }, [selectedTool, networkingTool]);
 
-  // Filter tools based on search query
   const filteredTools = tools.filter((tool) => tool.name.toLowerCase().includes(searchQuery.toLowerCase()));
 
   return (
     <div className="h-screen w-full flex flex-col bg-gray-900 text-white overflow-hidden">
+      
       {/* Header */}
       <div className="p-4 sm:p-6 flex-shrink-0">
         <h1 className="text-2xl text-blue-400 text-center font-bold">
@@ -55,68 +67,77 @@ export default function SupportPage() {
         <p className="text-gray-400 text-center">
           Simplifying server management tasks for Virtualizor.
         </p>
-        <p className="text-orange-500 font-semibold text-center">
-          ⚠️ Note – This is for internal use only and not for public use. If you found this URL, do not use it without consulting the Virtualizor Support Team.
-        </p>
       </div>
 
-      {/* Mobile Dropdown Selector */}
-      <div className="md:hidden w-full px-4 mb-4 relative">
+      {/* Main Content */}
+      <div className="flex-grow flex overflow-hidden">
+        
+        {/* Sidebar Toggle Button for Mobile */}
         <button
-          onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-          className="w-full flex items-center justify-between p-4 bg-gray-800 border border-gray-700 rounded-lg text-lg font-medium 
-    focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+          className="md:hidden fixed top-4 left-4 p-2 bg-gray-800 rounded-lg z-50"
+          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
         >
-          {tools.find((tool) => tool.id === selectedTool)?.name || "Virtualizor"}
-          <ChevronDown size={20} className={`transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
+          <Menu size={24} />
         </button>
 
-        {isDropdownOpen && (
-          <div className="absolute w-full bg-gray-800 border border-gray-700 rounded-lg mt-2 z-10 max-h-60 overflow-auto">
-            {filteredTools.map((tool) => (
-              <div
-                key={tool.id}
-                onClick={() => {
-                  setSelectedTool(tool.id);
-                  setIsDropdownOpen(false);
-                }}
-                className="p-3 hover:bg-gray-700 cursor-pointer"
-              >
-                {tool.name}
-              </div>
-            ))}
-          </div>
+        {/* Backdrop for Mobile Sidebar */}
+        {isSidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+            onClick={() => setIsSidebarOpen(false)}
+          />
         )}
-      </div>
 
-      {/* Main Content - Dynamic Scrolling */}
-      <div className="flex-grow flex overflow-hidden">
-        {/* Sidebar (Hidden on Mobile, Visible on Desktop) */}
-        <div className="hidden md:flex w-64 bg-gray-850 p-4 shadow-lg flex-col overflow-auto">
-          <h2 className="text-lg text-white font-semibold mb-4">Tools</h2>
+        {/* Sidebar */}
+        <div
+          className={`fixed md:relative w-64 bg-gray-850 p-4 shadow-lg flex flex-col transform transition-transform duration-300 ease-in-out ${
+            isSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+          }`}
+          style={{ zIndex: 50, height: "calc(100vh - 8rem)" }}
+        >
+          {/* Fixed Search & Title */}
+          <div className="flex-shrink-0">
+            <h2 className="text-lg text-white font-semibold mb-4">Tools</h2>
+            <div className="relative mb-4">
+              <Search className="absolute left-3 top-3 text-gray-400" size={20} />
+              <input
+                type="text"
+                placeholder="Search tools..."
+                className="w-full p-3 pl-10 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
 
-          {/* Search Bar */}
-          <div className="relative mb-4">
-            <Search className="absolute left-3 top-3 text-gray-400" size={20} />
-            <input
-              type="text"
-              placeholder="Search tools..."
-              className="w-full p-3 pl-10 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
+            {/* Networking Tools Dropdown */}
+            {selectedTool === "networking" && (
+              <div className="mb-4">
+                <h3 className="text-gray-400 text-sm font-semibold">Select Networking Tool:</h3>
+                <select
+                  className="w-full mt-2 p-2 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={networkingTool}
+                  onChange={(e) => setNetworkingTool(e.target.value)}
+                >
+                  <option value="all">All Networking Tools</option>
+                  <option value="ipv4">IPv4 Calculator</option>
+                  <option value="ipv6">IPv6 Calculator</option>
+                  <option value="lookup">IP & Domain Lookup</option>
+                  <option value="port">Port Checker</option>
+                </select>
+              </div>
+            )}
           </div>
 
-          {/* Tool List */}
-          <ul className="space-y-2 flex-grow overflow-auto">
+          {/* Scrollable Navigation List */}
+          <ul className="flex-grow overflow-auto">
             {filteredTools.map((tool) => (
               <li
                 key={tool.id}
-                onClick={() => setSelectedTool(tool.id)}
+                onClick={() => {
+                  setSelectedTool(tool.id);
+                  setIsSidebarOpen(false);
+                }}
                 className={`flex items-center gap-4 p-4 rounded-lg cursor-pointer transition-all duration-300 
-                ${selectedTool === tool.id
-                    ? "bg-blue-600 text-white shadow-lg scale-105"
-                    : "text-gray-400 hover:bg-gray-700 hover:scale-105"
-                  }`}
+                ${selectedTool === tool.id ? "bg-blue-600 text-white shadow-lg scale-105" : "text-gray-400 hover:bg-gray-700 hover:scale-105"}`}
               >
                 {tool.icon}
                 <span>{tool.name}</span>
@@ -125,14 +146,15 @@ export default function SupportPage() {
           </ul>
         </div>
 
-        {/* Main Content - Scrolls Only If Needed */}
+        {/* Main Content */}
         <div
           ref={contentRef}
-          className={`flex-1 bg-gray-850 rounded-xl p-6 shadow-md border border-gray-700 ${shouldScroll ? "overflow-auto" : "overflow-hidden"
-            }`}
+          className={`flex-1 bg-gray-850 rounded-xl p-6 shadow-md border border-gray-700 ${
+            shouldScroll ? "overflow-auto" : "overflow-hidden"
+          }`}
         >
           <h2 className="text-xl text-white font-semibold mb-6">
-            {/* {tools.find((tool) => tool.id === selectedTool)?.name} */}
+            {tools.find((tool) => tool.id === selectedTool)?.name}
           </h2>
           <div className="w-full h-full">
             {tools.find((tool) => tool.id === selectedTool)?.component}
@@ -141,14 +163,9 @@ export default function SupportPage() {
       </div>
 
       {/* Footer */}
-      <footer className="p-4 text-center text-sm text-gray-400 flex-shrink-0">
+      <footer className="p-4 text-center text-sm text-gray-400 bg-gray-850">
         Designed & Developed by{" "}
-        <a
-          href="https://dnyaneshwarshekade.github.io"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-400 hover:underline transition-all duration-200 hover:text-blue-500"
-        >
+        <a href="https://dnyaneshwarshekade.github.io" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
           dnyaneshwarshekade.github.io
         </a>
       </footer>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Clipboard,Server,Book,ExternalLink } from "lucide-react";
 
 const IPv6Calculator = () => {
   const [ipAddress, setIpAddress] = useState("");
@@ -123,7 +124,23 @@ const IPv6Calculator = () => {
 
   return (
     <div className="bg-gray-800 rounded-xl p-4 sm:p-6">
-      <h2 className="text-xl font-semibold mb-4">IPv6 Subnet Calculator</h2>
+      {/* Header Section */}
+      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+        <div className="flex items-center gap-3">
+          <Server className="text-blue-400 h-8 w-8" />
+          <h1 className="text-2xl font-bold">Ipv6 Calculator</h1>
+        </div>
+        <a 
+          href="https://en.wikipedia.org/wiki/Port_scanner" 
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
+        >
+          <Book className="h-4 w-4" />
+          Official Documentation
+          <ExternalLink className="h-4 w-4" />
+        </a>
+      </header>
       <div className="flex flex-col gap-4">
         <input
           type="text"
