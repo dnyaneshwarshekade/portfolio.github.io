@@ -47,7 +47,7 @@ const NetworkTools = () => {
           { id: 'lookup', label: 'IP & Domain Lookup' },
           { id: 'ipv4', label: 'IPv4 Calculator' },
           { id: 'ipv6', label: 'IPv6 Calculator' },
-          ({ id: 'ping', label: 'Ping Test' }),
+          ({ id: 'ping', label: 'Server Ping Test' }),
         ].map((tab) => (
           <button
             key={tab.id}

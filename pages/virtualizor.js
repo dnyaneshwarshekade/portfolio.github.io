@@ -127,6 +127,7 @@ export default function SupportPage() {
                   <option value="lookup">IP & Domain Lookup</option>
                   <option value="port">Port Checker</option>
                   <option value="dns">DNS Lookup</option>
+                  <option value="ping">Server Ping Test</option>
                 </select>
               </div>
             )}
