@@ -11,11 +11,11 @@ const NetworkTools = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex flex-col w-full h-full bg-gray-900 text-gray-100 overflow-hidden">
+    <div className="flex flex-col w-full h-full bg-gray-900 text-gray-100 overflow-hidden p-4">
 
       {/* Mobile Menu Toggle Button */}
       <button
-        className="md:hidden fixed top-4 right-4 p-2 bg-gray-800 rounded-lg z-40"
+        className="md:hidden p-2 bg-gray-800 rounded-lg z-40 mb-2"
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
       >
         <svg
@@ -34,14 +34,14 @@ const NetworkTools = () => {
         </svg>
       </button>
 
-      {/* Fixed Tab Navigation */}
+      {/* Tab Navigation */}
       <div
-        className={`fixed top-0 left-0 right-0 w-full flex flex-col md:flex-row justify-center gap-2 sm:gap-4 p-2 sm:p-4 bg-gray-900 z-20 ${
+        className={`w-full flex flex-col md:flex-row justify-center gap-2 p-2 bg-gray-800 rounded-lg mb-4 ${
           isMobileMenuOpen ? 'block' : 'hidden md:flex'
         }`}
       >
         {[
-          { id: 'port', label: 'Virtualizor Port Checker' },
+          { id: 'port', label: 'Port Checker' },
           { id: 'lookup', label: 'IP & Domain Lookup' },
           { id: 'ipv4', label: 'IPv4 Calculator' },
           { id: 'ipv6', label: 'IPv6 Calculator' },
@@ -53,19 +53,19 @@ const NetworkTools = () => {
               setActiveTab(tab.id);
               setIsMobileMenuOpen(false); // Close mobile menu on selection
             }}
-            className={`cursor-pointer flex-1 min-w-[150px] sm:min-w-[200px] p-2 sm:p-4 rounded-lg shadow-lg text-center transition-all duration-300 ${
+            className={`cursor-pointer flex-1 p-2 rounded-lg text-center transition-all duration-300 ${
               activeTab === tab.id
                 ? 'bg-blue-600 text-white scale-105'
-                : 'bg-gray-800 text-gray-300 hover:bg-gray-700 hover:scale-105'
+                : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:scale-105'
             }`}
           >
-            <h2 className="text-sm sm:text-lg font-semibold">{tab.label}</h2>
+            <h2 className="text-sm font-semibold">{tab.label}</h2>
           </button>
         ))}
       </div>
 
-      {/* Scrollable Content Area */}
-      <div className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 overflow-y-auto bg-gray-850 rounded-lg shadow-md border border-gray-700 mt-16 md:mt-20 z-10">
+      {/* Content Area */}
+      <div className="flex-1 w-full bg-gray-850 rounded-lg shadow-md border border-gray-700 p-4 overflow-y-auto">
         {activeTab === 'port' && <PortChecker />}
         {activeTab === 'ipv4' && <IPv4Calculator />}
         {activeTab === 'ipv6' && <IPv6Calculator />}
