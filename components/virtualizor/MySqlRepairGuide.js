@@ -54,12 +54,13 @@ const MySqlRepairGuide = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
-      <div className="max-w-8xl mx-auto flex flex-col h-screen">
-      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+    <div className="min-h-screen bg-gray-900 text-gray-100 p-4 sm:p-6">
+      <div className="max-w-8xl mx-auto flex flex-col h-full">
+        {/* Header */}
+        <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-4 sm:mb-6 gap-4">
           <div className="flex items-center gap-3">
             <Database className="text-blue-400 h-8 w-8" />
-            <h1 className="text-2xl font-bold">Virtualizor Database table repair</h1>
+            <h1 className="text-xl sm:text-2xl font-bold">Virtualizor Database Table Repair</h1>
           </div>
           <a 
             href="https://www.virtualizor.com/docs/admin/repair-database/" 
@@ -72,25 +73,27 @@ const MySqlRepairGuide = () => {
             <ExternalLink className="h-4 w-4" />
           </a>
         </header>
-        <div className="grid grid-cols-2 lg:grid-cols-[1fr_2fr] gap-8 flex-grow">
+
+        {/* Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-4 sm:gap-6 flex-grow">
           {/* Left Panel - Controls */}
-          <div className="grid grid-rows-[auto_auto_auto_1fr] gap-6">
+          <div className="space-y-4 sm:space-y-6">
             {/* Initial Steps */}
-            <div className="bg-gray-800 p-5 rounded-xl border border-yellow-900/50">
+            <div className="bg-gray-800 p-4 sm:p-5 rounded-xl border border-yellow-900/50">
               <h2 className="text-lg font-semibold mb-3 text-yellow-400 flex items-center gap-2">
                 <Clock className="h-5 w-5" /> Initial Steps
               </h2>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   onClick={generateCronCommand}
-                  className="bg-yellow-600/80 hover:bg-yellow-600 p-3 rounded-lg flex items-center gap-2 text-sm"
+                  className="bg-yellow-600/80 hover:bg-yellow-600 p-2 sm:p-3 rounded-lg flex items-center gap-2 text-sm"
                 >
                   <Clock className="h-4 w-4" />
                   Run Cron Job
                 </button>
                 <button
                   onClick={generateRepairDbCommand}
-                  className="bg-red-600/80 hover:bg-red-600 p-3 rounded-lg flex items-center gap-2 text-sm"
+                  className="bg-red-600/80 hover:bg-red-600 p-2 sm:p-3 rounded-lg flex items-center gap-2 text-sm"
                 >
                   <Wrench className="h-4 w-4" />
                   Repair Database
@@ -99,21 +102,21 @@ const MySqlRepairGuide = () => {
             </div>
 
             {/* MySQL Access */}
-            <div className="bg-gray-800 p-5 rounded-xl border border-purple-900/50">
+            <div className="bg-gray-800 p-4 sm:p-5 rounded-xl border border-purple-900/50">
               <h2 className="text-lg font-semibold mb-3 text-purple-400 flex items-center gap-2">
                 <Clipboard className="h-5 w-5" /> MySQL Access
               </h2>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   onClick={generateDbPasswordCommand}
-                  className="bg-purple-600/30 hover:bg-purple-600/40 p-3 rounded-lg flex items-center gap-2 text-sm"
+                  className="bg-purple-600/30 hover:bg-purple-600/40 p-2 sm:p-3 rounded-lg flex items-center gap-2 text-sm"
                 >
                   <Clipboard className="h-4 w-4" />
                   Get Password
                 </button>
                 <button
                   onClick={generateLoginCommand}
-                  className="bg-blue-600/30 hover:bg-blue-600/40 p-3 rounded-lg flex items-center gap-2 text-sm"
+                  className="bg-blue-600/30 hover:bg-blue-600/40 p-2 sm:p-3 rounded-lg flex items-center gap-2 text-sm"
                 >
                   <LogIn className="h-4 w-4" />
                   MySQL Login
@@ -122,7 +125,7 @@ const MySqlRepairGuide = () => {
             </div>
 
             {/* Table Repair Input */}
-            <div className="bg-gray-800 p-5 rounded-xl border border-blue-900/50">
+            <div className="bg-gray-800 p-4 sm:p-5 rounded-xl border border-blue-900/50">
               <h2 className="text-lg font-semibold mb-3 text-blue-400 flex items-center gap-2">
                 <AlertCircle className="h-5 w-5" /> Table Repair
               </h2>
@@ -144,13 +147,13 @@ const MySqlRepairGuide = () => {
           </div>
 
           {/* Right Panel - Terminal */}
-          <div className="bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col h-[500px]"> {/* Added fixed height */}
+          <div className="bg-black p-4 sm:p-5 rounded-xl border-2 border-gray-700 flex flex-col h-[400px] sm:h-auto">
             <div className="flex items-center gap-3 mb-4 text-blue-400">
               <Terminal className="h-5 w-5" />
               <h3 className="text-lg font-semibold">Terminal Commands</h3>
             </div>
 
-            <div className="flex-grow overflow-y-auto pr-2 space-y-3"> {/* This will now scroll */}
+            <div className="flex-grow overflow-y-auto pr-2 space-y-3">
               {logs.map((log, index) => (
                 <div key={index} className="group relative">
                   {log.instruction && (
@@ -172,6 +175,8 @@ const MySqlRepairGuide = () => {
             </div>
           </div>
         </div>
+
+        {/* Copy Feedback */}
         {copyFeedback && (
           <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
             {copyFeedback}
@@ -181,4 +186,5 @@ const MySqlRepairGuide = () => {
     </div>
   );
 };
+
 export default MySqlRepairGuide;
