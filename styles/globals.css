@@ -58,3 +58,22 @@ body {
   white-space: nowrap;
 }
 
+/* Blur effect for the main content when sidebar is open */
+.blur-background {
+  filter: blur(5px); /* Adjust the blur intensity as needed */
+  transition: filter 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Optional: Use backdrop-filter for a more modern blur effect */
+.backdrop-blur {
+  backdrop-filter: blur(5px); /* Blur effect for the background */
+}
+
+/* Ensure the sidebar and backdrop have higher z-index than the main content */
+.sidebar {
+  z-index: 50;
+}
+
+.backdrop {
+  z-index: 40;
+}

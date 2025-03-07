@@ -30,7 +30,7 @@ export default function SupportPage() {
     {
       id: "networking",
       name: "Networking Lookup Tools",
-      icon: <Network size={20} />, // Consistent icon size
+      icon: <Network size={20} />,
       component: (
         <>
           {networkingTool === "all" && <NetworkTools />}
@@ -64,7 +64,6 @@ export default function SupportPage() {
 
   return (
     <div className="h-screen w-full flex flex-col bg-gray-900 text-white overflow-hidden">
-      
       {/* Header */}
       <div className="p-4 sm:p-6 flex-shrink-0">
         <h1 className="text-2xl text-blue-400 text-center font-bold">
@@ -77,7 +76,6 @@ export default function SupportPage() {
 
       {/* Main Content */}
       <div className="flex-grow flex overflow-hidden">
-        
         {/* Sidebar Toggle Button for Mobile */}
         <button
           className="md:hidden fixed top-4 left-4 p-2 bg-gray-800 rounded-lg z-50"
@@ -89,19 +87,19 @@ export default function SupportPage() {
         {/* Backdrop for Mobile Sidebar */}
         {isSidebarOpen && (
           <div
-            className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+            className="fixed inset-0 bg-black bg-opacity-50 backdrop z-40 md:hidden"
             onClick={() => setIsSidebarOpen(false)}
           />
         )}
 
         {/* Sidebar */}
         <div
-          className={`fixed md:relative w-64 bg-gray-850 p-4 shadow-lg flex flex-col transform transition-transform duration-300 ease-in-out ${
+          className={`fixed md:relative w-64 bg-gray-850 p-4 shadow-lg flex flex-col transform transition-transform duration-300 ease-in-out sidebar ${
             isSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
           }`}
-          style={{ zIndex: 50, height: "calc(100vh - 8rem)" }}
+          style={{ height: "calc(100vh - 8rem)" }}
         >
-          {/* Fixed Search & Title */}
+          {/* Sidebar content */}
           <div className="flex-shrink-0">
             <h2 className="text-lg text-white font-semibold mb-4">Tools</h2>
             <div className="relative mb-4">
@@ -159,10 +157,10 @@ export default function SupportPage() {
           ref={contentRef}
           className={`flex-1 bg-gray-850 rounded-xl p-6 shadow-md border border-gray-700 ${
             shouldScroll ? "overflow-auto" : "overflow-hidden"
-          }`}
+          } ${isSidebarOpen ? "blur-background" : ""}`} // Apply blur class conditionally
         >
           <h2 className="text-xl text-white font-semibold mb-6">
-            {/* {tools.find((tool) => tool.id === selectedTool)?.name} */}
+            {tools.find((tool) => tool.id === selectedTool)?.name}
           </h2>
           <div className="w-full h-full">
             {tools.find((tool) => tool.id === selectedTool)?.component}
