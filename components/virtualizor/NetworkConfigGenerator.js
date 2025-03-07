@@ -225,7 +225,7 @@ ${routesAndGateway}${macYaml}
         <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
           <div className="flex items-center gap-3">
             <Network className="text-blue-400 h-8 w-8" />
-            <h1 className="text-2xl font-bold">Virtualizor Network Config Generator</h1>
+            <h1 className="text-2xl font-bold">Virtualizor KVM Bridge Config Generator</h1>
           </div>
           <a 
             href="https://www.virtualizor.com/docs/kvm-bridge/" 
