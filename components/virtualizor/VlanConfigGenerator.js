@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Clipboard, FileText, Terminal, Code, Upload, Server } from "lucide-react";
+import { Clipboard, FileText, Terminal, Code, Server } from "lucide-react";
 
 const VlanConfigGenerator = () => {
   const [serverType, setServerType] = useState("centos7");
