@@ -27,7 +27,7 @@ export default function SupportPage() {
   const tools = [
     {
       id: "networking",
-      name: "Networking Tools",
+      name: "Networking Lookup Tools",
       icon: <Network size={20} />, // Consistent icon size
       component: (
         <>
@@ -40,7 +40,7 @@ export default function SupportPage() {
         </>
       ),
     },
-    { id: "network", name: "Network Config Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
+    { id: "network", name: "Network KVM Bridge Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
