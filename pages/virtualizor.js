@@ -44,6 +44,7 @@ export default function SupportPage() {
       ),
     },
     { id: "network", name: "Network KVM Bridge Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
+    { id: "vlan", name: "VLAN Config Generator", icon: <Network size={20} />, component: <VlanConfigGenerator /> },
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
@@ -51,7 +52,6 @@ export default function SupportPage() {
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={20} />, component: <PowerDNSConfigurator /> },
     { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={20} />, component: <VirtualizorAPI /> },
     { id: "textcompare", name: "Text Compare Editor", icon: <Search size={20} />, component: <TextCompareEditor /> },
-    { id: "vlan", name: "VLAN Config Generator", icon: <Network size={20} />, component: <VlanConfigGenerator /> },
   ];
 
   useEffect(() => {
