@@ -16,8 +16,11 @@ export default function PingTest() {
       return;
     }
 
+    // Format IPv6 address for URL
+    const formattedIp = ip.includes(':') ? `[${ip}]` : ip;
+
     try {
-      const response = await fetch(`https://api.agni-byte.com/pingtest.php?ip=${encodeURIComponent(ip)}`);
+      const response = await fetch(`https://api.agni-byte.com/pingtest.php?ip=${encodeURIComponent(formattedIp)}`);
       if (!response.ok) {
         throw new Error('Failed to ping the address');
       }
