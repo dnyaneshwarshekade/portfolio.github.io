@@ -14,6 +14,7 @@ import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
 import NetworkTools from "../components/virtualizor/NetworkTools";
 import IPv4Calculator from "../components/virtualizor/IPv4Calculator";
 import IPv6Calculator from "../components/virtualizor/IPv6Calculator";
+import DNSLookup from "../components/virtualizor/DnsLookup";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
@@ -33,6 +34,7 @@ export default function SupportPage() {
           {networkingTool === "all" && <NetworkTools />}
           {networkingTool === "port" && <PortChecker />}
           {networkingTool === "lookup" && <IPDomainLookup />}
+          {networkingTool === "dns" && <DNSLookup />}
           {networkingTool === "ipv4" && <IPv4Calculator />}
           {networkingTool === "ipv6" && <IPv6Calculator />}
         </>
@@ -122,6 +124,7 @@ export default function SupportPage() {
                   <option value="ipv6">IPv6 Calculator</option>
                   <option value="lookup">IP & Domain Lookup</option>
                   <option value="port">Port Checker</option>
+                  <option value="dns">DNS Lookup</option>
                 </select>
               </div>
             )}
