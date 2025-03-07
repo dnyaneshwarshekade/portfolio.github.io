@@ -5,6 +5,7 @@ import IPv6Calculator from './IPv6Calculator';
 import IPDomainLookup from './IPDomainLookup';
 import PortChecker from './PortChecker';
 import DnsLookup from './DnsLookup';
+import PingTest from './PingTest';
 
 const NetworkTools = () => {
   const [activeTab, setActiveTab] = useState('port'); // Set 'port' as the default active tab
@@ -46,7 +47,7 @@ const NetworkTools = () => {
           { id: 'lookup', label: 'IP & Domain Lookup' },
           { id: 'ipv4', label: 'IPv4 Calculator' },
           { id: 'ipv6', label: 'IPv6 Calculator' },
-
+          ({ id: 'ping', label: 'Ping Test' }),
         ].map((tab) => (
           <button
             key={tab.id}
@@ -72,6 +73,7 @@ const NetworkTools = () => {
         {activeTab === 'ipv4' && <IPv4Calculator />}
         {activeTab === 'ipv6' && <IPv6Calculator />}
         {activeTab === 'lookup' && <IPDomainLookup />}
+        {activeTab === 'ping' && <PingTest />}
 
       </div>
 

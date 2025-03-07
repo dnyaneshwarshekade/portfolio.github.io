@@ -15,6 +15,7 @@ import NetworkTools from "../components/virtualizor/NetworkTools";
 import IPv4Calculator from "../components/virtualizor/IPv4Calculator";
 import IPv6Calculator from "../components/virtualizor/IPv6Calculator";
 import DNSLookup from "../components/virtualizor/DnsLookup";
+import PingTest from "../components/virtualizor/PingTest";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
@@ -37,6 +38,7 @@ export default function SupportPage() {
           {networkingTool === "dns" && <DNSLookup />}
           {networkingTool === "ipv4" && <IPv4Calculator />}
           {networkingTool === "ipv6" && <IPv6Calculator />}
+          {networkingTool === "ping" && <PingTest />}
         </>
       ),
     },
