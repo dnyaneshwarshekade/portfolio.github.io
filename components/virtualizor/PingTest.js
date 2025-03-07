@@ -2,22 +2,49 @@ import { useState, useEffect, useRef } from 'react';
 import { Server, Terminal, Link } from 'lucide-react';
 
 export default function PingTest() {
-  const [ip, setIp] = useState('');
+  const [inputValue, setInputValue] = useState('');
   const [pingData, setPingData] = useState([]); // Store all ping results
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [isPinging, setIsPinging] = useState(false); // Track if ping is running
   const terminalRef = useRef(null); // Ref for auto-scrolling the terminal
 
+  // Function to fetch DNS data
+  const fetchDnsData = async (domain) => {
+    try {
+      const response = await fetch(`https://api.agni-byte.com/dns_lookup.php?domain=${encodeURIComponent(domain)}`);
+      if (!response.ok) {
+        throw new Error('Failed to resolve domain');
+      }
+      const data = await response.json();
+      return data.ip; // Return the resolved IP address
+    } catch (err) {
+      setError(err.message);
+      return null;
+    }
+  };
+
   // Function to fetch ping data
   const fetchPingData = async () => {
-    if (!ip.trim()) {
-      setError('Please enter a valid IPv4 or IPv6 address');
+    if (!inputValue.trim()) {
+      setError('Please enter a valid IPv4 ');
       return;
     }
 
+    let ipToPing = inputValue;
+
+    // Check if the input is a domain name
+    if (!inputValue.includes('.') && !inputValue.includes(':')) {
+      const resolvedIp = await fetchDnsData(inputValue);
+      if (!resolvedIp) {
+        setError('Failed to resolve domain to IP address');
+        return;
+      }
+      ipToPing = resolvedIp;
+    }
+
     // Format IPv6 address for URL
-    const formattedIp = ip.includes(':') ? `[${ip}]` : ip;
+    const formattedIp = ipToPing.includes(':') ? `[${ipToPing}]` : ipToPing;
 
     try {
       const response = await fetch(`https://api.agni-byte.com/pingtest.php?ip=${encodeURIComponent(formattedIp)}`);
@@ -50,7 +77,7 @@ export default function PingTest() {
       if (intervalId) clearInterval(intervalId);
       setLoading(false);
     };
-  }, [isPinging, ip]);
+  }, [isPinging, inputValue]);
 
   // Auto-scroll terminal to the bottom
   useEffect(() => {
@@ -61,8 +88,8 @@ export default function PingTest() {
 
   // Start ping process
   const startPing = () => {
-    if (!ip.trim()) {
-      setError('Please enter a valid IPv4 or IPv6 address');
+    if (!inputValue.trim()) {
+      setError('Please enter a valid IPv4 ');
       return;
     }
     setIsPinging(true); // Start pinging
@@ -74,11 +101,11 @@ export default function PingTest() {
   };
 
   return (
-    <div className="p-4 sm:p-6 bg-gray-900 text-gray-200 rounded-xl shadow-lg max-w-4xl mx-auto border border-gray-800">
+    <div className="p-4 sm:p-6 bg-gray-900 text-gray-200 rounded-xl shadow-lg w-full h-full flex flex-col">
       <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
         <div className="flex items-center gap-3">
           <Server className="text-blue-400 h-8 w-8" />
-          <h1 className="text-2xl font-bold">IPv4 &amp; IPv6 Ping Test</h1>
+          <h1 className="text-2xl font-bold">IPv4 Ping Test</h1>
         </div>
         <a
           href="https://en.wikipedia.org/wiki/Ping_(networking_utility)"
@@ -95,15 +122,15 @@ export default function PingTest() {
       <div className="flex flex-col md:flex-row gap-2 mb-4">
         <input
           type="text"
-          value={ip}
-          onChange={(e) => setIp(e.target.value)}
-          placeholder="Enter IPv4 or IPv6 address"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          placeholder="Enter IPv4 "
           className="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400"
           onKeyPress={(e) => e.key === 'Enter' && startPing()}
         />
         <button
           onClick={startPing}
-          disabled={loading || isPinging || !ip.trim()}
+          disabled={loading || isPinging || !inputValue.trim()}
           className="w-full md:w-auto p-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-700 disabled:cursor-not-allowed"
         >
           {loading ? 'Pinging...' : 'Start Ping'}
@@ -126,10 +153,10 @@ export default function PingTest() {
       {/* Terminal-like Output */}
       <div
         ref={terminalRef}
-        className="bg-gray-800/50 p-4 rounded-lg border border-gray-700 font-mono text-sm text-green-400 overflow-y-auto max-h-96"
+        className="bg-gray-800/50 p-4 rounded-lg border border-gray-700 font-mono text-sm text-green-400 overflow-y-auto flex-1"
       >
         {pingData.length === 0 ? (
-          <p>No ping data available. Enter an IP address and click &quot;Start Ping&quot; to begin.</p>
+          <p>No ping data available. Enter an IP address or domain and click &quot;Start Ping&quot; to begin.</p>
         ) : (
           pingData.map((data, i) => {
             const packetLoss = ((data.lost / data.sent) * 100).toFixed(2);
