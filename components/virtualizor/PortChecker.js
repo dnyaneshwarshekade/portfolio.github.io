@@ -17,7 +17,7 @@ function PortChecker() {
   }
 
   const portOptions = {
-    custom: { label: "Select the predefined ports from dropdown", ports: [],description: "Virtualizor Panel/Server Port Range"},
+    custom: { label: "Select Predefined ports ↓", ports: [],description: "Virtualizor Panel/Server Port Range"},
     virtualizor: { label: "Virtualizor Ports", ports: [...range(4081, 4085)] },
     Webuzo : { label: "Webuzo Ports", ports: [2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010] },
     email: { label: "Email Ports", ports: [25, 465, 587, 993, 995, 143, 110] },
