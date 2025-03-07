@@ -18,7 +18,7 @@ import {
   Copy,
   Download,
 } from 'lucide-react';
-import { diffWords, diffLines } from 'diff';
+import { diffWords, diffLines, diffChars } from 'diff';
 
 // localStorage keys
 const STORAGE_KEYS = {
@@ -27,6 +27,7 @@ const STORAGE_KEYS = {
   THEME: 'compareEditorTheme',
   WORD_WRAP: 'compareEditorWordWrap',
   CASE_SENSITIVE: 'compareEditorCaseSensitive',
+  SESSION: 'compareEditorSession',
 };
 
 export default function TextCompareEditor() {
@@ -52,6 +53,7 @@ export default function TextCompareEditor() {
   const [undoStack, setUndoStack] = useState({ left: [], right: [] });
   const [redoStack, setRedoStack] = useState({ left: [], right: [] });
   const [currentDiffIndex, setCurrentDiffIndex] = useState(0);
+  const [paneWidth, setPaneWidth] = useState('50%');
 
   const leftTextRef = useRef(leftText);
   const rightTextRef = useRef(rightText);
@@ -114,12 +116,12 @@ export default function TextCompareEditor() {
         <div key={index} id={`diff-${index}`} className={`${className} p-1`}>
           {value.split('\n').map((line, lineIndex) => (
             <div key={lineIndex} className="flex">
-              {diffWords(line, compareText.split('\n')[lineIndex] || '').map((word, wordIndex) => (
+              {diffChars(line, compareText.split('\n')[lineIndex] || '').map((char, charIndex) => (
                 <span
-                  key={wordIndex}
-                  className={word.added ? 'bg-green-500/50' : word.removed ? 'bg-red-500/50' : ''}
+                  key={charIndex}
+                  className={char.added ? 'bg-green-500/50' : char.removed ? 'bg-red-500/50' : ''}
                 >
-                  {word.value}
+                  {char.value}
                 </span>
               ))}
             </div>
@@ -131,12 +133,16 @@ export default function TextCompareEditor() {
 
   const handleReplace = useCallback(() => {
     if (!findText) return;
-  
     const regex = new RegExp(findText, caseSensitive ? 'g' : 'gi');
-  
-    // Use functional updates to ensure we're working with the latest state
-    setLeftText((prevLeftText) => prevLeftText.replace(regex, ''));
-    setRightText((prevRightText) => prevRightText.replace(regex, ''));
+    setLeftText((prev) => prev.replace(regex, ''));
+    setRightText((prev) => prev.replace(regex, ''));
+  }, [findText, caseSensitive]);
+
+  const handleReplaceAll = useCallback(() => {
+    if (!findText) return;
+    const regex = new RegExp(findText, caseSensitive ? 'g' : 'gi');
+    setLeftText((prev) => prev.replace(regex, ''));
+    setRightText((prev) => prev.replace(regex, ''));
   }, [findText, caseSensitive]);
 
   const computeDifferences = () => {
@@ -215,33 +221,46 @@ export default function TextCompareEditor() {
   const handleNextDiff = () => {
     if (currentDiffIndex < diffIndices.length - 1) {
       setCurrentDiffIndex(currentDiffIndex + 1);
+      const diffElement = document.getElementById(`diff-${diffIndices[currentDiffIndex + 1]}`);
+      diffElement?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
   const handlePrevDiff = () => {
     if (currentDiffIndex > 0) {
       setCurrentDiffIndex(currentDiffIndex - 1);
+      const diffElement = document.getElementById(`diff-${diffIndices[currentDiffIndex - 1]}`);
+      diffElement?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
-  const handleCopyToLeft = () => {
-    setLeftText(rightText);
-  };
-
-  const handleCopyToRight = () => {
+  const handleMergeLeftToRight = () => {
     setRightText(leftText);
   };
 
-  const handleExport = () => {
-    const blob = new Blob([`Left Text:\n${leftText}\n\nRight Text:\n${rightText}`], {
-      type: 'text/plain',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'text_comparison.txt';
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleMergeRightToLeft = () => {
+    setLeftText(rightText);
+  };
+
+  const saveSession = () => {
+    const session = { leftText, rightText, theme, wordWrap, caseSensitive };
+    localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session));
+  };
+
+  const loadSession = () => {
+    const session = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION));
+    if (session) {
+      setLeftText(session.leftText);
+      setRightText(session.rightText);
+      setTheme(session.theme);
+      setWordWrap(session.wordWrap);
+      setCaseSensitive(session.caseSensitive);
+    }
+  };
+
+  const handleResize = (e) => {
+    const newWidth = `${(e.clientX / window.innerWidth) * 100}%`;
+    setPaneWidth(newWidth);
   };
 
   return (
@@ -266,6 +285,10 @@ export default function TextCompareEditor() {
             <Replace size={16} />
             <span>Replace</span>
           </ActionButton>
+          <ActionButton onClick={handleReplaceAll}>
+            <Replace size={16} />
+            <span>Replace All</span>
+          </ActionButton>
           <ActionButton onClick={toggleCaseSensitive} active={caseSensitive}>
             <span>Aa</span>
           </ActionButton>
@@ -284,34 +307,56 @@ export default function TextCompareEditor() {
           <ActionButton onClick={toggleTheme}>
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </ActionButton>
-          <ActionButton onClick={handleExport}>
+          <ActionButton onClick={saveSession}>
             <Download size={16} />
-            <span>Export</span>
+            <span>Save Session</span>
+          </ActionButton>
+          <ActionButton onClick={loadSession}>
+            <Download size={16} />
+            <span>Load Session</span>
           </ActionButton>
         </div>
       </div>
 
-      <div className="flex flex-1 overflow-hidden">
-        {['left', 'right'].map((side) => (
+      <div className="flex-1 flex overflow-hidden">
+        <div className="flex-1" style={{ width: paneWidth }}>
           <EditorPane
-            key={side}
-            side={side}
-            text={side === 'left' ? leftText : rightText}
-            setText={(newText) => handleTextChange(side, newText)}
+            side="left"
+            text={leftText}
+            setText={(newText) => handleTextChange('left', newText)}
             copyToClipboard={copyToClipboard}
-            copied={copied[side]}
+            copied={copied.left}
             clearText={clearText}
-            swapTexts={side === 'right' ? swapTexts : null}
             diffMode={diffMode}
             highlightDifferences={highlightDifferences}
-            otherText={side === 'left' ? rightText : leftText}
+            otherText={rightText}
             wordWrap={wordWrap}
             zoomLevel={zoomLevel}
-            handleUndo={() => handleUndo(side)}
-            handleRedo={() => handleRedo(side)}
+            handleUndo={() => handleUndo('left')}
+            handleRedo={() => handleRedo('left')}
             theme={theme}
           />
-        ))}
+        </div>
+        <div className="w-2 cursor-col-resize" onMouseDown={handleResize} />
+        <div className="flex-1" style={{ width: `calc(100% - ${paneWidth})` }}>
+          <EditorPane
+            side="right"
+            text={rightText}
+            setText={(newText) => handleTextChange('right', newText)}
+            copyToClipboard={copyToClipboard}
+            copied={copied.right}
+            clearText={clearText}
+            swapTexts={swapTexts}
+            diffMode={diffMode}
+            highlightDifferences={highlightDifferences}
+            otherText={leftText}
+            wordWrap={wordWrap}
+            zoomLevel={zoomLevel}
+            handleUndo={() => handleUndo('right')}
+            handleRedo={() => handleRedo('right')}
+            theme={theme}
+          />
+        </div>
       </div>
 
       <div className="p-2 bg-[#007acc] flex items-center justify-between text-sm text-white">
