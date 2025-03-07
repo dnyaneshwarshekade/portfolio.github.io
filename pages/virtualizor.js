@@ -159,9 +159,9 @@ export default function SupportPage() {
             shouldScroll ? "overflow-auto" : "overflow-hidden"
           } ${isSidebarOpen ? "blur-background" : ""}`} // Apply blur class conditionally
         >
-          <h2 className="text-xl text-white font-semibold mb-6">
+          {/* <h2 className="text-xl text-white font-semibold mb-6">
             {tools.find((tool) => tool.id === selectedTool)?.name}
-          </h2>
+          </h2> */}
           <div className="w-full h-full">
             {tools.find((tool) => tool.id === selectedTool)?.component}
           </div>
