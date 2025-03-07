@@ -82,14 +82,14 @@ export default function PingTest() {
           {pingData ? (
             <>
               <p>
-                Pinging <span className="text-blue-400">{ip}</span> with {pingData.bytes} bytes of data:
+                Pinging <span className="text-blue-400">{pingData.ip}</span> with {pingData.bytes} bytes of data:
               </p>
               {pingData.responses.map((response, j) => (
                 <p key={j}>
                   Reply from {response.from}: bytes={response.bytes} time={response.time}ms TTL={response.ttl}
                 </p>
               ))}
-              <p>Ping statistics for {ip}:</p>
+              <p>Ping statistics for {pingData.ip}:</p>
               <p>
                 Packets: Sent = {pingData.sent}, Received = {pingData.received}, Lost = {pingData.lost} (
                 {((pingData.lost / pingData.sent) * 100).toFixed(2)}% loss)
