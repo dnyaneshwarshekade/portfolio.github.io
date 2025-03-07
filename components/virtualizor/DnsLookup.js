@@ -19,7 +19,7 @@ export default function DNSLookup() {
 
     try {
       const response = await fetch(
-        `https://mardanisportsindia.org/dns_lookup.php?domain=${encodeURIComponent(domain)}`
+        `https://api.agni-byte.com/dns_lookup.php?domain=${encodeURIComponent(domain)}`
       );
       
       if (!response.ok) {
