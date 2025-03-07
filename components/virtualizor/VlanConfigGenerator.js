@@ -537,6 +537,19 @@ iface Vbr0 inet manual
                 {getInstructions()}
               </div>
             )}
+
+{(
+  <div className="bg-gray-700 p-4 rounded-lg">
+    <h4 className="text-sm font-semibold mb-2 flex items-center gap-2 text-red-400">
+      <Book className="h-4 w-4" />
+      Important Note
+    </h4>
+    <p className="text-red-300 text-xs">
+      Please cross-check the output with the official documentation provided in the link above. Click, compare, and verify before using.
+    </p>
+  </div>
+)}
+
           </div>
         </div>
 
