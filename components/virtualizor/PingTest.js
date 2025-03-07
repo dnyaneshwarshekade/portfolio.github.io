@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { Clipboard, ClipboardCheck, Server, Terminal, Link } from 'lucide-react';
+import { Server, Terminal, Link } from 'lucide-react';
 
 export default function PingTest() {
   const [ip, setIp] = useState('');
-  const [pingData, setPingData] = useState([]);
+  const [pingData, setPingData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [copied, setCopied] = useState(null);
 
   const handlePing = async () => {
     if (!ip.trim()) {
@@ -18,26 +17,20 @@ export default function PingTest() {
     setError('');
 
     try {
-      // Simulate a ping request (replace with actual API call)
+      // Call the API
       const response = await fetch(`https://api.agni-byte.com/pingtest.php?ip=${encodeURIComponent(ip)}`);
       if (!response.ok) {
         throw new Error('Failed to ping the address');
       }
 
       const data = await response.json();
-      setPingData((prev) => [...prev, data]);
+      setPingData(data); // Set the ping result
     } catch (err) {
       setError(err.message);
+      setPingData(null); // Clear previous ping data on error
     } finally {
       setLoading(false);
     }
-  };
-
-  const copyToClipboard = (text) => {
-    if (!text) return;
-    navigator.clipboard.writeText(text);
-    setCopied(text);
-    setTimeout(() => setCopied(null), 2000);
   };
 
   return (
@@ -86,28 +79,30 @@ export default function PingTest() {
       {/* Terminal-like Output */}
       <div className="bg-gray-800/50 p-4 rounded-lg border border-gray-700">
         <div className="font-mono text-sm text-green-400">
-          {pingData.map((data, i) => (
-            <div key={i} className="mb-2">
+          {pingData ? (
+            <>
               <p>
-                Pinging <span className="text-blue-400">{ip}</span> with {data.bytes} bytes of data:
+                Pinging <span className="text-blue-400">{ip}</span> with {pingData.bytes} bytes of data:
               </p>
-              {data.responses.map((response, j) => (
+              {pingData.responses.map((response, j) => (
                 <p key={j}>
                   Reply from {response.from}: bytes={response.bytes} time={response.time}ms TTL={response.ttl}
                 </p>
               ))}
               <p>Ping statistics for {ip}:</p>
               <p>
-                Packets: Sent = {data.sent}, Received = {data.received}, Lost = {data.lost} (
-                {((data.lost / data.sent) * 100).toFixed(2)}% loss)
+                Packets: Sent = {pingData.sent}, Received = {pingData.received}, Lost = {pingData.lost} (
+                {((pingData.lost / pingData.sent) * 100).toFixed(2)}% loss)
               </p>
               <p>
                 Approximate round trip times in milliseconds:
                 <br />
-                Minimum = {data.min}ms, Maximum = {data.max}ms, Average = {data.avg}ms
+                Minimum = {pingData.min}ms, Maximum = {pingData.max}ms, Average = {pingData.avg}ms
               </p>
-            </div>
-          ))}
+            </>
+          ) : (
+            <p>No ping data available. Enter an IP address and click "Ping" to start.</p>
+          )}
         </div>
       </div>
     </div>
