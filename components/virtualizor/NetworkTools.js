@@ -4,6 +4,7 @@ import IPv4Calculator from './IPv4Calculator';
 import IPv6Calculator from './IPv6Calculator';
 import IPDomainLookup from './IPDomainLookup';
 import PortChecker from './PortChecker';
+import DnsLookup from './DnsLookup';
 
 
 const NetworkTools = () => {
@@ -15,7 +16,7 @@ const NetworkTools = () => {
       
       {/* Header */}
      {/* Header Section */}
-     <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+     {/* <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
         <div className="flex items-center gap-3">
           <Server className="text-blue-400 h-8 w-8" />
           <h1 className="text-2xl font-bold">Networking Tool</h1>
@@ -30,7 +31,7 @@ const NetworkTools = () => {
           Official Documentation
           <ExternalLink className="h-4 w-4" />
         </a>
-      </header>
+      </header> */}
 
       {/* Mobile Menu Toggle Button */}
       <button
@@ -64,6 +65,7 @@ const NetworkTools = () => {
           { id: 'lookup', label: 'IP & Domain Lookup' },
           { id: 'ipv4', label: 'IPv4 Calculator' },
           { id: 'ipv6', label: 'IPv6 Calculator' },
+          { id: 'dns', label: 'DNS Lookup' },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -84,10 +86,11 @@ const NetworkTools = () => {
 
       {/* Scrollable Content Area */}
       <div className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 overflow-y-auto bg-gray-850 rounded-lg shadow-md border border-gray-700 mt-16 md:mt-0 z-10">
+        {activeTab === 'port' && <PortChecker />}
         {activeTab === 'ipv4' && <IPv4Calculator />}
         {activeTab === 'ipv6' && <IPv6Calculator />}
         {activeTab === 'lookup' && <IPDomainLookup />}
-        {activeTab === 'port' && <PortChecker />}
+        {activeTab === 'dns' && <DnsLookup />}
       </div>
 
     </div>
