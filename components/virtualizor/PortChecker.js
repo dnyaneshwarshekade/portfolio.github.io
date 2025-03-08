@@ -157,7 +157,7 @@ function PortChecker() {
 
       {/* Main Input Card */}
       <div className="bg-gray-800 rounded-xl p-4 shadow-xl">
-        <div className="flex flex-col md:flex-row gap-4 items-end">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end">
           {/* IP/Domain Input */}
           <div className="flex-1 space-y-2">
             <label className="text-gray-300 text-sm font-medium flex items-center gap-2">
@@ -240,7 +240,7 @@ function PortChecker() {
               </button>
 
               {isDropdownOpen && (
-                <div className="absolute w-full mt-2 bg-gray-700 border border-gray-600 rounded-lg shadow-lg z-10">
+                <div className="absolute w-full mt-2 bg-gray-700 border border-gray-600 rounded-lg shadow-lg z-10 max-h-60 overflow-y-auto">
                   {Object.entries(portOptions).map(([key, { label }]) => (
                     <div
                       key={key}
@@ -324,7 +324,7 @@ function PortChecker() {
           </div>
 
           {/* Port Status Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {filteredPorts.map(([port, status]) => (
               <div
                 key={port}
