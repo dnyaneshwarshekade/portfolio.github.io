@@ -157,9 +157,9 @@ function PortChecker() {
 
       {/* Main Input Card */}
       <div className="bg-gray-800 rounded-xl p-4 shadow-xl">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="flex flex-col md:flex-row gap-4 items-end">
           {/* IP/Domain Input */}
-          <div className="space-y-2">
+          <div className="flex-1 space-y-2">
             <label className="text-gray-300 text-sm font-medium flex items-center gap-2">
               <Wifi className="w-4 h-4" />
               IP Address or Domain
@@ -187,7 +187,7 @@ function PortChecker() {
           </div>
 
           {/* Ports Input */}
-          <div className="space-y-2">
+          <div className="flex-1 space-y-2">
             <label className="text-gray-300 text-sm font-medium flex items-center gap-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -225,8 +225,9 @@ function PortChecker() {
               )}
             </div>
           </div>
+
           {/* Presets Dropdown */}
-          <div className="space-y-2">
+          <div className="flex-1 space-y-2">
             <label className="text-gray-300 text-sm font-medium">Preset Configurations</label>
             <div className="relative">
               <button
@@ -256,29 +257,29 @@ function PortChecker() {
               )}
             </div>
           </div>
-        </div>
 
-        {/* Action Button */}
-        <div className="mt-4 flex justify-end">
-          <button
-            onClick={checkPorts}
-            disabled={loading}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all
-                      ${loading ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"} 
-                      text-white shadow-lg hover:shadow-blue-500/20`}
-          >
-            {loading ? (
-              <>
-                <Loader2 className="animate-spin h-5 w-5" />
-                Scanning...
-              </>
-            ) : (
-              <>
-                <Wifi className="w-5 h-5" />
-                Check Ports
-              </>
-            )}
-          </button>
+          {/* Search Button */}
+          <div className="flex-1 space-y-2">
+            <button
+              onClick={checkPorts}
+              disabled={loading}
+              className={`w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all
+                        ${loading ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"} 
+                        text-white shadow-lg hover:shadow-blue-500/20`}
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="animate-spin h-5 w-5" />
+                  Scanning...
+                </>
+              ) : (
+                <>
+                  <Search className="w-5 h-5" />
+                  Check Ports
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
