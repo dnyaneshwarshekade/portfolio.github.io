@@ -254,7 +254,7 @@ fi`;
           </div>
         </div>
 
-        Direct ISO Download Card
+        {/* Direct ISO Download Card */}
         <div className="mt-6">
           <div className="bg-gray-700 p-4 rounded-lg">
             <h4 className="text-sm font-semibold mb-2 flex items-center gap-2 text-green-400">
