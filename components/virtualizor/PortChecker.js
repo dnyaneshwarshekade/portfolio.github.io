@@ -111,7 +111,7 @@ function PortChecker() {
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
+      setCopied(text); // Store copied text instead of a boolean
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Copy error:", err);
@@ -299,7 +299,7 @@ function PortChecker() {
                     {copied === result.ip ? (
                       <ClipboardCheck className="w-4 h-4 text-green-400" />
                     ) : (
-                      <Clipboard className="w-4 h-4" />
+                      <Clipboard className="w-4 h-4 text-gray-400" />
                     )}
                   </button>
                 </span>
@@ -329,8 +329,8 @@ function PortChecker() {
               <div
                 key={port}
                 className={`p-4 rounded-lg border-2 transition-all ${status === "open"
-                    ? "border-green-500/30 bg-green-500/10 hover:border-green-500/50"
-                    : "border-red-500/30 bg-red-500/10 hover:border-red-500/50"
+                  ? "border-green-500/30 bg-green-500/10 hover:border-green-500/50"
+                  : "border-red-500/30 bg-red-500/10 hover:border-red-500/50"
                   }`}
               >
                 <div className="flex justify-between items-start">
