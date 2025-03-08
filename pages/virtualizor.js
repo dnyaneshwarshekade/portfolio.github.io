@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Settings, Network, FileText, Database, Terminal, Server, Search, Menu } from "lucide-react";
+import { Settings, Network, FileText, Database, Terminal, Server, Search, Menu, Download } from "lucide-react";
 
 import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
 import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
@@ -49,11 +49,11 @@ export default function SupportPage() {
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
+    { id: "OSISOlist", name: "Download the ISO", icon: <Download size={20} />, component: <OSISOList /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={20} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={20} />, component: <PowerDNSConfigurator /> },
     { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={20} />, component: <VirtualizorAPI /> },
     { id: "textcompare", name: "Text Compare Editor", icon: <Search size={20} />, component: <TextCompareEditor /> },
-    { id: "OSISOlist", name: "Download the ISO", icon: <Search size={20} />, component: <OSISOList /> },
   ];
 
   useEffect(() => {
