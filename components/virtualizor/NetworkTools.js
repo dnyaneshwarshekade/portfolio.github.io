@@ -6,6 +6,7 @@ import IPDomainLookup from './IPDomainLookup';
 import PortChecker from './PortChecker';
 import DnsLookup from './DnsLookup';
 import PingTest from './PingTest';
+import SSLChecker from './SSLChecker';
 
 const NetworkTools = () => {
   const [activeTab, setActiveTab] = useState('port'); // Set 'port' as the default active tab
@@ -48,6 +49,7 @@ const NetworkTools = () => {
           ({ id: 'ping', label: 'Server Ping Test' }),
           { id: 'ipv4', label: 'IPv4 Calculator' },
           { id: 'ipv6', label: 'IPv6 Calculator' },
+          { id: 'ssl',label: 'SSL checker'}
         ].map((tab) => (
           <button
             key={tab.id}
@@ -74,6 +76,7 @@ const NetworkTools = () => {
         {activeTab === 'ping' && <PingTest />}
         {activeTab === 'ipv4' && <IPv4Calculator />}
         {activeTab === 'ipv6' && <IPv6Calculator />}
+        {activeTab === 'ssl' && <SSLChecker />}
       </div>
 
     </div>
