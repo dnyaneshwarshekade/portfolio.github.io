@@ -11,7 +11,7 @@
         "name": "Windows 11",
         "type": "Windows",
         "version": "23H2",
-        "description": "The latest version of Microsoft Windows.",
+        "description": "The latest version of Microsoft Windows. Note need to take a URL from official page every time as they have a token based system",
         "url": "https://www.microsoft.com/software-download/windows11"
       },
       {
@@ -19,14 +19,14 @@
         "type": "Linux",
         "version": "2023.3",
         "description": "A security-focused Linux distribution for penetration testing.",
-        "url": "https://www.kali.org/get-kali/"
+        "url": "https://cdimage.kali.org/kali-2024.4/kali-linux-2024.4-installer-amd64.iso"
       },
       {
         "name": "FreeBSD",
         "type": "BSD",
         "version": "13.2",
         "description": "A free and open-source Unix-like operating system.",
-        "url": "https://www.freebsd.org/where/"
+        "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.2/FreeBSD-14.2-RELEASE-amd64-disc1.iso"
       }
     ]
   }
