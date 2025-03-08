@@ -5,7 +5,7 @@
         "type": "Linux",
         "version": "22.04 LTS",
         "description": "A popular open-source Linux distribution.",
-        "url": "https://ubuntu.com/download/server/thank-you?version=24.04.2&architecture=amd64&lts=true"
+        "url": "https://releases.ubuntu.com/24.10/ubuntu-24.10-live-server-amd64.iso?_ga=2.46395758.815353000.1741402001-1762917715.1741402001&_gl=1*19dd9cl*_gcl_au*MTE2OTg5OTc2NC4xNzQxNDAyMDAz"
       },
       {
         "name": "Windows 11",
