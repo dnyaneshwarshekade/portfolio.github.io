@@ -96,23 +96,20 @@ const IPv6Calculator = () => {
     setTimeout(() => {
       const ipBinary = ipv6ToBinary(ipAddress);
       const networkBinary = ipBinary.slice(0, cidrValue).padEnd(128, "0");
-      const broadcastBinary = ipBinary.slice(0, cidrValue).padEnd(128, "1");
 
       const networkAddress = binaryToIPv6(networkBinary);
-      const broadcastAddress = binaryToIPv6(broadcastBinary);
 
       const totalAddresses = BigInt(2) ** BigInt(128 - cidrValue);
-      const usableAddresses = totalAddresses > 2 ? totalAddresses - BigInt(2) : totalAddresses;
 
       setResult({
         ipAddress,
         networkAddress,
-        broadcastAddress,
-        usableIPRange: totalAddresses > 2
-          ? `${networkAddress} - ${broadcastAddress}`
-          : "Not Applicable",
+        broadcastAddress: "Not Applicable", // IPv6 does not use broadcast addresses
+        usableIPRange: `${networkAddress} - ${binaryToIPv6(
+          networkBinary.slice(0, cidrValue).padEnd(128, "1")
+        )}`, // Full range is usable
         totalAddresses: totalAddresses.toString(),
-        usableAddresses: usableAddresses.toString(),
+        usableAddresses: totalAddresses.toString(), // All addresses are usable in IPv6
         subnetMask: cidrToSubnetMask(cidrValue),
         wildcardMask: cidrToWildcardMask(cidrValue),
         cidrNotation: `/${cidrValue}`,
