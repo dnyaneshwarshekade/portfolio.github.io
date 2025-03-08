@@ -18,6 +18,7 @@ import DNSLookup from "../components/virtualizor/DnsLookup";
 import PingTest from "../components/virtualizor/PingTest";
 import VlanConfigGenerator from "../components/virtualizor/VlanConfigGenerator";
 import OSISOList from "../components/virtualizor/OSISOList";
+import SSLChecker from "../components/virtualizor/SSLChecker";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
@@ -38,9 +39,11 @@ export default function SupportPage() {
           {networkingTool === "port" && <PortChecker />}
           {networkingTool === "lookup" && <IPDomainLookup />}
           {networkingTool === "dns" && <DNSLookup />}
+          {networkingTool === "ssl" && <SSLChecker />}
           {networkingTool === "ipv4" && <IPv4Calculator />}
           {networkingTool === "ipv6" && <IPv6Calculator />}
           {networkingTool === "ping" && <PingTest />}
+        
         </>
       ),
     },
@@ -127,6 +130,7 @@ export default function SupportPage() {
                   <option value="ipv4">IPv4 Calculator</option>
                   <option value="ipv6">IPv6 Calculator</option>
                   <option value="lookup">IP & Domain Lookup</option>
+                  <option value="ssl">SSL checker</option>
                   <option value="port">Port Checker</option>
                   <option value="dns">DNS Lookup</option>
                   <option value="ping">Server Ping Test</option>

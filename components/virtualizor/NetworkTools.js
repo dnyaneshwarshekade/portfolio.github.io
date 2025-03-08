@@ -46,10 +46,10 @@ const NetworkTools = () => {
           { id: 'port', label: 'Port Checker' },
           { id: 'dns', label: 'DNS Lookup' },          
           { id: 'lookup', label: 'IP & Domain Lookup' },
+          { id: 'ssl',label: 'SSL checker'},
           ({ id: 'ping', label: 'Server Ping Test' }),
           { id: 'ipv4', label: 'IPv4 Calculator' },
           { id: 'ipv6', label: 'IPv6 Calculator' },
-          { id: 'ssl',label: 'SSL checker'}
         ].map((tab) => (
           <button
             key={tab.id}
@@ -73,10 +73,10 @@ const NetworkTools = () => {
         {activeTab === 'port' && <PortChecker />}
         {activeTab === 'dns' && <DnsLookup />}
         {activeTab === 'lookup' && <IPDomainLookup />}
+        {activeTab === 'ssl' && <SSLChecker />}
         {activeTab === 'ping' && <PingTest />}
         {activeTab === 'ipv4' && <IPv4Calculator />}
         {activeTab === 'ipv6' && <IPv6Calculator />}
-        {activeTab === 'ssl' && <SSLChecker />}
       </div>
 
     </div>
