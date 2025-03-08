@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, Terminal, Clipboard, Server, ChevronLeft, ChevronRight, Download, Info } from "lucide-react";
+import { Search, Terminal, Clipboard, Server, ChevronLeft, ChevronRight, Download } from "lucide-react";
 import osData from "./JsonFolder/osList.json"; // Assuming osList.json is in the same format as crons.json
 
 const OSISODownloader = () => {
@@ -8,7 +8,6 @@ const OSISODownloader = () => {
   const [copyFeedback, setCopyFeedback] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [manualURL, setManualURL] = useState("");
-  const [showInstructions, setShowInstructions] = useState(false);
   const itemsPerPage = 4;
 
   // Filter OS based on search term
@@ -30,12 +29,13 @@ const OSISODownloader = () => {
     setTimeout(() => setCopyFeedback(null), 2000);
   };
 
-  // Copy URL to clipboard
+  // Copy URL to clipboard with wget command
   const copyURL = async () => {
     if (!selectedOS) return;
+    const wgetCommand = `wget ${selectedOS.url}`; // Add the wget command
     try {
-      await navigator.clipboard.writeText(selectedOS.url);
-      showFeedback("URL copied to clipboard!");
+      await navigator.clipboard.writeText(wgetCommand); // Copy the wget command
+      showFeedback("wget command copied to clipboard!");
     } catch (err) {
       showFeedback("Failed to copy!");
     }
@@ -130,11 +130,11 @@ fi`;
         </div>
 
         {/* Main Content */}
-        <div className="flex-grow overflow-hidden flex flex-col md:flex-row gap-6">
+        <div className="flex-grow flex flex-col md:flex-row gap-6">
           {/* Left Panel - List of OS */}
-          <div className="flex-1 flex flex-col min-h-0">
+          <div className="flex-1 flex flex-col min-h-0 overflow-auto">
             <div className="overflow-auto flex-1 pr-2">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {currentOS.map((os) => (
                   <div
                     key={os.name}
@@ -198,12 +198,12 @@ fi`;
             </div>
           </div>
 
-          {/* Right Panel - URL Preview and Bash Script */}
-          <div className="w-full md:w-1/3 bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col min-h-0">
+          {/* Right Panel - Terminal UI */}
+          <div className="w-full md:w-1/3 bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col min-h-0 max-h-[60vh] md:max-h-full overflow-auto">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3 text-blue-400">
                 <Terminal className="h-5 w-5" />
-                <h3 className="text-lg font-semibold">URL Preview</h3>
+                <h3 className="text-lg font-semibold">Terminal</h3>
               </div>
               <button
                 onClick={copyURL}
@@ -214,17 +214,16 @@ fi`;
               </button>
             </div>
 
-            {selectedOS ? (
-              <div className="flex-grow bg-gray-900/50 p-4 rounded-lg overflow-auto">
+            {/* Terminal Output */}
+            <div className="flex-grow bg-gray-900/50 p-4 rounded-lg overflow-auto">
+              {selectedOS ? (
                 <code className="text-green-400 font-mono text-sm break-all">
-                  {selectedOS.url}
+                  wget {selectedOS.url}
                 </code>
-              </div>
-            ) : (
-              <div className="flex-grow flex items-center justify-center text-gray-400">
-                Select an OS to view its URL
-              </div>
-            )}
+              ) : (
+                <p className="text-gray-400">Select an OS to view its URL</p>
+              )}
+            </div>
 
             {/* Bash Script Section */}
             <div className="mt-6">
@@ -232,7 +231,7 @@ fi`;
               <textarea
                 value={generateBashScript()}
                 readOnly
-                className="w-full bg-gray-900/50 p-3 rounded-lg text-green-400 font-mono text-sm mb-4"
+                className="w-full bg-gray-900/50 p-3 rounded-lg text-green-400 font-mono text-sm mb-4 overflow-auto"
                 rows={6}
               />
               <div className="flex items-center gap-2">
@@ -252,46 +251,31 @@ fi`;
                 </button>
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Direct ISO Download Button */}
-            <div className="mt-6">
+        Direct ISO Download Card
+        <div className="mt-6">
+          <div className="bg-gray-700 p-4 rounded-lg">
+            <h4 className="text-sm font-semibold mb-2 flex items-center gap-2 text-green-400">
+              <Download className="h-4 w-4" />
+              Download ISO Directly
+            </h4>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                placeholder="Enter URL manually"
+                className="w-full bg-gray-800 p-2 rounded-lg text-white"
+                value={manualURL}
+                onChange={(e) => setManualURL(e.target.value)}
+              />
               <button
                 onClick={downloadISO}
-                className="w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg"
+                className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg"
               >
                 <Download className="h-5 w-5" />
-                Download ISO Directly
+                Download
               </button>
-            </div>
-
-            {/* Instruction Card */}
-            <div className="mt-6">
-              <button
-                onClick={() => setShowInstructions(!showInstructions)}
-                className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors"
-              >
-                <Info className="h-5 w-5" />
-                <span>How to Run the Script</span>
-              </button>
-              {showInstructions && (
-                <div className="mt-4 bg-gray-800 p-4 rounded-lg text-sm text-gray-300">
-                <p className="mb-2">Follow these steps to run the script:</p>
-                <ol className="list-decimal list-inside space-y-2">
-                  <li>Download the script using the <span>&quot;Download Script&quot;</span> button.</li>
-                  <li>Open a terminal in the directory where the script is saved.</li>
-                  <li>Make the script executable:
-                    <code className="block bg-gray-900 p-2 rounded-lg mt-1">
-                      chmod +x download_iso.sh
-                    </code>
-                  </li>
-                  <li>Run the script:
-                    <code className="block bg-gray-900 p-2 rounded-lg mt-1">
-                      ./download_iso.sh
-                    </code>
-                  </li>
-                </ol>
-              </div>
-              )}
             </div>
           </div>
         </div>
