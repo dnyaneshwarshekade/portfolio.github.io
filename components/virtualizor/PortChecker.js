@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Clipboard, ClipboardCheck, Loader2, Search, ChevronDown, Server, Wifi, WifiOff, Book, ExternalLink } from "lucide-react";
+import { Clipboard, ClipboardCheck, Loader2, Search, ChevronDown, Server, Wifi, WifiOff, Book, ExternalLink, Info } from "lucide-react";
 
 function PortChecker() {
   const [input, setInput] = useState(""); // Combined input for IP or domain
@@ -158,26 +158,41 @@ function PortChecker() {
       {/* Main Input Card */}
       <div className="bg-gray-800 rounded-xl p-4 shadow-xl">
         <div className="flex flex-col gap-4 md:flex-row md:items-end">
-          {/* IP/Domain Input */}
-          <div className="flex-1 space-y-2">
+          {/* IP Address / Domain Input */}
+          <div className="flex-1 space-y-2 relative group">
             <label className="text-gray-300 text-sm font-medium flex items-center gap-2">
               <Wifi className="w-4 h-4" />
               IP Address or Domain
+
+              {/* Info Icon with Tooltip */}
+              <div className="relative flex items-center">
+                <button className="text-gray-400 hover:text-blue-400 transition-all focus:outline-none relative">
+                  <Info className="w-4 h-4" />
+
+                  {/* Tooltip (Above the icon) */}
+                  <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 
+                        w-64 p-2 text-xs text-white bg-gray-700 border border-gray-600 
+                        rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity 
+                        z-50 text-center">
+                    You can enter an IP or domain with a port, e.g.,
+                    <span className="text-blue-400 font-semibold"> https://192.168.1.1:8080</span>.
+                    It will be automatically split and remove unwanted part.
+                  </div>
+                </button>
+              </div>
             </label>
+
             <div className="relative">
               <input
                 value={input}
-                onChange={(e) => {
-                  setInput(e.target.value);
-                  preprocessInput(e.target.value);
-                }}
+                onChange={(e) => preprocessInput(e.target.value)}
                 placeholder="192.168.1.1 or example.com"
                 className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-2 text-white placeholder-gray-400
-                         focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
+               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
               />
               {input && (
                 <button
-                  onClick={() => setInput('')}
+                  onClick={() => setInput("")}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
                 >
                   ✕
