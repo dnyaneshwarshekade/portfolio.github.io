@@ -17,18 +17,16 @@ function PortChecker() {
   }
 
   const portOptions = {
-    custom: { label: "Select Predefined ports ↓", ports: [],description: "Virtualizor Panel/Server Port Range"},
+    custom: { label: "Select Predefined ports ↓", ports: [], description: "Virtualizor Panel/Server Port Range" },
     virtualizor: { label: "Virtualizor Ports", ports: [...range(4081, 4085)] },
-    Webuzo : { label: "Webuzo Ports", ports: [2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010] },
+    Webuzo: { label: "Webuzo Ports", ports: [2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010] },
     email: { label: "Email Ports", ports: [25, 465, 587, 993, 995, 143, 110] },
     important: { label: "Important Ports", ports: [80, 443, 22, 21, 53, 3306, 8080] },
-    cPanel : { label: "cPanel Ports", ports: [2082, 2083, 2086, 2087, 2095, 2096] },
-    WHM : { label: "WHM Ports", ports: [2086, 2087] },
-    VNC :  {label: "VNC Ports",ports:[...range(5900,6000)]},
+    cPanel: { label: "cPanel Ports", ports: [2082, 2083, 2086, 2087, 2095, 2096] },
+    WHM: { label: "WHM Ports", ports: [2086, 2087] },
+    VNC: { label: "VNC Ports", ports: [...range(5900, 6000)] },
     SSL: { label: "Default SSL Ports", ports: [443, 8443] },
-    
   };
-
 
   const preprocessInput = (input) => {
     let cleanedInput = input.replace(/https?:\/\//, "");
@@ -126,27 +124,27 @@ function PortChecker() {
   // Filter and sort ports: search query matches first, then open ports
   const filteredPorts = result
     ? Object.entries(result.ports)
-        .filter(([port]) => port.toString().includes(searchQuery))
-        .sort(([portA, statusA], [portB, statusB]) => {
-          const isSearchMatchA = portA.includes(searchQuery);
-          const isSearchMatchB = portB.includes(searchQuery);
+      .filter(([port]) => port.toString().includes(searchQuery))
+      .sort(([portA, statusA], [portB, statusB]) => {
+        const isSearchMatchA = portA.includes(searchQuery);
+        const isSearchMatchB = portB.includes(searchQuery);
 
-          if (isSearchMatchA && !isSearchMatchB) return -1;
-          if (!isSearchMatchA && isSearchMatchB) return 1;
-          return statusA === "open" ? -1 : 1;
-        })
+        if (isSearchMatchA && !isSearchMatchB) return -1;
+        if (!isSearchMatchA && isSearchMatchB) return 1;
+        return statusA === "open" ? -1 : 1;
+      })
     : [];
 
   return (
-    <div className="flex flex-col gap-8 p-4 md:p-8 bg-gray-900 min-h-screen">
+    <div className="flex flex-col gap-4 p-4 bg-gray-900 min-h-screen">
       {/* Header Section */}
-      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl gap-4">
         <div className="flex items-center gap-3">
           <Server className="text-blue-400 h-8 w-8" />
           <h1 className="text-2xl font-bold">Virtualizor Port Checker</h1>
         </div>
-        <a 
-          href="https://en.wikipedia.org/wiki/Port_scanner" 
+        <a
+          href="https://en.wikipedia.org/wiki/Port_scanner"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
@@ -158,7 +156,7 @@ function PortChecker() {
       </header>
 
       {/* Main Input Card */}
-      <div className="bg-gray-800 rounded-xl p-6 shadow-xl">
+      <div className="bg-gray-800 rounded-xl p-4 shadow-xl">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* IP/Domain Input */}
           <div className="space-y-2">
@@ -174,7 +172,7 @@ function PortChecker() {
                   preprocessInput(e.target.value);
                 }}
                 placeholder="192.168.1.1 or example.com"
-                className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white placeholder-gray-400
+                className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-2 text-white placeholder-gray-400
                          focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
               />
               {input && (
@@ -191,8 +189,15 @@ function PortChecker() {
           {/* Ports Input */}
           <div className="space-y-2">
             <label className="text-gray-300 text-sm font-medium flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" fill="none">
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                strokeWidth="2"
+                stroke="currentColor"
+                fill="none"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                 <path d="M5 5h14l-1.5 6h-11z" />
                 <path d="M12 16v3" />
                 <path d="M5 5l-.5 3" />
@@ -206,8 +211,9 @@ function PortChecker() {
                 value={ports}
                 onChange={(e) => setPorts(e.target.value)}
                 placeholder="80, 443, 8080..."
-                className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white placeholder-gray-400
-                         focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
+                maxLength={9}
+                className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-2 text-white placeholder-gray-400
+               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
               />
               {ports && (
                 <button
@@ -219,20 +225,19 @@ function PortChecker() {
               )}
             </div>
           </div>
-
           {/* Presets Dropdown */}
           <div className="space-y-2">
             <label className="text-gray-300 text-sm font-medium">Preset Configurations</label>
             <div className="relative">
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="w-full flex items-center justify-between bg-gray-700 border-2 border-gray-600 rounded-lg p-3
+                className="w-full flex items-center justify-between bg-gray-700 border-2 border-gray-600 rounded-lg p-2
                          text-white hover:border-blue-500 transition-all"
               >
                 {selectedLabel}
                 <ChevronDown className={`transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
               </button>
-              
+
               {isDropdownOpen && (
                 <div className="absolute w-full mt-2 bg-gray-700 border border-gray-600 rounded-lg shadow-lg z-10">
                   {Object.entries(portOptions).map(([key, { label }]) => (
@@ -242,7 +247,7 @@ function PortChecker() {
                         setSelectedOption(key);
                         setIsDropdownOpen(false);
                       }}
-                      className="p-3 hover:bg-gray-600 cursor-pointer transition-colors text-sm"
+                      className="p-2 hover:bg-gray-600 cursor-pointer transition-colors text-sm"
                     >
                       {label}
                     </div>
@@ -254,11 +259,11 @@ function PortChecker() {
         </div>
 
         {/* Action Button */}
-        <div className="mt-6 flex justify-end">
+        <div className="mt-4 flex justify-end">
           <button
             onClick={checkPorts}
             disabled={loading}
-            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all
                       ${loading ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"} 
                       text-white shadow-lg hover:shadow-blue-500/20`}
           >
@@ -279,12 +284,12 @@ function PortChecker() {
 
       {/* Results Section */}
       {result && (
-        <div className="bg-gray-800 rounded-xl p-6 shadow-xl">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+        <div className="bg-gray-800 rounded-xl p-4 shadow-xl">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
             <div className="space-y-1">
               <h3 className="text-xl font-semibold text-white flex items-center gap-2">
                 Scan Results
-                <span className="text-sm bg-red-500/20 text-red-400 px-3 py-1 rounded-full flex items-center gap-2">
+                <span className="text-sm bg-red-500/20 text-red-400 px-2 py-1 rounded-full flex items-center gap-2">
                   {result.domain ? `${result.domain} (${result.ip})` : result.ip}
                   <button
                     onClick={() => copyToClipboard(result.ip)}
@@ -302,7 +307,7 @@ function PortChecker() {
                 {Object.values(result.ports).filter(status => status === "open").length} open ports found
               </p>
             </div>
-            
+
             {/* Search */}
             <div className="w-full md:w-64 relative">
               <Search className="absolute left-3 top-3.5 text-gray-400 w-4 h-4" />
@@ -311,7 +316,7 @@ function PortChecker() {
                 placeholder="Filter ports..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-gray-700 border border-gray-600 rounded-lg text-sm
+                className="w-full pl-10 pr-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-sm
                          text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
               />
             </div>
@@ -322,18 +327,16 @@ function PortChecker() {
             {filteredPorts.map(([port, status]) => (
               <div
                 key={port}
-                className={`p-4 rounded-lg border-2 transition-all ${
-                  status === "open" 
-                    ? "border-green-500/30 bg-green-500/10 hover:border-green-500/50" 
+                className={`p-4 rounded-lg border-2 transition-all ${status === "open"
+                    ? "border-green-500/30 bg-green-500/10 hover:border-green-500/50"
                     : "border-red-500/30 bg-red-500/10 hover:border-red-500/50"
-                }`}
+                  }`}
               >
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-sm font-medium text-gray-300">Port {port}</p>
-                    <p className={`text-sm font-semibold ${
-                      status === "open" ? "text-green-400" : "text-red-400"
-                    }`}>
+                    <p className={`text-sm font-semibold ${status === "open" ? "text-green-400" : "text-red-400"
+                      }`}>
                       {status.toUpperCase()}
                     </p>
                   </div>
