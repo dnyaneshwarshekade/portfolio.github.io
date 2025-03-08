@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Clipboard,Server,Book,ExternalLink } from "lucide-react";
+import { Clipboard, Server, Book, ExternalLink } from "lucide-react";
 
 const IPv4Calculator = () => {
   const [ipAddress, setIpAddress] = useState("");
@@ -149,15 +149,15 @@ const IPv4Calculator = () => {
   };
 
   return (
-    <div className="bg-gray-800 rounded-xl p-4 sm:p-6">
+    <div className="bg-gray-900 min-h-screen p-6">
       {/* Header Section */}
-      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
+      <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6">
         <div className="flex items-center gap-3">
           <Server className="text-blue-400 h-8 w-8" />
           <h1 className="text-2xl font-bold">IPv4 Calculator</h1>
         </div>
-        <a 
-          href="https://en.wikipedia.org/wiki/Port_scanner" 
+        <a
+          href="https://en.wikipedia.org/wiki/Port_scanner"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm"
@@ -167,79 +167,99 @@ const IPv4Calculator = () => {
           <ExternalLink className="h-4 w-4" />
         </a>
       </header>
-      <div className="flex flex-col gap-4">
-        <input
-          type="text"
-          placeholder="e.g., 192.168.1.1"
-          className="bg-gray-700 rounded-lg p-3 text-white"
-          value={ipAddress}
-          onChange={(e) => {
-            setIpAddress(e.target.value);
-            autoDetect(e.target.value);
-          }}
-        />
-        <input
-          type="text"
-          placeholder="CIDR (e.g., 24)"
-          className="bg-gray-700 rounded-lg p-3 text-white"
-          value={cidr}
-          onChange={(e) => setCidr(e.target.value)}
-        />
-        <input
-          type="text"
-          placeholder="Subnet Mask"
-          className="bg-gray-700 rounded-lg p-3 text-white"
-          value={subnetMask}
-          readOnly
-        />
-        <button
-          onClick={calculateSubnet}
-          disabled={loading}
-          className={`bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-lg ${
-            loading ? "opacity-50 cursor-not-allowed" : ""
-          }`}
-        >
-          {loading ? (
-            <div className="flex items-center justify-center">
-              <span>Calculating...</span>
-              <span className="ml-2 animate-spin">🌀</span>
-            </div>
-          ) : (
-            "Calculate"
-          )}
-        </button>
+
+      {/* Input Section */}
+      <div className="bg-gray-800 rounded-xl p-6 shadow-lg">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* IP Address Input */}
+          <div className="space-y-2">
+            <label className="text-gray-300 text-sm font-medium">IP Address</label>
+            <input
+              type="text"
+              placeholder="e.g., 192.168.1.1"
+              className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white placeholder-gray-400
+                       focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
+              value={ipAddress}
+              onChange={(e) => {
+                setIpAddress(e.target.value);
+                autoDetect(e.target.value);
+              }}
+            />
+          </div>
+
+          {/* CIDR Input */}
+          <div className="space-y-2">
+            <label className="text-gray-300 text-sm font-medium">CIDR</label>
+            <input
+              type="text"
+              placeholder="e.g., 24"
+              className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white placeholder-gray-400
+                       focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
+              value={cidr}
+              onChange={(e) => setCidr(e.target.value)}
+            />
+          </div>
+
+          {/* Subnet Mask Input */}
+          <div className="space-y-2">
+            <label className="text-gray-300 text-sm font-medium">Subnet Mask</label>
+            <input
+              type="text"
+              placeholder="Auto-detected"
+              className="w-full bg-gray-700 border-2 border-gray-600 rounded-lg p-3 text-white placeholder-gray-400
+                       focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all"
+              value={subnetMask}
+              readOnly
+            />
+          </div>
+        </div>
+
+        {/* Calculate Button */}
+        <div className="mt-6 flex justify-end">
+          <button
+            onClick={calculateSubnet}
+            disabled={loading}
+            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all
+                      ${loading ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"} 
+                      text-white shadow-lg hover:shadow-blue-500/20`}
+          >
+            {loading ? (
+              <>
+                <span>Calculating...</span>
+                <span className="animate-spin">🌀</span>
+              </>
+            ) : (
+              "Calculate"
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Results Section */}
       {result && (
-        <div className="mt-4 text-green-400">
-          <h3 className="text-lg font-semibold mb-2">Calculation Result</h3>
-          <div className="grid grid-cols-2 gap-2">
-            <div>IP Address:</div>
-            <div>{result.ipAddress}</div>
-            <div>Network Address:</div>
-            <div>{result.networkAddress}</div>
-            <div>Broadcast Address:</div>
-            <div>{result.broadcastAddress}</div>
-            <div>Usable IP Range:</div>
-            <div>{result.usableIPRange}</div>
-            <div>Total Hosts:</div>
-            <div>{result.totalHosts}</div>
-            <div>Usable Hosts:</div>
-            <div>{result.usableHosts}</div>
-            <div>Subnet Mask:</div>
-            <div>{result.subnetMask}</div>
-            <div>Wildcard Mask:</div>
-            <div>{result.wildcardMask}</div>
-            <div>IP Class:</div>
-            <div>{result.ipClass}</div>
-            <div>CIDR Notation:</div>
-            <div>{result.cidrNotation}</div>
-            <div>IP Type:</div>
-            <div>{result.ipType}</div>
+        <div className="bg-gray-800 rounded-xl p-6 mt-6 shadow-lg">
+          <div className="flex justify-between items-center mb-4">
+            <h3 className="text-xl font-semibold text-white">Calculation Result</h3>
+            <button
+              onClick={copyResult}
+              className="text-gray-400 hover:text-white transition-colors"
+            >
+              <Clipboard className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-300">
+            {Object.entries(result).map(([key, value]) => (
+              <div key={key} className="bg-gray-700 p-3 rounded-lg">
+                <span className="font-medium">{key}:</span> {value}
+              </div>
+            ))}
           </div>
         </div>
       )}
+
+      {/* Copy Feedback */}
       {copyFeedback && (
-        <div className="fixed bottom-4 right-4 bg-green-500 text-white p-2 rounded-lg">
+        <div className="fixed bottom-4 right-4 bg-green-500 text-white p-3 rounded-lg shadow-lg">
           {copyFeedback}
         </div>
       )}
