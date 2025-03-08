@@ -56,26 +56,40 @@ const OSISODownloader = () => {
 # Set the ISO URL (replace with the actual URL)
 ISO_URL="${url}"
 
-# Set the output filename (extract from URL)
-ISO_FILE="\${ISO_URL##*/}"
+# Extract the filename from the URL
+ISO_FILE="$(basename "${ISO_URL}")"
 
-# Download the ISO with wget (follows redirects automatically)
-echo "Downloading ISO from: \$ISO_URL"
-wget --progress=bar --continue --trust-server-names -O "\$ISO_FILE" "\$ISO_URL"
+# Function to download using wget
+download_with_wget() {
+    echo "Attempting to download with wget..."
+    wget --progress=bar --continue --trust-server-names -O "${ISO_FILE}" "${ISO_URL}" 2>&1 | tee wget.log
+}
 
-# Alternative: Use curl if wget is not available
-if [ ! -f "\$ISO_FILE" ]; then
-    echo "wget failed, trying curl..."
-    curl -L -o "\$ISO_FILE" "\$ISO_URL"
+# Function to download using curl
+download_with_curl() {
+    echo "wget failed. Trying curl..."
+    curl -L -o "${ISO_FILE}" "${ISO_URL}" --retry 3 --retry-delay 5 2>&1 | tee curl.log
+}
+
+# Function to verify the download
+verify_download() {
+    if [ -f "${ISO_FILE}" ]; then
+        echo "Download completed successfully: ${ISO_FILE}"
+        exit 0
+    else
+        echo "Download failed."
+        exit 1
+    fi
+}
+
+# Attempt download with wget, if it fails try curl
+download_with_wget
+if [ ! -f "${ISO_FILE}" ]; then
+    download_with_curl
 fi
 
-# Verify if the download was successful
-if [ -f "\$ISO_FILE" ]; then
-    echo "Download completed: \$ISO_FILE"
-else
-    echo "Download failed."
-    exit 1
-fi`;
+# Final verification
+verify_download`;
   };
 
   // Download bash script
