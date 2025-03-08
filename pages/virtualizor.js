@@ -172,11 +172,8 @@ export default function SupportPage() {
 
       {/* Footer */}
       <footer className="p-4 text-center text-sm text-gray-400 bg-gray-850">
-        Designed & Developed by{" "}
-        <a href="https://dnyaneshwarshekade.github.io" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
-          dnyaneshwarshekade.github.io
-        </a>
-      </footer>
+  Designed & Developed by <a href="https://dnyaneshwarshekade.github.io" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">dnyaneshwarshekade.github.io</a> | Have an idea? Share it <a href="https://dnyaneshwarshekade.github.io/#contact" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">here</a>.
+</footer>
     </div>
   );
 }
