@@ -175,8 +175,8 @@ function PortChecker() {
                         rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity 
                         z-50 text-center">
                     You can enter an IP or domain with a port, e.g.,
-                    <span className="text-blue-400 font-semibold"> https://192.168.1.1:8080</span>.
-                    It will be automatically split and remove unwanted part.
+                    <span className="text-green-400 font-semibold"> https://192.168.1.1:8080</span>.
+                    It will be automatically split and remove unwanted.
                   </div>
                 </button>
               </div>
