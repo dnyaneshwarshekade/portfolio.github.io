@@ -11,7 +11,7 @@ const TicketManager = () => {
   useEffect(() => {
     const loadTickets = async () => {
       await new Promise(resolve => setTimeout(resolve, 1000));
-      const response = await import('./tickets.json');
+      const response = await import('./JsonFolder/tickets.json');
       setTickets(response.default);
       setIsLoading(false);
     };

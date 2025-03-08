@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Search, Terminal, Clipboard, Clock, Server, ChevronLeft, ChevronRight } from 'lucide-react';
-import cronsData from './crons.json';
+import cronsData from './JsonFolder/crons.json';
 
 const CronManager = () => {
   const [searchTerm, setSearchTerm] = useState('');

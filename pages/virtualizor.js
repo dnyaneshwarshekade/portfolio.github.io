@@ -17,6 +17,7 @@ import IPv6Calculator from "../components/virtualizor/IPv6Calculator";
 import DNSLookup from "../components/virtualizor/DnsLookup";
 import PingTest from "../components/virtualizor/PingTest";
 import VlanConfigGenerator from "../components/virtualizor/VlanConfigGenerator";
+import OSISOList from "../components/virtualizor/OSISOList";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
@@ -52,6 +53,7 @@ export default function SupportPage() {
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={20} />, component: <PowerDNSConfigurator /> },
     { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={20} />, component: <VirtualizorAPI /> },
     { id: "textcompare", name: "Text Compare Editor", icon: <Search size={20} />, component: <TextCompareEditor /> },
+    { id: "OSISOlist", name: "Download the ISO", icon: <Search size={20} />, component: <OSISOList /> },
   ];
 
   useEffect(() => {

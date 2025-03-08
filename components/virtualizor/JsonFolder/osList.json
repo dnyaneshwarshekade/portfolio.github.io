@@ -1,0 +1,32 @@
+{
+    "osList": [
+      {
+        "name": "Ubuntu",
+        "type": "Linux",
+        "version": "22.04 LTS",
+        "description": "A popular open-source Linux distribution.",
+        "url": "https://ubuntu.com/download/desktop"
+      },
+      {
+        "name": "Windows 11",
+        "type": "Windows",
+        "version": "23H2",
+        "description": "The latest version of Microsoft Windows.",
+        "url": "https://www.microsoft.com/software-download/windows11"
+      },
+      {
+        "name": "Kali Linux",
+        "type": "Linux",
+        "version": "2023.3",
+        "description": "A security-focused Linux distribution for penetration testing.",
+        "url": "https://www.kali.org/get-kali/"
+      },
+      {
+        "name": "FreeBSD",
+        "type": "BSD",
+        "version": "13.2",
+        "description": "A free and open-source Unix-like operating system.",
+        "url": "https://www.freebsd.org/where/"
+      }
+    ]
+  }
