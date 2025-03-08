@@ -275,22 +275,22 @@ fi`;
               </button>
               {showInstructions && (
                 <div className="mt-4 bg-gray-800 p-4 rounded-lg text-sm text-gray-300">
-                  <p className="mb-2">Follow these steps to run the script:</p>
-                  <ol className="list-decimal list-inside space-y-2">
-                    <li>Download the script using the "Download Script" button.</li>
-                    <li>Open a terminal in the directory where the script is saved.</li>
-                    <li>Make the script executable:
-                      <code className="block bg-gray-900 p-2 rounded-lg mt-1">
-                        chmod +x download_iso.sh
-                      </code>
-                    </li>
-                    <li>Run the script:
-                      <code className="block bg-gray-900 p-2 rounded-lg mt-1">
-                        ./download_iso.sh
-                      </code>
-                    </li>
-                  </ol>
-                </div>
+                <p className="mb-2">Follow these steps to run the script:</p>
+                <ol className="list-decimal list-inside space-y-2">
+                  <li>Download the script using the <span>&quot;Download Script&quot;</span> button.</li>
+                  <li>Open a terminal in the directory where the script is saved.</li>
+                  <li>Make the script executable:
+                    <code className="block bg-gray-900 p-2 rounded-lg mt-1">
+                      chmod +x download_iso.sh
+                    </code>
+                  </li>
+                  <li>Run the script:
+                    <code className="block bg-gray-900 p-2 rounded-lg mt-1">
+                      ./download_iso.sh
+                    </code>
+                  </li>
+                </ol>
+              </div>
               )}
             </div>
           </div>
