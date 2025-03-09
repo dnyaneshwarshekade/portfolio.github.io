@@ -19,6 +19,7 @@ import PingTest from "../components/virtualizor/PingTest";
 import VlanConfigGenerator from "../components/virtualizor/VlanConfigGenerator";
 import OSISOList from "../components/virtualizor/OSISOList";
 import SSLChecker from "../components/virtualizor/SSLChecker";
+import TawkTo from "../components/Common/TawkTo"; // Import the TawkTo component
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
@@ -43,7 +44,6 @@ export default function SupportPage() {
           {networkingTool === "ipv4" && <IPv4Calculator />}
           {networkingTool === "ipv6" && <IPv6Calculator />}
           {networkingTool === "ping" && <PingTest />}
-        
         </>
       ),
     },
@@ -165,9 +165,6 @@ export default function SupportPage() {
             shouldScroll ? "overflow-auto" : "overflow-hidden"
           } ${isSidebarOpen ? "blur-background" : ""}`} // Apply blur class conditionally
         >
-          {/* <h2 className="text-xl text-white font-semibold mb-6">
-            {tools.find((tool) => tool.id === selectedTool)?.name}
-          </h2> */}
           <div className="w-full h-full">
             {tools.find((tool) => tool.id === selectedTool)?.component}
           </div>
@@ -176,8 +173,11 @@ export default function SupportPage() {
 
       {/* Footer */}
       <footer className="p-2 text-center text-xs text-gray-400 bg-gray-850">
-  Designed & Developed by <a href="https://dnyaneshwarshekade.github.io" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">dnyaneshwarshekade.github.io</a> | Have an Suggestion? Share it <a href="https://dnyaneshwarshekade.github.io/#contact" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">here</a>.
-</footer>
+        Designed & Developed by <a href="https://dnyaneshwarshekade.github.io" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">dnyaneshwarshekade.github.io</a> | Have an Suggestion? Share it <a href="https://dnyaneshwarshekade.github.io/#contact" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">here</a>.
+      </footer>
+
+      {/* Tawk.to Script */}
+      <TawkTo />
     </div>
   );
 }
