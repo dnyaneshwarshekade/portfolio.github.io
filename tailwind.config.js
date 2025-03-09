@@ -6,6 +6,11 @@ module.exports = {
     container: {
       center: true,
     },
+    extend: {
+      colors: {
+        selection: "#FFA500", // Orange color
+      },
+    },
   },
   plugins: [require("@tailwindcss/typography")],
 };

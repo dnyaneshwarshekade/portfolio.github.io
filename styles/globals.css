@@ -77,3 +77,8 @@ body {
 .backdrop {
   z-index: 40;
 }
+
+::selection {
+  background-color: #FFA500; /* Orange */
+  color: white; /* Optional: Change text color */
+}
