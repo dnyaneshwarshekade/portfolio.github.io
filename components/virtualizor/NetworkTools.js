@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Clipboard, Server, Book, ExternalLink } from "lucide-react";
 import IPv4Calculator from './IPv4Calculator';
 import IPv6Calculator from './IPv6Calculator';
 import IPDomainLookup from './IPDomainLookup';
@@ -9,11 +8,11 @@ import PingTest from './PingTest';
 import SSLChecker from './SSLChecker';
 
 const NetworkTools = () => {
-  const [activeTab, setActiveTab] = useState('port'); // Set 'port' as the default active tab
+  const [activeTab, setActiveTab] = useState('port'); // Default tab
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex flex-col w-full h-full bg-gray-900 text-gray-100 overflow-hidden p-4">
+    <div className="flex flex-col w-full h-screen bg-gray-900 text-gray-100 p-4">
 
       {/* Mobile Menu Toggle Button */}
       <button
@@ -46,8 +45,8 @@ const NetworkTools = () => {
           { id: 'port', label: 'Port Checker' },
           { id: 'dns', label: 'DNS Lookup' },          
           { id: 'lookup', label: 'IP & Domain Lookup' },
-          { id: 'ssl',label: 'SSL checker'},
-          ({ id: 'ping', label: 'Server Ping Test' }),
+          { id: 'ssl', label: 'SSL Checker' },
+          { id: 'ping', label: 'Server Ping Test' },
           { id: 'ipv4', label: 'IPv4 Calculator' },
           { id: 'ipv6', label: 'IPv6 Calculator' },
         ].map((tab) => (
@@ -68,8 +67,8 @@ const NetworkTools = () => {
         ))}
       </div>
 
-      {/* Content Area */}
-      <div className="flex-1 w-full bg-gray-850 rounded-lg shadow-md border border-gray-700 p-4 overflow-y-auto">
+      {/* Content Area - Fullscreen on mobile */}
+      <div className="flex-grow w-full h-full bg-gray-850 rounded-lg shadow-md border border-gray-700 p-4 overflow-y-auto">
         {activeTab === 'port' && <PortChecker />}
         {activeTab === 'dns' && <DnsLookup />}
         {activeTab === 'lookup' && <IPDomainLookup />}
