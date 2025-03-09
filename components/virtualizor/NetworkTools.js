@@ -6,6 +6,7 @@ import PortChecker from './PortChecker';
 import DnsLookup from './DnsLookup';
 import PingTest from './PingTest';
 import SSLChecker from './SSLChecker';
+import DMARCChecker from './DMARCChecker'; // Import the new DMARCChecker component
 
 const NetworkTools = () => {
   const [activeTab, setActiveTab] = useState('port'); // Default tab
@@ -49,6 +50,7 @@ const NetworkTools = () => {
           { id: 'ping', label: 'Server Ping Test' },
           { id: 'ipv4', label: 'IPv4 Calculator' },
           { id: 'ipv6', label: 'IPv6 Calculator' },
+          { id: 'dmarc', label: 'DMARC Checker' }, // Add DMARC Checker tab
         ].map((tab) => (
           <button
             key={tab.id}
@@ -76,6 +78,7 @@ const NetworkTools = () => {
         {activeTab === 'ping' && <PingTest />}
         {activeTab === 'ipv4' && <IPv4Calculator />}
         {activeTab === 'ipv6' && <IPv6Calculator />}
+        {activeTab === 'dmarc' && <DMARCChecker />}
       </div>
 
     </div>
