@@ -1,15 +1,21 @@
-// src/components/Common/TawkTo.tsx
 "use client";
 import { useEffect } from "react";
 
 const TawkTo: React.FC = () => {
   useEffect(() => {
-    // Create and add Tawk.to script dynamically
-    const script = document.createElement('script');
-    script.src = 'https://embed.tawk.to/66c78cb3ea492f34bc091bd6/1i5tnr84b';
+    // Remove the old script if it exists
+    const existingScript = document.querySelector('script[src*="embed.tawk.to"]');
+    if (existingScript) {
+      existingScript.remove();
+    }
+
+    // Create and add the new Tawk.to script dynamically
+    const script = document.createElement("script");
+    script.src = "https://embed.tawk.to/67cde4a4dedf13190bac0182/default";
     script.async = true;
-    script.charset = 'UTF-8';
-    script.setAttribute('crossorigin', '*');
+    script.charset = "UTF-8";
+    script.setAttribute("crossorigin", "*");
+    
     document.body.appendChild(script);
 
     return () => {
