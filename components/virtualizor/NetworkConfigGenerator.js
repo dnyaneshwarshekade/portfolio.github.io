@@ -18,7 +18,8 @@ const NetworkConfigGenerator = () => {
   const [bondInterfaces, setBondInterfaces] = useState('');
   const [copyFeedback, setCopyFeedback] = useState(null);
   const [expandedAdvanced, setExpandedAdvanced] = useState(false);
-
+  const [useGoogleIPv4DNS, setUseGoogleIPv4DNS] = useState(false);
+  const [useGoogleIPv6DNS, setUseGoogleIPv6DNS] = useState(false);
   // Preserved original logic
   const netmaskToCIDR = (netmask) => {
     const parts = netmask.split('.').map(Number);
@@ -321,6 +322,52 @@ ${routesAndGateway}${macYaml}
                   placeholder="8.8.8.8, 8.8.4.4"
                 />
               </div>
+
+              <div className="flex flex-col gap-2 mt-2">
+  {/* Google IPv4 Checkbox */}
+  <div className="flex items-center gap-3">
+    <input
+      type="checkbox"
+      checked={useGoogleIPv4DNS}
+      onChange={(e) => {
+        setUseGoogleIPv4DNS(e.target.checked);
+        setDnsServers(prev => {
+          let dnsList = prev.split(',').map(dns => dns.trim()).filter(Boolean);
+          if (e.target.checked) {
+            dnsList.push('8.8.8.8', '8.8.4.4');
+          } else {
+            dnsList = dnsList.filter(dns => dns !== '8.8.8.8' && dns !== '8.8.4.4');
+          }
+          return dnsList.join(', ');
+        });
+      }}
+      className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded"
+    />
+    <label className="text-sm">Use Google Public DNS (IPv4: 8.8.8.8, 8.8.4.4)</label>
+  </div>
+
+  {/* Google IPv6 Checkbox */}
+  <div className="flex items-center gap-3">
+    <input
+      type="checkbox"
+      checked={useGoogleIPv6DNS}
+      onChange={(e) => {
+        setUseGoogleIPv6DNS(e.target.checked);
+        setDnsServers(prev => {
+          let dnsList = prev.split(',').map(dns => dns.trim()).filter(Boolean);
+          if (e.target.checked) {
+            dnsList.push('2001:4860:4860::8888', '2001:4860:4860::8844');
+          } else {
+            dnsList = dnsList.filter(dns => dns !== '2001:4860:4860::8888' && dns !== '2001:4860:4860::8844');
+          }
+          return dnsList.join(', ');
+        });
+      }}
+      className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded"
+    />
+    <label className="text-sm">Use Google Public DNS (IPv6: 2001:4860:4860::8888, 2001:4860:4860::8844)</label>
+  </div>
+</div>
 
               {/* Advanced Options */}
               <div className="border-t border-gray-700 pt-4">
