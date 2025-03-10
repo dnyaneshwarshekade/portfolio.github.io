@@ -77,6 +77,9 @@ export default function SupportPage() {
         <p className="text-gray-400 text-center">
           Simplifying server management tasks for Virtualizor.
         </p>
+        <p className="text-orange-500 font-semibold text-center">
+          ⚠️ Note – This is for internal use only and not for public use. If you found this URL, do not use it without consulting the Virtualizor Support Team.
+        </p>
       </div>
 
       {/* Main Content */}
