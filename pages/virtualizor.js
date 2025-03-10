@@ -20,6 +20,7 @@ import VlanConfigGenerator from "../components/virtualizor/VlanConfigGenerator";
 import OSISOList from "../components/virtualizor/OSISOList";
 import SSLChecker from "../components/virtualizor/SSLChecker";
 import TawkTo from "../components/virtualizor/TawkTo.js"; // Import the TawkTo component
+import DocManager from "../components/virtualizor/DocManager.js";
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
@@ -50,6 +51,7 @@ export default function SupportPage() {
     { id: "network", name: "Network KVM Bridge Generator", icon: <Network size={20} />, component: <NetworkConfigGenerator /> },
     { id: "vlan", name: "VLAN Config Generator", icon: <Network size={20} />, component: <VlanConfigGenerator /> },
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={20} />, component: <VirtualizorCommandGenerator /> },
+    { id: "docmanager", name: "Virtualizor Documents", icon: <FileText size={20} />, component: <DocManager /> },
     { id: "replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
     { id: "OSISOlist", name: "Download the ISO", icon: <Download size={20} />, component: <OSISOList /> },
@@ -164,7 +166,7 @@ export default function SupportPage() {
         {/* Main Content */}
         <div
           ref={contentRef}
-          className={`flex-1 bg-gray-850 rounded-xl p-6 shadow-md border border-gray-700 ${
+          className={`flex-1 bg-gray-850 rounded-xl  shadow border border-gray-700 overflow-auto  ${
             shouldScroll ? "overflow-auto" : "overflow-hidden"
           } ${isSidebarOpen ? "blur-background" : ""}`} // Apply blur class conditionally
         >
