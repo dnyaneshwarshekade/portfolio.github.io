@@ -1,7 +1,6 @@
-"use client";
 import { useEffect } from "react";
 
-const TawkTo: React.FC = () => {
+const TawkTo = () => {
   useEffect(() => {
     // Remove the old script if it exists
     const existingScript = document.querySelector('script[src*="embed.tawk.to"]');

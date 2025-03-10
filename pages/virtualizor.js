@@ -19,7 +19,7 @@ import PingTest from "../components/virtualizor/PingTest";
 import VlanConfigGenerator from "../components/virtualizor/VlanConfigGenerator";
 import OSISOList from "../components/virtualizor/OSISOList";
 import SSLChecker from "../components/virtualizor/SSLChecker";
-import TawkTo from "../components/Common/TawkTo"; // Import the TawkTo component
+import TawkTo from "../components/virtualizor/TawkTo.js"; // Import the TawkTo component
 
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
