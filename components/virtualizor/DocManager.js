@@ -7,7 +7,7 @@ const DocManager = () => {
   const [selectedDoc, setSelectedDoc] = useState(null);
   const [copyFeedback, setCopyFeedback] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 12; // Show more items per page
+  const itemsPerPage = 10;
 
   const filteredDocs = docsData.filter(doc =>
     doc.title.toLowerCase().includes(searchTerm.toLowerCase())
@@ -40,15 +40,15 @@ const DocManager = () => {
     setSelectedDoc(null);
   };
 
-  const handleCardClick = () => {
+  const handleOpenDoc = () => {
     if (selectedDoc) {
       window.open(selectedDoc.link, '_blank'); // Open link in a new tab
     }
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-gray-900 text-gray-100 p-6 overflow-hidden">
-      <div className="max-w-7xl mx-auto flex flex-col h-full w-full">
+    <div className="h-full w-full flex flex-col bg-gray-900 text-gray-100 p-6">
+      <div className="max-w-7xl mx-auto flex flex-col h-full">
         <header className="flex items-center gap-4 mb-4">
           <FileText className="text-blue-400 h-8 w-8" />
           <h1 className="text-2xl md:text-3xl font-bold">Document Manager</h1>
@@ -76,8 +76,7 @@ const DocManager = () => {
           {/* Left Panel - List of Documents */}
           <div className="flex-1 flex flex-col min-h-0">
             <div className="overflow-auto flex-1 pr-2">
-              {/* Responsive Grid Layout */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {currentDocs.map((doc) => (
                   <div
                     key={doc.title}
@@ -130,11 +129,11 @@ const DocManager = () => {
             </div>
           </div>
 
-          {/* Right Panel - Document Preview */}
+          {/* Right Panel - Terminal UI */}
           <div className="w-full md:w-1/3 bg-black p-5 rounded-xl border-2 border-gray-700 flex flex-col min-h-0">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3 text-blue-400">
-                <Link className="h-5 w-5" />
+                <FileText className="h-5 w-5" />
                 <h3 className="text-lg font-semibold">Document Preview</h3>
               </div>
               <button
@@ -149,25 +148,18 @@ const DocManager = () => {
             {selectedDoc ? (
               <div
                 className="flex-grow bg-gray-900/50 p-4 rounded-lg overflow-auto flex flex-col items-center justify-center cursor-pointer"
-                onClick={handleCardClick}
+                onClick={handleOpenDoc}
               >
-                {/* Favicon or Placeholder Image */}
-                <img
-                  src={`https://www.google.com/s2/favicons?domain=${new URL(selectedDoc.link).hostname}`}
-                  alt="Favicon"
-                  className="h-16 w-16 mb-4"
-                />
-                {/* Document Metadata */}
-                <h3 className="text-lg font-semibold text-blue-400">{selectedDoc.title}</h3>
-                <p className="text-sm text-gray-400 mt-2 break-all">{selectedDoc.link}</p>
-                <a
-                  href={selectedDoc.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:underline mt-4"
-                >
-                  Open in New Tab
-                </a>
+                {/* Terminal UI with Animation */}
+                <div className="flex flex-col items-center gap-4">
+                  <FileText className="h-16 w-16 text-blue-400 animate-bounce" /> {/* Document Icon with Animation */}
+                  <p className="text-gray-400 text-center">
+                    Click here to open the document
+                  </p>
+                  <div className="w-full bg-gray-800 p-3 rounded-lg text-green-400 font-mono text-sm">
+                    <code>{selectedDoc.link}</code>
+                  </div>
+                </div>
               </div>
             ) : (
               <div className="flex-grow flex items-center justify-center text-gray-400">
@@ -177,6 +169,7 @@ const DocManager = () => {
           </div>
         </div>
 
+        {/* Copy Feedback */}
         {copyFeedback && (
           <div className="fixed bottom-6 right-6 bg-gray-800 text-green-400 px-4 py-2 rounded-lg">
             {copyFeedback}
