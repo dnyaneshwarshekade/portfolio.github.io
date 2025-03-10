@@ -72,7 +72,7 @@ export default function SupportPage() {
   return (
     <div className="h-screen w-full flex flex-col bg-gray-900 text-white overflow-hidden">
       {/* Header */}
-      <div className="p-4 sm:p-6 flex-shrink-0">
+      <div className="p-4 sm: flex-shrink-0">
         <h1 className="text-2xl text-blue-400 text-center font-bold">
           Virtualizor Support Tools
         </h1>
