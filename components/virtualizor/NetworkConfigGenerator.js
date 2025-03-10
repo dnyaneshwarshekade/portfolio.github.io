@@ -203,6 +203,7 @@ ${routesAndGateway}${macYaml}
             <li>
               Verify: <code className="text-green-400">nmcli connection show if bridge name start with &apos;System eno1&apos; then need to type this into the interface</code>
             </li>
+            <li>Note: <code className="text-red-400">Dont Use ipv6 nameserver for AlmaLinux</code></li>
           </ol>
         </div>
         );
