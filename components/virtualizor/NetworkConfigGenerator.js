@@ -349,25 +349,30 @@ ${routesAndGateway}${macYaml}
 
   {/* Google IPv6 Checkbox */}
   <div className="flex items-center gap-3">
-    <input
-      type="checkbox"
-      checked={useGoogleIPv6DNS}
-      onChange={(e) => {
-        setUseGoogleIPv6DNS(e.target.checked);
-        setDnsServers(prev => {
-          let dnsList = prev.split(',').map(dns => dns.trim()).filter(Boolean);
-          if (e.target.checked) {
-            dnsList.push('2001:4860:4860::8888', '2001:4860:4860::8844');
-          } else {
-            dnsList = dnsList.filter(dns => dns !== '2001:4860:4860::8888' && dns !== '2001:4860:4860::8844');
-          }
-          return dnsList.join(', ');
-        });
-      }}
-      className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded"
-    />
-    <label className="text-sm">Use Google Public DNS (IPv6: 2001:4860:4860::8888, 2001:4860:4860::8844)</label>
-  </div>
+  <input
+    type="checkbox"
+    checked={useGoogleIPv6DNS}
+    onChange={(e) => {
+      setUseGoogleIPv6DNS(e.target.checked);
+      setDnsServers((prev) => {
+        let dnsList = prev.split(',').map((dns) => dns.trim()).filter(Boolean);
+        if (e.target.checked) {
+          dnsList.push('2001:4860:4860::8888', '2001:4860:4860::8844');
+        } else {
+          dnsList = dnsList.filter(
+            (dns) => dns !== '2001:4860:4860::8888' && dns !== '2001:4860:4860::8844'
+          );
+        }
+        return dnsList.join(', ');
+      });
+    }}
+    disabled={os === 'almalinux8'}
+    className="w-4 h-4 text-blue-500 bg-gray-700 border-gray-600 rounded disabled:opacity-50"
+  />
+  <label className={`text-sm ${os === 'almalinux8' ? 'opacity-50 cursor-not-allowed' : ''}`}>
+    Use Google Public DNS (IPv6: 2001:4860:4860::8888, 2001:4860:4860::8844)
+  </label>
+</div>
 </div>
 
               {/* Advanced Options */}
