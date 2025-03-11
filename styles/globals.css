@@ -82,3 +82,12 @@ body {
   background-color: #FFA500; /* Orange */
   color: white; /* Optional: Change text color */
 }
+
+@keyframes pulse-green {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); color: #10B981; }
+  100% { transform: scale(1); }
+}
+.animate-pulse-green {
+  animation: pulse-green 0.5s ease-in-out;
+}
