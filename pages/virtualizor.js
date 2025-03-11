@@ -1,33 +1,35 @@
 import { useState, useRef, useEffect } from "react";
-import { Settings, Network, FileText, Database, Terminal, Server, Search, Menu, Download } from "lucide-react";
+import { Settings, Network, FileText, Database, Terminal, Server, Search, Menu, Download, ChevronLeft, ChevronRight } from "lucide-react";
 
-import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator";
-import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator";
-import TicketManager from "../components/virtualizor/TicketManager";
-import IPDomainLookup from "../components/virtualizor/IPDomainLookup";
-import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide";
-import CronManager from "../components/virtualizor/CronManager";
-import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator";
-import PortChecker from "../components/virtualizor/PortChecker";
-import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI";
-import TextCompareEditor from "../components/virtualizor/TextCompareEditor";
-import NetworkTools from "../components/virtualizor/NetworkTools";
-import IPv4Calculator from "../components/virtualizor/IPv4Calculator";
-import IPv6Calculator from "../components/virtualizor/IPv6Calculator";
-import DNSLookup from "../components/virtualizor/DnsLookup";
-import PingTest from "../components/virtualizor/PingTest";
-import VlanConfigGenerator from "../components/virtualizor/VlanConfigGenerator";
-import OSISOList from "../components/virtualizor/OSISOList";
-import SSLChecker from "../components/virtualizor/SSLChecker";
-import TawkTo from "../components/virtualizor/TawkTo.js"; // Import the TawkTo component
+import NetworkConfigGenerator from "../components/virtualizor/NetworkConfigGenerator.js";
+import VirtualizorCommandGenerator from "../components/virtualizor/VirtualizorCommandGenerator.js";
+import TicketManager from "../components/virtualizor/TicketManager.js";
+import IPDomainLookup from "../components/virtualizor/IPDomainLookup.js";
+import MySqlRepairGuide from "../components/virtualizor/MySqlRepairGuide.js";
+import CronManager from "../components/virtualizor/CronManager.js";
+import PowerDNSConfigurator from "../components/virtualizor/PowerDNSConfigurator.js";
+import PortChecker from "../components/virtualizor/PortChecker.js";
+import VirtualizorAPI from "../components/virtualizor/VirtualizorAPI.js";
+import TextCompareEditor from "../components/virtualizor/TextCompareEditor.js";
+import NetworkTools from "../components/virtualizor/NetworkTools.js";
+import IPv4Calculator from "../components/virtualizor/IPv4Calculator.js";
+import IPv6Calculator from "../components/virtualizor/IPv6Calculator.js";
+import DNSLookup from "../components/virtualizor/DnsLookup.js";
+import PingTest from "../components/virtualizor/PingTest.js";
+import VlanConfigGenerator from "../components/virtualizor/VlanConfigGenerator.js";
+import OSISOList from "../components/virtualizor/OSISOList.js";
+import SSLChecker from "../components/virtualizor/SSLChecker.js";
+import TawkTo from "../components/virtualizor/TawkTo.js";
 import DocManager from "../components/virtualizor/DocManager.js";
 import AIChatAgents from "../components/virtualizor/AIChatAgents.js";
+
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
   const [networkingTool, setNetworkingTool] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [shouldScroll, setShouldScroll] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true); // Sidebar is open by default on desktop
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false); // Collapsed state for desktop
   const contentRef = useRef(null);
 
   const tools = [
@@ -72,7 +74,7 @@ export default function SupportPage() {
   return (
     <div className="h-screen w-full flex flex-col bg-gray-900 text-white overflow-hidden">
       {/* Header */}
-      <div className="p-4 sm: flex-shrink-0">
+      <div className="p-4 sm:flex-shrink-0">
         <h1 className="text-2xl text-blue-400 text-center font-bold">
           Virtualizor Support Tools
         </h1>
@@ -104,15 +106,23 @@ export default function SupportPage() {
 
         {/* Sidebar */}
         <div
-          className={`fixed md:relative w-64 bg-gray-850 p-4 shadow-lg flex flex-col transform transition-transform duration-300 ease-in-out sidebar ${
+          className={`fixed md:relative w-64 bg-gray-850 p-4 shadow-lg flex flex-col transform transition-all duration-300 ease-in-out sidebar ${
             isSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-          }`}
+          } ${isSidebarCollapsed ? "md:w-20" : "md:w-64"}`} // Collapsed state for desktop
           style={{ height: "calc(100vh - 8rem)" }}
         >
+          {/* Sidebar Toggle Button for Desktop */}
+          <button
+            className="hidden md:block absolute -right-3 top-4 p-2 bg-gray-800 rounded-full z-50"
+            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+          >
+            {isSidebarCollapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+          </button>
+
           {/* Sidebar content */}
           <div className="flex-shrink-0">
-            <h2 className="text-lg text-white font-semibold mb-4">Tools</h2>
-            <div className="relative mb-4">
+            <h2 className={`text-lg text-white font-semibold mb-4 ${isSidebarCollapsed ? "hidden" : "block"}`}>Tools</h2>
+            <div className={`relative mb-4 ${isSidebarCollapsed ? "hidden" : "block"}`}>
               <Search className="absolute left-3 top-3 text-gray-400" size={20} />
               <input
                 type="text"
@@ -124,7 +134,7 @@ export default function SupportPage() {
 
             {/* Networking Tools Dropdown */}
             {selectedTool === "networking" && (
-              <div className="mb-4">
+              <div className={`mb-4 ${isSidebarCollapsed ? "hidden" : "block"}`}>
                 <h3 className="text-gray-400 text-sm font-semibold">Select Networking Tool:</h3>
                 <select
                   className="w-full mt-2 p-2 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -157,7 +167,7 @@ export default function SupportPage() {
                 ${selectedTool === tool.id ? "bg-blue-600 text-white shadow-lg scale-105" : "text-gray-400 hover:bg-gray-700 hover:scale-105"}`}
               >
                 {tool.icon}
-                <span>{tool.name}</span>
+                <span className={`${isSidebarCollapsed ? "hidden" : "block"}`}>{tool.name}</span>
               </li>
             ))}
           </ul>
@@ -166,9 +176,9 @@ export default function SupportPage() {
         {/* Main Content */}
         <div
           ref={contentRef}
-          className={`flex-1 bg-gray-850 rounded-xl  shadow border border-gray-700 overflow-auto  ${
+          className={`flex-1 bg-gray-850 rounded-xl shadow border border-gray-700 overflow-auto ${
             shouldScroll ? "overflow-auto" : "overflow-hidden"
-          } ${isSidebarOpen ? "blur-background" : ""}`} // Apply blur class conditionally
+          } ${isSidebarOpen ? "" : ""}`} // Apply blur class conditionally
         >
           <div className="w-full h-full">
             {tools.find((tool) => tool.id === selectedTool)?.component}

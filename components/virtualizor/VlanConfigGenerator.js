@@ -290,7 +290,7 @@ iface Vbr0 inet manual
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
+    <div className="min-h-screen bg-gray-900 text-gray-100 ">
       <div className="max-w-6xl mx-auto">
         <header className="flex flex-col md:flex-row items-center justify-between bg-gray-800 p-4 rounded-xl mb-6 gap-4">
           <div className="flex items-center gap-3">
