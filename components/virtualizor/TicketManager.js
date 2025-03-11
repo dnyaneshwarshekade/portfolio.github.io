@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ClipboardIcon } from '@heroicons/react/24/outline';
 import { Book, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
-import { LanguageTool } from 'language-tool-node'; // Grammar checker library
+// import { LanguageTool } from 'language-tool-node'; // Grammar checker library
 
 const TicketManager = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -14,7 +14,7 @@ const TicketManager = () => {
   const ticketsPerPage = 10;
 
   // Initialize LanguageTool
-  const languageTool = new LanguageTool();
+  // const languageTool = new LanguageTool();
 
   useEffect(() => {
     const loadTickets = async () => {
