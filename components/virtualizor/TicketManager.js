@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ClipboardIcon } from '@heroicons/react/24/outline';
 import { Book, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { LanguageTool } from 'language-tool-node'; // Grammar checker library
 
 const TicketManager = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -9,7 +10,11 @@ const TicketManager = () => {
   const [copied, setCopied] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [editedBody, setEditedBody] = useState('');
+  const [grammarErrors, setGrammarErrors] = useState([]); // Store grammar errors
   const ticketsPerPage = 10;
+
+  // Initialize LanguageTool
+  const languageTool = new LanguageTool();
 
   useEffect(() => {
     const loadTickets = async () => {
@@ -57,6 +62,28 @@ const TicketManager = () => {
     copyToClipboard(editedBody);
   };
 
+  // Grammar check function
+  const checkGrammar = async () => {
+    try {
+      const matches = await languageTool.check(editedBody);
+      setGrammarErrors(matches);
+    } catch (error) {
+      console.error('Error checking grammar:', error);
+    }
+  };
+
+  // Highlight grammar errors in the textarea
+  const highlightErrors = (text, errors) => {
+    let highlightedText = text;
+    errors.forEach((error) => {
+      const { offset, length, message } = error;
+      const errorText = text.slice(offset, offset + length);
+      const highlightedError = `<span class="bg-red-500 text-white" title="${message}">${errorText}</span>`;
+      highlightedText = highlightedText.replace(errorText, highlightedError);
+    });
+    return highlightedText;
+  };
+
   return (
     <div className="p-4 max-w-6xl mx-auto text-white bg-gray-900 min-h-screen">
       {copied && (
@@ -100,6 +127,7 @@ const TicketManager = () => {
             onClick={() => {
               setSelectedTicket(ticket);
               setEditedBody(ticket.body);
+              setGrammarErrors([]); // Clear grammar errors when selecting a new ticket
             }}
           >
             <div className="font-medium text-lg">{ticket.subject}</div>
@@ -155,6 +183,19 @@ const TicketManager = () => {
               onChange={(e) => setEditedBody(e.target.value)}
               rows={10}
             />
+            {/* Display grammar errors */}
+            {grammarErrors.length > 0 && (
+              <div className="mb-4">
+                <h3 className="text-lg font-semibold">Grammar Errors:</h3>
+                <ul className="list-disc pl-6">
+                  {grammarErrors.map((error, index) => (
+                    <li key={index} className="text-sm text-red-400">
+                      {error.message}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div className="flex gap-2">
               <button
                 className="flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
@@ -162,6 +203,12 @@ const TicketManager = () => {
               >
                 <ClipboardIcon className="h-5 w-5" />
                 Copy Edited Text
+              </button>
+              <button
+                className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600"
+                onClick={checkGrammar}
+              >
+                Check Grammar
               </button>
               <button
                 className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600"
