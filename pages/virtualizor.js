@@ -21,7 +21,7 @@ import OSISOList from "../components/virtualizor/OSISOList";
 import SSLChecker from "../components/virtualizor/SSLChecker";
 import TawkTo from "../components/virtualizor/TawkTo.js"; // Import the TawkTo component
 import DocManager from "../components/virtualizor/DocManager.js";
-
+import AIChatAgents from "../components/virtualizor/AIChatAgents.js";
 export default function SupportPage() {
   const [selectedTool, setSelectedTool] = useState("networking");
   const [networkingTool, setNetworkingTool] = useState("all");
@@ -57,7 +57,7 @@ export default function SupportPage() {
     { id: "OSISOlist", name: "Download the ISO", icon: <Download size={20} />, component: <OSISOList /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={20} />, component: <CronManager /> },
     { id: "powerdns", name: "PowerDNS Configurator", icon: <Server size={20} />, component: <PowerDNSConfigurator /> },
-    { id: "api", name: "Virtualizor API Tester", icon: <Terminal size={20} />, component: <VirtualizorAPI /> },
+    { id: "aichat", name: "AI chats", icon: <Terminal size={20} />, component: <AIChatAgents /> },
     { id: "textcompare", name: "Text Compare Editor", icon: <Search size={20} />, component: <TextCompareEditor /> },
   ];
 
