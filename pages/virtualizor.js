@@ -52,7 +52,7 @@ export default function SupportPage() {
     { id: "vlan", name: "VLAN Config Generator", icon: <Network size={20} />, component: <VlanConfigGenerator /> },
     { id: "settings", name: "Virtualizor Installation Commands Generator", icon: <Terminal size={20} />, component: <VirtualizorCommandGenerator /> },
     { id: "docmanager", name: "Virtualizor Documents", icon: <FileText size={20} />, component: <DocManager /> },
-    { id: "replies", name: "Common Ticket Replies", icon: <FileText size={20} />, component: <TicketManager /> },
+    { id: "replies", name: "Ticket Reply Template manager", icon: <FileText size={20} />, component: <TicketManager /> },
     { id: "mysql", name: "MySQL Repair Guide", icon: <Database size={20} />, component: <MySqlRepairGuide /> },
     { id: "OSISOlist", name: "Download the ISO", icon: <Download size={20} />, component: <OSISOList /> },
     { id: "cron", name: "Cron Manager", icon: <Settings size={20} />, component: <CronManager /> },
