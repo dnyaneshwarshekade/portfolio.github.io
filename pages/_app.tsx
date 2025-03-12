@@ -18,9 +18,9 @@ const App = ({ Component, pageProps }: AppProps) => {
       <ThemeProvider>
         <Component {...pageProps} />
 
-        <NoSSR>
+        {/* <NoSSR>
           <Navigation />
-        </NoSSR>
+        </NoSSR> */}
       </ThemeProvider>
     </>
   );

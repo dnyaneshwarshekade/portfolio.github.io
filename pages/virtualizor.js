@@ -1,4 +1,4 @@
-import VirtualizorEmbed from "../components/virtualizor/VirtualizorEmbed";
+import VirtualizorEmbed from "./components/VirtualizorEmbed";
 
 function App() {
   return (
