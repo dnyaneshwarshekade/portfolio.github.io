@@ -4,7 +4,6 @@ import NoSSR from "components/NoSSR";
 import useWindowDimensions, { Breakpoints } from "hooks/useWindowDimensions";
 import Image from "next/image";
 
-
 const Header: React.FC = () => {
   const { width } = useWindowDimensions();
   const isDesktop = width > Breakpoints.md; // Desktop screen check
@@ -15,7 +14,14 @@ const Header: React.FC = () => {
       className="min-h-screen flex flex-col items-center justify-center gap-6 px-6 sm:px-8 text-center"
     >
       {/* Logo */}
-      <Image src="/images/logo.png" width={400} height={100} alt="Dnyaneshwar Shekade" priority />
+      <Image
+        src="/images/logo.png"
+        width={400}
+        height={100}
+        alt="Dnyaneshwar Shekade"
+        priority
+        className="w-full max-w-[400px] h-auto"
+      />
 
       {/* Hidden text for SEO */}
       <h1 className="sr-only">
@@ -26,11 +32,11 @@ const Header: React.FC = () => {
         Mumbai, India & Beed, Maharashtra
       </h1>
 
-      {/* GitHub Profile & Ingredients (Side by Side on Desktop, Stacked on Mobile) */}
-      <div className={`w-full flex flex-col ${isDesktop ? "md:flex-row justify-center gap-8" : "items-center"}`}>
+      {/* Ingredients Component */}
+      <div className="w-full max-w-4xl">
         <NoSSR>
+          <Ingredients />
         </NoSSR>
-        <Ingredients />
       </div>
 
       {/* Social Profiles */}
