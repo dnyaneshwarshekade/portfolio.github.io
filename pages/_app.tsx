@@ -7,8 +7,11 @@ import NoSSR from "components/NoSSR";
 import ThemeProvider from "contexts/ThemeProvider";
 import type { AppProps } from "next/app";
 import Head from "next/head";
+import { useRouter } from "next/router";
 
 const App = ({ Component, pageProps }: AppProps) => {
+  const router = useRouter();
+
   return (
     <>
       <Head>
@@ -18,9 +21,11 @@ const App = ({ Component, pageProps }: AppProps) => {
       <ThemeProvider>
         <Component {...pageProps} />
 
-        <NoSSR>
-          <Navigation />
-        </NoSSR>
+        {router.pathname === "/" && (
+          <NoSSR>
+            <Navigation />
+          </NoSSR>
+        )}
       </ThemeProvider>
     </>
   );
