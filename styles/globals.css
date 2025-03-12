@@ -91,3 +91,43 @@ body {
 .animate-pulse-green {
   animation: pulse-green 0.5s ease-in-out;
 }
+
+:root {
+  /* Dark Theme */
+  --terminal-bg-dark: #1e1e1e;
+  --terminal-text-dark: #ffffff;
+  --terminal-green-dark: #4caf50;
+  --terminal-blue-dark: #2196f3;
+  --terminal-red-dark: #f44336;
+  --terminal-yellow-dark: #ffeb3b;
+  --terminal-gray-dark: #9e9e9e;
+
+  /* Light Theme */
+  --terminal-bg-light: #ffffff;
+  --terminal-text-light: #000000;
+  --terminal-green-light: #388e3c;
+  --terminal-blue-light: #1976d2;
+  --terminal-red-light: #d32f2f;
+  --terminal-yellow-light: #fbc02d;
+  --terminal-gray-light: #757575;
+}
+
+[data-theme="dark"] {
+  --terminal-bg: var(--terminal-bg-dark);
+  --terminal-text: var(--terminal-text-dark);
+  --terminal-green: var(--terminal-green-dark);
+  --terminal-blue: var(--terminal-blue-dark);
+  --terminal-red: var(--terminal-red-dark);
+  --terminal-yellow: var(--terminal-yellow-dark);
+  --terminal-gray: var(--terminal-gray-dark);
+}
+
+[data-theme="light"] {
+  --terminal-bg: var(--terminal-bg-light);
+  --terminal-text: var(--terminal-text-light);
+  --terminal-green: var(--terminal-green-light);
+  --terminal-blue: var(--terminal-blue-light);
+  --terminal-red: var(--terminal-red-light);
+  --terminal-yellow: var(--terminal-yellow-light);
+  --terminal-gray: var(--terminal-gray-light);
+}

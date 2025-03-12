@@ -4,6 +4,7 @@ import Typewriter from "typewriter-effect";
 const Ingredients = () => {
   const [loading, setLoading] = useState(false);
   const [loadCompleted, setLoadCompleted] = useState(false);
+  const [theme, setTheme] = useState("dark");
 
   const handleLoadClick = () => {
     if (loadCompleted) {
@@ -20,23 +21,46 @@ const Ingredients = () => {
     }
   };
 
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"));
+  };
+
   return (
-    <div className="flex flex-col md:flex-row w-full max-w-4xl mx-auto text-white font-mono text-center gap-6 md:gap-8">
-      {/* Left Side - Text Content */}
-      <div className="w-full md:w-1/2">
+    <div className="flex flex-col md:flex-row w-full max-w-4xl mx-auto text-white font-mono gap-6 md:gap-8" data-theme={theme}>
+      {/* Left Side - Terminal UI */}
+      <div className="w-full md:w-1/2 bg-[var(--terminal-bg)] p-6 rounded-lg border border-gray-700 shadow-2xl">
+        {/* Terminal Header */}
+        <div className="flex items-center gap-2 mb-4">
+          {/* Clickable Circles to Toggle Theme */}
+          <div
+            className="w-3 h-3 bg-red-400 rounded-full cursor-pointer"
+            onClick={toggleTheme}
+          ></div>
+          <div
+            className="w-3 h-3 bg-yellow-400 rounded-full cursor-pointer"
+            onClick={toggleTheme}
+          ></div>
+          <div
+            className="w-3 h-3 bg-green-400 rounded-full cursor-pointer"
+            onClick={toggleTheme}
+          ></div>
+          <div className="text-sm text-[var(--terminal-text)] ml-2">bash</div>
+        </div>
+
+        {/* Terminal Content */}
         <code className="block text-sm leading-loose">
           <Typewriter
-            options={{ delay: 20 }}
+            options={{ delay: 20, cursor: "▋" }}
             onInit={(typewriter) => {
               typewriter
                 .pauseFor(1000)
-                .typeString("<span class='text-green-400'>dnyaneshwar@linux:</span>")
-                .typeString("<span class='text-blue-400'>~$</span> cat /etc/dnyaneshwar-release<br>")
+                .typeString("<span class='text-[var(--terminal-green)]'>dnyaneshwar@linux:</span>")
+                .typeString("<span class='text-[var(--terminal-blue)]'>~$</span> cat /etc/dnyaneshwar-release<br>")
                 .pauseFor(250)
-                .typeString("<span class='text-gray-300'>🖥️ Expert in:</span><br>")
-                .typeString("<span class='text-red-400'>- Cloud Computing (AWS, GCP)</span><br>")
-                .typeString("<span class='text-red-400'>- Linux Security & Hardening</span><br>")
-                .typeString("<span class='text-red-400'>- DevOps (Docker, Kubernetes)</span><br>")
+                .typeString("<span class='text-[var(--terminal-gray)]'>🖥️ Expert in:</span><br>")
+                .typeString("<span class='text-[var(--terminal-red)]'>- Cloud Computing (AWS, GCP)</span><br>")
+                .typeString("<span class='text-[var(--terminal-red)]'>- Linux Security & Hardening</span><br>")
+                .typeString("<span class='text-[var(--terminal-red)]'>- DevOps (Docker, Kubernetes)</span><br>")
                 .start();
             }}
           />
@@ -46,16 +70,16 @@ const Ingredients = () => {
         <div
           className={`mt-4 px-4 py-2 rounded-md text-xs sm:text-sm font-semibold border cursor-pointer transition-all duration-500 ease-in-out ${
             loadCompleted
-              ? "bg-green-500 text-white border-green-700"
+              ? "bg-[var(--terminal-green)] text-white border-[var(--terminal-green)]"
               : loading
-              ? "bg-yellow-500 text-black border-yellow-700"
-              : "bg-gray-700 text-gray-300 border-gray-500 hover:bg-gray-600"
+              ? "bg-[var(--terminal-yellow)] text-black border-[var(--terminal-yellow)]"
+              : "bg-[var(--terminal-bg)] text-[var(--terminal-text)] border-[var(--terminal-gray)] hover:bg-[var(--terminal-gray)]"
           }`}
           onClick={handleLoadClick}
           onMouseEnter={handleMouseEnter}
         >
           {loadCompleted
-            ? "✅ Another Ubuntu Portfolio Loaded! Click to visit"
+            ? "✅ Ubuntu Portfolio Loaded! Click to visit"
             : loading
             ? "⏳ Loading Ubuntu... Please wait"
             : "▶️ Click here to Load Ubuntu Portfolio"}
@@ -66,7 +90,7 @@ const Ingredients = () => {
       <div className="w-full md:w-1/2 flex items-center justify-center">
         <img
           src="/images/manCoding.png"
-          alt="Mang"
+          alt="Server Engineer"
           className="max-w-full h-auto rounded-lg shadow-lg"
         />
       </div>
