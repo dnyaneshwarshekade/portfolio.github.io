@@ -1,8 +1,13 @@
 import { useState } from "react";
 import Typewriter from "typewriter-effect";
 import clsx from "clsx";
+import { FaUbuntu, FaFilePdf } from "react-icons/fa";
 
-const Ingredients = () => {
+type IngredientsProps = {
+  onResumeClick?: () => void;
+};
+
+const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
   const [loading, setLoading] = useState(false);
   const [loadCompleted, setLoadCompleted] = useState(false);
   const [theme, setTheme] = useState("dark");
@@ -69,40 +74,60 @@ const Ingredients = () => {
           />
         </code>
 
-        {/* Loading Button - Styled like the Button component */}
-        <div className="flex mt-6">
-          <div className="relative cursor-pointer transition-all duration-300">
-            <div
-              className={clsx(
-                "relative z-10 px-6 py-2 rounded-sm flex items-center justify-center top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1",
-                loadCompleted
-                  ? "bg-[var(--terminal-green)] text-white"
-                  : loading
-                  ? "bg-[var(--terminal-yellow)] text-black"
-                  : "bg-[var(--terminal-bg)] text-[var(--terminal-text)]"
-              )}
-              onClick={handleLoadClick}
-              onMouseEnter={handleMouseEnter}
-            >
-              <span className="font-bold text-xs sm:text-sm">
-                {loadCompleted
-                  ? "✅ Ubuntu Portfolio Loaded! Click to visit"
-                  : loading
-                  ? "⏳ Loading Ubuntu... Please wait"
-                  : "▶️ Click here to Load Ubuntu Portfolio"}
-              </span>
+        {/* Button Container */}
+        <div className="flex flex-col sm:flex-row gap-4 mt-6">
+          {/* Loading Button - Styled like the Button component */}
+          <div className="flex flex-1">
+            <div className="relative cursor-pointer transition-all duration-300 w-full">
+              <div
+                className={clsx(
+                  "relative z-10 px-4 py-2 rounded-sm flex items-center justify-center gap-2 top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1 w-full",
+                  loadCompleted
+                    ? "bg-[var(--terminal-green)] text-white"
+                    : loading
+                    ? "bg-[var(--terminal-yellow)] text-black"
+                    : "bg-[var(--terminal-bg)] text-[var(--terminal-text)]"
+                )}
+                onClick={handleLoadClick}
+                onMouseEnter={handleMouseEnter}
+              >
+                <FaUbuntu size={16} />
+                <span className="font-bold text-xs sm:text-sm whitespace-nowrap">
+                  {loadCompleted
+                    ? "Ubuntu Portfolio Loaded!"
+                    : loading
+                    ? "Loading Ubuntu..."
+                    : "Load Ubuntu Portfolio"}
+                </span>
+              </div>
+              <div 
+                className={clsx(
+                  "w-full h-full rounded-sm absolute top-1 left-1 border-2",
+                  loadCompleted
+                    ? "border-[var(--terminal-green)]"
+                    : loading
+                    ? "border-[var(--terminal-yellow)]"
+                    : "border-[var(--terminal-gray)]"
+                )} 
+              />
             </div>
-            <div 
-              className={clsx(
-                "w-full h-full rounded-sm absolute top-1 left-1 border-2",
-                loadCompleted
-                  ? "border-[var(--terminal-green)]"
-                  : loading
-                  ? "border-[var(--terminal-yellow)]"
-                  : "border-[var(--terminal-gray)]"
-              )} 
-            />
           </div>
+
+          {/* Resume Button */}
+          {onResumeClick && (
+            <div className="flex flex-1">
+              <div className="relative cursor-pointer transition-all duration-300 w-full">
+                <div
+                  className="relative z-10 px-4 py-2 rounded-sm flex items-center justify-center gap-2 bg-red-600 text-white top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1 w-full"
+                  onClick={onResumeClick}
+                >
+                  <FaFilePdf size={16} />
+                  <span className="font-bold text-xs sm:text-sm whitespace-nowrap">View Resume</span>
+                </div>
+                <div className="w-full h-full rounded-sm absolute top-1 left-1 border-2 border-red-600" />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
