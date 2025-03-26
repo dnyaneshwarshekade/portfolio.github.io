@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Typewriter from "typewriter-effect";
+import clsx from "clsx";
 
 const Ingredients = () => {
   const [loading, setLoading] = useState(false);
@@ -9,11 +10,13 @@ const Ingredients = () => {
   const handleLoadClick = () => {
     if (loadCompleted) {
       window.location.href = "https://dnyaneshwarshekade.github.io/portfolio";
+    } else if (!loading) {
+      handleMouseEnter();
     }
   };
 
   const handleMouseEnter = () => {
-    if (!loadCompleted) {
+    if (!loadCompleted && !loading) {
       setLoading(true);
       setTimeout(() => {
         setLoadCompleted(true);
@@ -33,15 +36,15 @@ const Ingredients = () => {
         <div className="flex items-center gap-2 mb-4">
           {/* Clickable Circles to Toggle Theme */}
           <div
-            className="w-3 h-3 bg-red-400 rounded-full cursor-pointer"
+            className="w-3 h-3 bg-red-400 rounded-full cursor-pointer transition-all duration-300 hover:scale-105"
             onClick={toggleTheme}
           ></div>
           <div
-            className="w-3 h-3 bg-yellow-400 rounded-full cursor-pointer"
+            className="w-3 h-3 bg-yellow-400 rounded-full cursor-pointer transition-all duration-300 hover:scale-105"
             onClick={toggleTheme}
           ></div>
           <div
-            className="w-3 h-3 bg-green-400 rounded-full cursor-pointer"
+            className="w-3 h-3 bg-green-400 rounded-full cursor-pointer transition-all duration-300 hover:scale-105"
             onClick={toggleTheme}
           ></div>
           <div className="text-sm text-[var(--terminal-text)] ml-2">bash</div>
@@ -66,23 +69,40 @@ const Ingredients = () => {
           />
         </code>
 
-        {/* Loading Button */}
-        <div
-          className={`mt-4 px-4 py-2 rounded-md text-xs sm:text-sm font-semibold border cursor-pointer transition-all duration-500 ease-in-out ${
-            loadCompleted
-              ? "bg-[var(--terminal-green)] text-white border-[var(--terminal-green)]"
-              : loading
-              ? "bg-[var(--terminal-yellow)] text-black border-[var(--terminal-yellow)]"
-              : "bg-[var(--terminal-bg)] text-[var(--terminal-text)] border-[var(--terminal-gray)] hover:bg-[var(--terminal-gray)]"
-          }`}
-          onClick={handleLoadClick}
-          onMouseEnter={handleMouseEnter}
-        >
-          {loadCompleted
-            ? "✅ Ubuntu Portfolio Loaded! Click to visit"
-            : loading
-            ? "⏳ Loading Ubuntu... Please wait"
-            : "▶️ Click here to Load Ubuntu Portfolio"}
+        {/* Loading Button - Styled like the Button component */}
+        <div className="flex mt-6">
+          <div className="relative cursor-pointer transition-all duration-300">
+            <div
+              className={clsx(
+                "relative z-10 px-6 py-2 rounded-sm flex items-center justify-center top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1",
+                loadCompleted
+                  ? "bg-[var(--terminal-green)] text-white"
+                  : loading
+                  ? "bg-[var(--terminal-yellow)] text-black"
+                  : "bg-[var(--terminal-bg)] text-[var(--terminal-text)]"
+              )}
+              onClick={handleLoadClick}
+              onMouseEnter={handleMouseEnter}
+            >
+              <span className="font-bold text-xs sm:text-sm">
+                {loadCompleted
+                  ? "✅ Ubuntu Portfolio Loaded! Click to visit"
+                  : loading
+                  ? "⏳ Loading Ubuntu... Please wait"
+                  : "▶️ Click here to Load Ubuntu Portfolio"}
+              </span>
+            </div>
+            <div 
+              className={clsx(
+                "w-full h-full rounded-sm absolute top-1 left-1 border-2",
+                loadCompleted
+                  ? "border-[var(--terminal-green)]"
+                  : loading
+                  ? "border-[var(--terminal-yellow)]"
+                  : "border-[var(--terminal-gray)]"
+              )} 
+            />
+          </div>
         </div>
       </div>
 
@@ -91,7 +111,7 @@ const Ingredients = () => {
         <img
           src="/images/manCoding.png"
           alt="Server Engineer"
-          className="max-w-full h-auto rounded-lg shadow-lg"
+          className="max-w-full h-auto rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl"
         />
       </div>
     </div>
