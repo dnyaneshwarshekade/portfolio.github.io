@@ -56,7 +56,7 @@ const Header: React.FC = () => {
             <div className="mt-4 flex justify-end">
               <button 
                 onClick={() => setShowResumeModal(false)}
-                className="relative z-10 px-4 py-2 rounded-sm bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 font-bold transition-all duration-300 hover:top-0.5 hover:left-0.5"
+                className="relative  px-4 py-2 rounded-sm bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 font-bold transition-all duration-300 hover:top-0.5 hover:left-0.5"
               >
                 Close
               </button>
