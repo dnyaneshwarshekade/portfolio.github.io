@@ -7,6 +7,9 @@ type Props = {
   disabled?: boolean;
   className?: string;
   onClick: () => void;
+  href?: string;
+  target?: string;
+  rel?: string;
 };
 
 const Button: React.FC<React.PropsWithChildren<Props>> = ({
@@ -15,12 +18,38 @@ const Button: React.FC<React.PropsWithChildren<Props>> = ({
   className,
   disabled = false,
   icon: Icon = BiLinkExternal,
+  href,
+  target,
+  rel,
 }) => {
+  const handleClick = () => {
+    if (!disabled && onClick) {
+      onClick();
+    }
+    
+    if (!disabled && href) {
+      if (target === '_blank') {
+        window.open(href, '_blank', rel ? `${rel}` : 'noreferrer');
+      } else {
+        window.location.href = href;
+      }
+    }
+  };
+
+  const ButtonContent = () => (
+    <>
+      {Icon && <Icon size={16} />}
+      <span className="font-bold">{children}</span>
+    </>
+  );
+
   return (
     <div className={clsx("flex", className)}>
       <div
-        className={clsx("relative cursor-pointer", { "cursor-not-allowed opacity-75": disabled })}
-        onClick={disabled ? () => {} : onClick}
+        className={clsx("relative cursor-pointer transition-all duration-300", { 
+          "cursor-not-allowed opacity-75": disabled 
+        })}
+        onClick={handleClick}
       >
         <div
           className={clsx(
@@ -28,8 +57,7 @@ const Button: React.FC<React.PropsWithChildren<Props>> = ({
             { "hover:top-0 hover:left-0 active:top-0 active:left-0": disabled }
           )}
         >
-          {Icon && <Icon fontSize={16} />}
-          <span className="font-bold">{children}</span>
+          <ButtonContent />
         </div>
 
         <div className="w-full h-full rounded-sm absolute top-1 left-1 border-2 border-neutral-900 dark:border-neutral-50" />
