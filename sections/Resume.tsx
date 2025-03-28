@@ -103,7 +103,14 @@ const Resume = () => {
               <Button 
                 as="a"
                 href="/Dnyaneshwar's-Resume.pdf" 
-                download="Dnyaneshwar_Shekade_Resume.pdf"
+                download={`Dnyaneshwar_Sheakde_${new Date().toLocaleDateString('en-US', {
+                  day: '2-digit',
+                  month: 'short',
+                  // year: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  hour12: false
+                }).replace(/,/g, '').replace(/:/g, '').replace(/ /g, '')}.pdf`}
                 className="flex items-center"
                 icon={FaFilePdf}
               >
