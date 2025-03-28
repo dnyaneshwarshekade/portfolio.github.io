@@ -1,5 +1,6 @@
 import certificationsList from "data/certifications";
 import { MdChevronRight } from "react-icons/md";
+import { FiExternalLink } from "react-icons/fi";
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
 
@@ -25,9 +26,9 @@ const Certifications = () => (
               href={certification.certificateLink} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-orange-500 hover:underline"
+              className="text-orange-500 hover:underline flex items-center gap-1"
             >
-              View Certificate
+              View Certificate <FiExternalLink className="inline-block" />
             </a>
           </div>
         </div>
