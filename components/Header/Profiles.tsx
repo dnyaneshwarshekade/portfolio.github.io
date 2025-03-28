@@ -73,7 +73,7 @@ const Profiles: React.FC = () => (
                 target="_blank"
                 rel="noreferrer"
                 className={clsx(
-                  "relative  flex items-center space-x-2 px-4 py-2 rounded-sm text-white top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1",
+                  "relative z-10 flex items-center space-x-2 px-4 py-2 rounded-sm text-white top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1",
                   className
                 )}
               >
