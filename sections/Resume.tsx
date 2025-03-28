@@ -3,6 +3,8 @@ import links from "data/links";
 import { useState, useEffect } from "react";
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
+import { FaFilePdf } from "react-icons/fa";
+import { FiX } from "react-icons/fi";
 
 const Resume = () => {
   const [showResumeModal, setShowResumeModal] = useState(false);
@@ -61,7 +63,7 @@ const Resume = () => {
           </div>
 
           <div>
-            <Button onClick={handleResumeAction}>View and Download Resume</Button>
+            <Button onClick={handleResumeAction} icon={FaFilePdf}>View and Download Resume</Button>
           </div>
         </div>
       </div>
@@ -103,14 +105,11 @@ const Resume = () => {
                 href="/Dnyaneshwar's-Resume.pdf" 
                 download="Dnyaneshwar_Shekade_Resume.pdf"
                 className="flex items-center"
+                icon={FaFilePdf}
               >
-                {/* <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13l-3 3m0 0l-3-3m3 3V8" />
-                </svg> */}
                 Download Resume
               </Button>
-              <Button onClick={() => setShowResumeModal(false)}>Close</Button>
+              <Button onClick={() => setShowResumeModal(false)} icon={FiX}>Close</Button>
             </div>
           </div>
         </div>
