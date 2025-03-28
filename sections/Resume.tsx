@@ -62,8 +62,17 @@ const Resume = () => {
             </h4>
           </div>
 
-          <div>
-            <Button onClick={handleResumeAction} icon={FaFilePdf}>View and Download Resume</Button>
+          <div className="flex flex-1">
+            <div className="relative cursor-pointer transition-all duration-300 w-full">
+              <div
+                className="relative z-10 px-4 py-2 rounded-sm flex items-center justify-center gap-2 bg-red-600 text-white top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1 w-full"
+                onClick={handleResumeAction}
+              >
+                <FaFilePdf size={16} />
+                <span className="font-bold text-xs sm:text-sm whitespace-nowrap">View and Download Resume</span>
+              </div>
+              <div className="w-full h-full rounded-sm absolute top-1 left-1 border-2 border-red-600" />
+            </div>
           </div>
         </div>
       </div>
@@ -80,15 +89,16 @@ const Resume = () => {
           <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg w-11/12 md:w-3/4 lg:w-1/2 max-h-[90vh] overflow-hidden flex flex-col">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold dark:text-white">Resume</h2>
-              <button 
-                onClick={() => setShowResumeModal(false)}
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-white"
-                aria-label="Close modal"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+              <div className="relative cursor-pointer transition-all duration-300">
+                <div
+                  className="relative z-10 p-2 rounded-sm flex items-center justify-center bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1"
+                  onClick={() => setShowResumeModal(false)}
+                  aria-label="Close modal"
+                >
+                  <FiX className="h-5 w-5" />
+                </div>
+                <div className="w-full h-full rounded-sm absolute top-1 left-1 border-2 border-gray-300 dark:border-gray-600" />
+              </div>
             </div>
             <div className="flex-grow overflow-hidden">
               <iframe
@@ -100,23 +110,35 @@ const Resume = () => {
               />
             </div>
             <div className="mt-4 flex justify-between items-center">
-              <Button 
-                as="a"
-                href="/Dnyaneshwar's-Resume.pdf" 
-                download={`Dnyaneshwar_Sheakde_${new Date().toLocaleDateString('en-US', {
-                  day: '2-digit',
-                  month: 'short',
-                  // year: 'numeric',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                  hour12: false
-                }).replace(/,/g, '').replace(/:/g, '').replace(/ /g, '')}.pdf`}
-                className="flex items-center"
-                icon={FaFilePdf}
-              >
-                Download Resume
-              </Button>
-              <Button onClick={() => setShowResumeModal(false)} icon={FiX}>Close</Button>
+              <div className="relative cursor-pointer transition-all duration-300">
+                <a
+                  href="/Dnyaneshwar's-Resume.pdf" 
+                  download={`Dnyaneshwar_Sheakde_${new Date().toLocaleDateString('en-US', {
+                    day: '2-digit',
+                    month: 'short',
+                    // year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                  }).replace(/,/g, '').replace(/:/g, '').replace(/ /g, '')}.pdf`}
+                  className="relative z-10 px-4 py-2 rounded-sm flex items-center justify-center gap-2 bg-red-600 text-white top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1"
+                >
+                  <FaFilePdf size={16} />
+                  <span className="font-bold text-xs sm:text-sm whitespace-nowrap">Download Resume</span>
+                </a>
+                <div className="w-full h-full rounded-sm absolute top-1 left-1 border-2 border-red-600" />
+              </div>
+              
+              <div className="relative cursor-pointer transition-all duration-300">
+                <div
+                  className="relative z-10 px-4 py-2 rounded-sm flex items-center justify-center gap-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1"
+                  onClick={() => setShowResumeModal(false)}
+                >
+                  <FiX size={16} />
+                  <span className="font-bold text-xs sm:text-sm whitespace-nowrap">Close</span>
+                </div>
+                <div className="w-full h-full rounded-sm absolute top-1 left-1 border-2 border-gray-300 dark:border-gray-600" />
+              </div>
             </div>
           </div>
         </div>
