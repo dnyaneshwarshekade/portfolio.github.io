@@ -21,7 +21,12 @@ const Certifications = () => (
             <h5 className="font-bold group-hover:text-orange-500 transition-[color]">{certification.title}</h5>
             <p className="prose prose-sm prose-neutral dark:prose-invert">{certification.issuer}</p>
             <p className="prose prose-sm prose-neutral dark:prose-invert">{certification.grade}</p>
-            <a href={certification.certificateLink} className="text-orange-500 hover:underline">
+            <a 
+              href={certification.certificateLink} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-orange-500 hover:underline"
+            >
               View Certificate
             </a>
           </div>
