@@ -166,7 +166,7 @@ const Projects = () => {
         <div className="flex justify-center mt-10">
           <Button 
             icon={FaGithub} 
-            className="px-6 py-2.5 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-800 hover:to-gray-900 text-white rounded-full shadow-md hover:shadow-lg transition-all duration-300" 
+            className="px-6 py-2.5 bg-gradient-to-r  text-white  shadow-md hover:shadow-lg transition-all duration-300" 
             onClick={() => openURLInNewTab(links.github)}
           >
             View All Projects on GitHub
