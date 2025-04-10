@@ -8,6 +8,8 @@ import {
   FaEnvelope
 } from "react-icons/fa";
 import { FiX, FiDownload, FiExternalLink, FiMoon, FiSun } from "react-icons/fi";
+import { useContext } from 'react';
+import { ThemeContext } from '../../contexts/ThemeProvider';
 
 type ButtonProps = {
   icon?: React.ComponentType<{ size?: number }>;
@@ -113,7 +115,8 @@ type IngredientsProps = {
 };
 
 const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  // Replace the local theme state with ThemeContext
+  const { isDarkMode, toggleTheme } = useContext(ThemeContext);
   const [showIngredientsModal, setShowIngredientsModal] = useState(false);
 
   const socialLinks = [
@@ -141,10 +144,11 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
     setShowIngredientsModal(true);
   };
 
-  const toggleTheme = () => {
-    setTheme((prevTheme) => prevTheme === "dark" ? "light" : "dark");
-    document.documentElement.classList.toggle('dark');
-  };
+  // Remove this local toggleTheme function since we're using the one from context
+  // const toggleTheme = () => {
+  //   setTheme((prevTheme) => prevTheme === "dark" ? "light" : "dark");
+  //   document.documentElement.classList.toggle('dark');
+  // };
   
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -187,8 +191,8 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
 
   return (
     <div 
-      className={`flex flex-col md:flex-row w-full max-w-6xl mx-auto text-gray-800 dark:text-white font-sans gap-8 ${theme === 'dark' ? 'dark' : ''}`} 
-      data-theme={theme}
+      className={`flex flex-col md:flex-row w-full max-w-6xl mx-auto text-gray-800 dark:text-white font-sans gap-8 ${isDarkMode ? 'dark' : ''}`} 
+      data-theme={isDarkMode ? 'dark' : 'light'}
     >
       {/* Left Side - Modern Terminal UI */}
       <div className="w-full md:w-1/2 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-2xl transition-all duration-300">
@@ -210,7 +214,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
           {/* Theme Toggle Button */}
           <div className="relative cursor-pointer transition-all duration-300" onClick={toggleTheme}>
             <div className="relative rounded-full p-2 flex items-center justify-center bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200 top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1">
-              {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
+              {isDarkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
             </div>
             <div className="w-full h-full rounded-full absolute top-0.5 left-0.5 border-2 border-neutral-300 dark:border-neutral-600" />
           </div>
@@ -245,7 +249,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
               rel="noopener noreferrer"
               className="text-gray-700 dark:text-gray-300 hover:scale-110 transition-all duration-300"
               aria-label={label}
-              style={{ color: theme === "dark" ? "currentColor" : color }}
+              style={{ color: isDarkMode ? "currentColor" : color }}
             >
               <Icon size={24} />
             </a>
