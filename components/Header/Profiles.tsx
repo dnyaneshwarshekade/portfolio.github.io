@@ -186,17 +186,6 @@ const Profiles: React.FC = () => (
         </Tippy>
       ))}
     </div>
-
-    {/* View Portfolio Button with 3D Effect */}
-    <div className="mt-8 flex justify-center">
-      <Button
-        icon={BiLinkExternal}
-        href="/portfolio"
-        className="mx-auto"
-      >
-        View My Portfolio
-      </Button>
-    </div>
   </div>
 );
 
