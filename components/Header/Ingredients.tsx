@@ -199,9 +199,9 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
             options={{ delay: terminalContent.delay, cursor: terminalContent.cursor }}
             onInit={(typewriter) => {
               terminalContent.content.forEach(item => {
-                if (item.type === 'pause') {
+                if (item.type === 'pause' && item.duration !== undefined) {
                   typewriter.pauseFor(item.duration);
-                } else if (item.type === 'string') {
+                } else if (item.type === 'string' && item.value) {
                   typewriter.typeString(item.value);
                 }
               });
