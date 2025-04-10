@@ -310,7 +310,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
             
             <div className="flex-grow overflow-hidden">
               <div className="h-full min-h-[400px] flex flex-col">
-                // And also fix the other instances:
+                {/* File information section */}
                 <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <FaFilePdf className="text-red-500" size={24} />
