@@ -2,25 +2,21 @@ import { useState, useEffect } from "react";
 import Typewriter from "typewriter-effect";
 import clsx from "clsx";
 import { 
-  FaUbuntu, 
   FaFilePdf, 
   FaGithub, 
   FaLinkedin, 
-  FaEnvelope, 
-  FaCode 
+  FaEnvelope
 } from "react-icons/fa";
 import { FiX, FiDownload, FiExternalLink, FiMoon, FiSun } from "react-icons/fi";
+import Button from "../Button";
 
 type IngredientsProps = {
   onResumeClick?: () => void;
 };
 
 const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
-  const [loading, setLoading] = useState(false);
-  const [loadCompleted, setLoadCompleted] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [showIngredientsModal, setShowIngredientsModal] = useState(false);
-  const [activeTab, setActiveTab] = useState<"preview" | "skills" | "experience">("preview");
 
   const socialLinks = [
     { 
@@ -42,27 +38,9 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
       color: "#0077b5"
     }
   ];
-
-  const handleLoadClick = () => {
-    if (loadCompleted) {
-      window.open("https://dnyaneshwarshekade.github.io/portfolio", "_blank");
-    } else if (!loading) {
-      handleMouseEnter();
-    }
-  };
   
   const handleIngredientsAction = () => {
     setShowIngredientsModal(true);
-    setActiveTab("preview");
-  };
-
-  const handleMouseEnter = () => {
-    if (!loadCompleted && !loading) {
-      setLoading(true);
-      setTimeout(() => {
-        setLoadCompleted(true);
-      }, 4000);
-    }
   };
 
   const toggleTheme = () => {
@@ -91,50 +69,6 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
       document.body.style.overflow = 'auto';
     };
   }, [showIngredientsModal]);
-
-  const expertiseSkills = [
-    {
-      category: "Cloud Computing",
-      icon: "☁️",
-      skills: ["AWS", "GCP", "Azure", "Terraform", "CloudFormation"]
-    },
-    {
-      category: "DevOps",
-      icon: "🔄",
-      skills: ["Docker", "Kubernetes", "Jenkins", "GitHub Actions", "CI/CD"]
-    },
-    {
-      category: "Security",
-      icon: "🔒",
-      skills: ["Linux Hardening", "Network Security", "Compliance", "Penetration Testing"]
-    },
-    {
-      category: "Programming",
-      icon: "💻",
-      skills: ["Python", "TypeScript", "Bash", "Shell Scripting"]
-    }
-  ];
-
-  const experiences = [
-    {
-      title: "Senior DevOps Engineer",
-      company: "Tech Solutions Inc.",
-      period: "2022 - Present",
-      description: "Leading cloud architecture design and implementation for enterprise clients."
-    },
-    {
-      title: "Cloud Engineer",
-      company: "InfraCloud Technologies",
-      period: "2020 - 2022",
-      description: "Implemented CI/CD pipelines and managed multi-cloud environments."
-    },
-    {
-      title: "Systems Administrator",
-      company: "Data Systems Ltd.",
-      period: "2018 - 2020",
-      description: "Maintained Linux servers and automated deployment processes."
-    }
-  ];
 
   const handleDownloadResume = () => {
     const fileName = `Dnyaneshwar_Shekade_Resume_${new Date().toLocaleDateString('en-US', {
@@ -204,7 +138,6 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
           />
         </div>
 
-
         {/* Social Links */}
         <div className="flex justify-start gap-6 mb-6">
           {socialLinks.map(({ icon: Icon, href, label, color }) => (
@@ -222,21 +155,15 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
           ))}
         </div>
 
-        {/* Button Container */}
-        <div className="flex flex-col sm:flex-row gap-4">
-          {/* Portfolio Button */}
-          
-          
-          {/* Resume Button */}
-          <div className="flex flex-1">
-            <button
-              className="w-full bg-gradient-to-r from-red-500 to-red-600 dark:from-red-600 dark:to-red-700 text-white font-medium py-3 px-6 rounded-lg shadow-lg hover:shadow-xl hover:translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
-              onClick={handleIngredientsAction}
-            >
-              <FaFilePdf size={18} />
-              <span>View Resume</span>
-            </button>
-          </div>
+        {/* Single Resume Button (Load Portfolio button removed) */}
+        <div className="flex justify-center w-full">
+          <Button
+            icon={FaFilePdf}
+            onClick={handleIngredientsAction}
+            className="w-full"
+          >
+            View Resume
+          </Button>
         </div>
       </div>
 
@@ -263,7 +190,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
         </div>
       </div>
       
-      {/* Resume Modal - Redesigned */}
+      {/* Resume Modal - Simplified (removed skills and experience tabs) */}
       {showIngredientsModal && (
         <div 
           className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50 p-4"
@@ -286,111 +213,45 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
               </button>
             </div>
             
-            {/* Tabs */}
-            <div className="flex overflow-x-auto gap-2 mb-6 pb-1">
-              {["preview", "skills", "experience"].map((tab) => (
-                <button
-                  key={tab}
-                  className={clsx(
-                    "px-5 py-2.5 rounded-full font-medium transition-all duration-300",
-                    activeTab === tab 
-                      ? "bg-red-500 text-white shadow-md" 
-                      : "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600"
-                  )}
-                  onClick={() => setActiveTab(tab as typeof activeTab)}
-                >
-                  {tab.charAt(0).toUpperCase() + tab.slice(1)}
-                </button>
-              ))}
-            </div>
-            
             <div className="flex-grow overflow-hidden">
-              {activeTab === "preview" && (
-                <div className="h-full min-h-[400px] flex flex-col">
-                  <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 mb-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <FaFilePdf className="text-red-500" size={24} />
-                      <span className="font-medium text-gray-800 dark:text-white">Dnyaneshwar's Resume.pdf</span>
-                    </div>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">Updated: April 2025</span>
+              <div className="h-full min-h-[400px] flex flex-col">
+                <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 mb-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <FaFilePdf className="text-red-500" size={24} />
+                    <span className="font-medium text-gray-800 dark:text-white">Dnyaneshwar's Resume.pdf</span>
                   </div>
-                  
-                  <iframe
-                    src="/Dnyaneshwar's-Resume.pdf"
-                    width="100%"
-                    height="100%"
-                    className="flex-grow border-0 rounded-lg shadow-inner bg-white dark:bg-gray-900"
-                    title="Resume"
-                  />
+                  <span className="text-sm text-gray-500 dark:text-gray-400">Updated: April 2025</span>
                 </div>
-              )}
-              
-              {activeTab === "skills" && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 overflow-auto max-h-[60vh] pr-2">
-                  {expertiseSkills.map((category, index) => (
-                    <div 
-                      key={index} 
-                      className="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-600"
-                    >
-                      <div className="flex items-center gap-3 mb-4">
-                        <span className="text-xl">{category.icon}</span>
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
-                          {category.category}
-                        </h3>
-                      </div>
-                      
-                      <div className="flex flex-wrap gap-2">
-                        {category.skills.map((skill) => (
-                          <span 
-                            key={skill} 
-                            className="bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 text-red-700 dark:text-red-300 px-3 py-1.5 rounded-full text-sm font-medium"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-              
-              {activeTab === "experience" && (
-                <div className="space-y-6 overflow-auto max-h-[60vh] pr-2">
-                  {experiences.map((exp, index) => (
-                    <div 
-                      key={index}
-                      className="relative pl-8 before:content-[''] before:absolute before:left-0 before:top-2 before:w-3 before:h-3 before:bg-red-500 before:rounded-full before:z-10 after:content-[''] after:absolute after:left-1.5 after:top-5 after:w-0.5 after:h-full after:bg-gray-200 dark:after:bg-gray-600"
-                    >
-                      <h3 className="text-lg font-semibold text-gray-800 dark:text-white">{exp.title}</h3>
-                      <div className="flex justify-between text-sm mb-2">
-                        <span className="font-medium text-red-600 dark:text-red-400">{exp.company}</span>
-                        <span className="text-gray-500 dark:text-gray-400">{exp.period}</span>
-                      </div>
-                      <p className="text-gray-600 dark:text-gray-300">{exp.description}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
+                
+                <iframe
+                  src="/Dnyaneshwar's-Resume.pdf"
+                  width="100%"
+                  height="100%"
+                  className="flex-grow border-0 rounded-lg shadow-inner bg-white dark:bg-gray-900"
+                  title="Resume"
+                />
+              </div>
             </div>
             
             <div className="mt-6 flex flex-col sm:flex-row gap-4">
-              <button
-                className="flex-1 bg-red-500 hover:bg-red-600 text-white font-medium py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+              <Button
+                icon={FiDownload}
                 onClick={handleDownloadResume}
+                className="flex-1"
               >
-                <FiDownload size={18} />
-                <span>Download Resume</span>
-              </button>
+                Download Resume
+              </Button>
               
-              <a
+              <Button
+                icon={FiExternalLink}
                 href="/Dnyaneshwar's-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-medium py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+                as="a"
+                className="flex-1"
               >
-                <FiExternalLink size={18} />
-                <span>Open in New Tab</span>
-              </a>
+                Open in New Tab
+              </Button>
             </div>
           </div>
         </div>
