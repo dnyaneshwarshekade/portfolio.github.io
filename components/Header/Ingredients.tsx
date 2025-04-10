@@ -10,6 +10,7 @@ import {
 import { FiX, FiDownload, FiExternalLink, FiMoon, FiSun } from "react-icons/fi";
 import { useContext } from 'react';
 import { ThemeContext } from '../../contexts/ThemeProvider';
+import { socialLinks, terminalContent, resumeInfo } from '../../data/ingredients';
 
 type ButtonProps = {
   icon?: React.ComponentType<{ size?: number }>;
@@ -115,40 +116,12 @@ type IngredientsProps = {
 };
 
 const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
-  // Replace the local theme state with ThemeContext
   const { isDarkMode, toggleTheme } = useContext(ThemeContext);
   const [showIngredientsModal, setShowIngredientsModal] = useState(false);
-
-  const socialLinks = [
-    { 
-      icon: FaGithub, 
-      href: "https://github.com/dnyaneshwarshekade", 
-      label: "GitHub",
-      color: "#333" 
-    },
-    { 
-      icon: FaEnvelope, 
-      href: "mailto:shekadednyaneshwar@outlook.com", 
-      label: "Email",
-      color: "#ea4335"
-    },
-    {
-      icon: FaLinkedin,
-      href: "https://linkedin.com/in/dnyaneshwarshekade",
-      label: "LinkedIn",
-      color: "#0077b5"
-    }
-  ];
   
   const handleIngredientsAction = () => {
     setShowIngredientsModal(true);
   };
-
-  // Remove this local toggleTheme function since we're using the one from context
-  // const toggleTheme = () => {
-  //   setTheme((prevTheme) => prevTheme === "dark" ? "light" : "dark");
-  //   document.documentElement.classList.toggle('dark');
-  // };
   
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -182,7 +155,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
     }).replace(/,/g, '').replace(/:/g, '').replace(/ /g, '')}.pdf`;
 
     const link = document.createElement('a');
-    link.href = "/Dnyaneshwar&apos;s-Resume.pdf";
+    link.href = resumeInfo.path;
     link.download = fileName;
     document.body.appendChild(link);
     link.click();
@@ -223,18 +196,16 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
         {/* Terminal Content */}
         <div className="bg-white dark:bg-gray-900 rounded-xl p-6 mb-6 shadow-inner border border-gray-200 dark:border-gray-700 font-mono text-sm">
           <Typewriter
-            options={{ delay: 20, cursor: "▋" }}
+            options={{ delay: terminalContent.delay, cursor: terminalContent.cursor }}
             onInit={(typewriter) => {
-              typewriter
-                .pauseFor(1000)
-                .typeString("<span class='text-green-500 dark:text-green-400'>dnyaneshwar@linux:</span>")
-                .typeString("<span class='text-blue-500 dark:text-blue-400'>~$</span> whoami<br>")
-                .pauseFor(250)
-                .typeString("<span class='text-gray-700 dark:text-gray-300 font-semibold'>🚀 Cloud & DevOps Engineer</span><br>")
-                .typeString("<span class='text-red-500 dark:text-red-400'>Linux | Security | Infrastructure as Code</span><br><br>")
-                .typeString("<span class='text-green-500 dark:text-green-400'>dnyaneshwar@linux:</span>")
-                .typeString("<span class='text-blue-500 dark:text-blue-400'>~$</span> ")
-                .start();
+              terminalContent.content.forEach(item => {
+                if (item.type === 'pause') {
+                  typewriter.pauseFor(item.duration);
+                } else if (item.type === 'string') {
+                  typewriter.typeString(item.value);
+                }
+              });
+              typewriter.start();
             }}
           />
         </div>
@@ -318,13 +289,13 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
                 <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <FaFilePdf className="text-red-500" size={24} />
-                    <span className="font-medium text-gray-800 dark:text-white">Dnyaneshwar&apos;s Resume.pdf</span>
+                    <span className="font-medium text-gray-800 dark:text-white">{resumeInfo.fileName}</span>
                   </div>
-                  <span className="text-sm text-gray-500 dark:text-gray-400">Updated: April 2025</span>
+                  <span className="text-sm text-gray-500 dark:text-gray-400">Updated: {resumeInfo.lastUpdated}</span>
                 </div>
                 
                 <iframe
-                  src="/Dnyaneshwar&apos;s-Resume.pdf"
+                  src={resumeInfo.path}
                   width="100%"
                   height="100%"
                   className="flex-grow border-0 rounded-lg shadow-inner bg-white dark:bg-gray-900"
@@ -344,7 +315,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
               
               <Button
                 icon={FiExternalLink}
-                href="/Dnyaneshwar&apos;s-Resume.pdf"
+                href={resumeInfo.path}
                 target="_blank"
                 rel="noopener noreferrer"
                 as="a"
