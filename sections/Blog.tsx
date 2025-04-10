@@ -1,7 +1,7 @@
 import Button from "components/Button";
 import links from "data/links";
 import React, { useEffect, useState } from "react";
-import { FaDev } from "react-icons/fa";
+import { FaDev, FaClock } from "react-icons/fa";
 import { Article, Section } from "types/Sections";
 import { formatDateString, getSectionHeading, openURLInNewTab } from "utils";
 
@@ -70,47 +70,126 @@ const Blog: React.FC = () => {
     );
   };
 
+  // Estimate reading time based on word count (average reading speed: 200 words/minute)
+  const getReadingTime = (description: string, title: string) => {
+    const wordCount = (description + " " + title).split(/\s+/).length;
+    const readingTime = Math.ceil(wordCount / 200);
+    return readingTime < 1 ? 1 : readingTime;
+  };
+
+  // Skeleton loader for articles
+  const ArticleSkeleton = () => (
+    <>
+      {[1, 2, 3, 4, 5, 6].map((item) => (
+        <div key={item} className="flex flex-col gap-4 p-4 border rounded-lg shadow-sm bg-gray-50 dark:bg-gray-800 animate-pulse">
+          <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2"></div>
+          <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4"></div>
+          <div className="space-y-2">
+            <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded"></div>
+            <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-5/6"></div>
+            <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-4/6"></div>
+          </div>
+          <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3 mt-2"></div>
+        </div>
+      ))}
+    </>
+  );
+
   return (
     <div id={Section.Blog} className="p-4 md:p-6">
-      {getSectionHeading(Section.Blog)}
+      <div className="mb-8">
+        {getSectionHeading(Section.Blog)}
+        <p className="text-gray-600 dark:text-gray-300 mt-2">
+          Check out my latest articles and thoughts on technology, development, and more.
+        </p>
+      </div>
 
-      {loading && <p>Loading...</p>}
-      {error && <p className="text-red-500">{error}</p>}
+      {error && (
+        <div className="p-4 mb-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+          <p className="text-red-600 dark:text-red-400 font-medium">{error}</p>
+        </div>
+      )}
       
-      {!loading && !error && (
-        <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {articles.map((article) => (
-              <div key={article.id} className="flex flex-col gap-4 p-4 border rounded-lg shadow-sm transition-transform transform hover:scale-105 hover:text-orange-500 active:text-orange-600">
-                <a
-                  href={article.url}
-                  onClick={(e) => handleArticleClick(e, article.url)}
-                  className="flex flex-col"
-                >
-                  <h4 className="text-lg md:text-xl font-bold truncate">{article.title}</h4>
-                  <p className="mt-1 text-xs md:text-sm">
-                    Published on {formatDateString(article.published_at)} | {article.public_reactions_count} Reactions
-                  </p>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {loading && page === 1 ? (
+          <ArticleSkeleton />
+        ) : (
+          articles.map((article) => (
+            <div 
+              key={article.id} 
+              className="flex flex-col gap-4 p-5 border dark:border-gray-700 rounded-xl shadow-sm 
+                        bg-white dark:bg-gray-800/50 backdrop-blur-sm 
+                        transition-all duration-300 hover:shadow-md hover:shadow-orange-200 dark:hover:shadow-orange-900/30
+                        hover:border-orange-300 dark:hover:border-orange-700"
+            >
+              <a
+                href={article.url}
+                onClick={(e) => handleArticleClick(e, article.url)}
+                className="flex flex-col group"
+              >
+                <h4 className="text-lg md:text-xl font-bold group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
+                  {article.title}
+                </h4>
+                
+                <div className="flex items-center justify-between mt-2 text-xs md:text-sm text-gray-600 dark:text-gray-400">
+                  <span>{formatDateString(article.published_at)}</span>
+                  <span className="flex items-center gap-1">
+                    <FaClock className="text-orange-500 dark:text-orange-400" />
+                    {getReadingTime(article.description, article.title)} min read
+                  </span>
+                </div>
+                
+                <div className="mt-3 mb-2">
                   {getDescription(article.description)}
-                </a>
+                </div>
+                
+                <div className="flex items-center gap-2 mt-1 text-sm">
+                  <span className="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-300 rounded-full text-xs">
+                    {article.public_reactions_count} Reactions
+                  </span>
+                </div>
+              </a>
 
-                {article.tag_list.length > 0 && (
-                  <p className="text-xs leading-relaxed font-bold">
-                    {article.tag_list.map((tag) => `#${tag}`).join(" ")}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+              {article.tag_list.length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {article.tag_list.map((tag) => (
+                    <span 
+                      key={tag} 
+                      className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))
+        )}
+      </div>
 
-          <Button className="mt-4 px-4 py-2" onClick={loadMoreArticles}>
+      {loading && page > 1 && (
+        <div className="flex justify-center my-8">
+          <div className="w-8 h-8 border-t-2 border-orange-500 rounded-full animate-spin"></div>
+        </div>
+      )}
+
+      {!loading && articles.length > 0 && (
+        <div className="flex flex-col items-center mt-10 space-y-6">
+          <Button 
+            className="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white rounded-full shadow-md hover:shadow-lg transition-all duration-300" 
+            onClick={loadMoreArticles}
+          >
             Load More Articles
           </Button>
 
-          <Button icon={FaDev} className="mt-8 px-4 py-2" onClick={() => openURLInNewTab(links.dev)}>
-            Dnyaneshwar Articles on DEV
+          <Button 
+            icon={FaDev} 
+            className="px-6 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full shadow-sm transition-all duration-300" 
+            onClick={() => openURLInNewTab(links.dev)}
+          >
+            View All Articles on DEV
           </Button>
-        </>
+        </div>
       )}
     </div>
   );
