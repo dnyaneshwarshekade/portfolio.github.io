@@ -178,7 +178,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
     }).replace(/,/g, '').replace(/:/g, '').replace(/ /g, '')}.pdf`;
 
     const link = document.createElement('a');
-    link.href = "/Dnyaneshwar's-Resume.pdf";
+    link.href = "/Dnyaneshwar&apos;s-Resume.pdf";
     link.download = fileName;
     document.body.appendChild(link);
     link.click();
@@ -310,16 +310,17 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
             
             <div className="flex-grow overflow-hidden">
               <div className="h-full min-h-[400px] flex flex-col">
+                // And also fix the other instances:
                 <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <FaFilePdf className="text-red-500" size={24} />
-                    <span className="font-medium text-gray-800 dark:text-white">Dnyaneshwar's Resume.pdf</span>
+                    <span className="font-medium text-gray-800 dark:text-white">Dnyaneshwar&apos;s Resume.pdf</span>
                   </div>
                   <span className="text-sm text-gray-500 dark:text-gray-400">Updated: April 2025</span>
                 </div>
                 
                 <iframe
-                  src="/Dnyaneshwar's-Resume.pdf"
+                  src="/Dnyaneshwar&apos;s-Resume.pdf"
                   width="100%"
                   height="100%"
                   className="flex-grow border-0 rounded-lg shadow-inner bg-white dark:bg-gray-900"
@@ -339,7 +340,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
               
               <Button
                 icon={FiExternalLink}
-                href="/Dnyaneshwar's-Resume.pdf"
+                href="/Dnyaneshwar&apos;s-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 as="a"
