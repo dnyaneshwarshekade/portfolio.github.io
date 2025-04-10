@@ -59,7 +59,7 @@ const Music = () => (
     </div>
 
     <div className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
-      <p>Music is not just entertainment; it's a reflection of personality and a source of inspiration.</p>
+      <p>Music is not just entertainment; its a reflection of personality and a source of inspiration.</p>
     </div>
   </div>
 );
