@@ -8,7 +8,105 @@ import {
   FaEnvelope
 } from "react-icons/fa";
 import { FiX, FiDownload, FiExternalLink, FiMoon, FiSun } from "react-icons/fi";
-import Button from "../Button";
+
+type ButtonProps = {
+  icon?: React.ComponentType<{ size?: number }>;
+  disabled?: boolean;
+  className?: string;
+  onClick?: () => void;
+  href?: string;
+  target?: string;
+  rel?: string;
+  as?: string;
+  download?: string;
+  children: React.ReactNode;
+};
+
+const Button: React.FC<ButtonProps> = ({
+  onClick,
+  children,
+  className,
+  disabled = false,
+  icon: Icon,
+  href,
+  target,
+  rel,
+  as,
+  download,
+}) => {
+  const handleClick = () => {
+    if (!disabled && onClick) {
+      onClick();
+    }
+    
+    if (!disabled && href) {
+      if (target === '_blank') {
+        window.open(href, '_blank', rel ? `${rel}` : 'noreferrer');
+      } else {
+        window.location.href = href;
+      }
+    }
+  };
+
+  const ButtonContent = () => (
+    <>
+      {Icon && <Icon size={16} />}
+      <span className="font-bold">{children}</span>
+    </>
+  );
+
+  // Render as an anchor tag if 'as' prop is 'a'
+  if (as === 'a' && href) {
+    return (
+      <div className={clsx("flex", className)}>
+        <a
+          href={href}
+          download={download}
+          className={clsx("relative cursor-pointer transition-all duration-300", { 
+            "cursor-not-allowed opacity-75": disabled 
+          })}
+          onClick={onClick}
+          target={target}
+          rel={rel}
+        >
+          <div
+            className={clsx(
+              "relative rounded-sm px-8 py-2.5 flex gap-2.5 items-center justify-center bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1",
+              { "hover:top-0 hover:left-0 active:top-0 active:left-0": disabled }
+            )}
+          >
+            <ButtonContent />
+          </div>
+
+          <div className="w-full h-full rounded-sm absolute top-1 left-1 border-2 border-neutral-900 dark:border-neutral-50" />
+        </a>
+      </div>
+    );
+  }
+  
+  // Default rendering as a div
+  return (
+    <div className={clsx("flex", className)}>
+      <div
+        className={clsx("relative cursor-pointer transition-all duration-300", { 
+          "cursor-not-allowed opacity-75": disabled 
+        })}
+        onClick={handleClick}
+      >
+        <div
+          className={clsx(
+            "relative rounded-sm px-8 py-2.5 flex gap-2.5 items-center justify-center bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1",
+            { "hover:top-0 hover:left-0 active:top-0 active:left-0": disabled }
+          )}
+        >
+          <ButtonContent />
+        </div>
+
+        <div className="w-full h-full rounded-sm absolute top-1 left-1 border-2 border-neutral-900 dark:border-neutral-50" />
+      </div>
+    </div>
+  );
+};
 
 type IngredientsProps = {
   onResumeClick?: () => void;
@@ -109,14 +207,13 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
             <div className="text-sm text-gray-500 dark:text-gray-400 ml-3 font-mono">terminal</div>
           </div>
           
-          {/* Theme Toggle */}
-          <button 
-            onClick={toggleTheme}
-            className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
-          </button>
+          {/* Theme Toggle Button */}
+          <div className="relative cursor-pointer transition-all duration-300" onClick={toggleTheme}>
+            <div className="relative rounded-full p-2 flex items-center justify-center bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200 top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1">
+              {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
+            </div>
+            <div className="w-full h-full rounded-full absolute top-0.5 left-0.5 border-2 border-neutral-300 dark:border-neutral-600" />
+          </div>
         </div>
 
         {/* Terminal Content */}
@@ -155,16 +252,14 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
           ))}
         </div>
 
-        {/* Single Resume Button (Load Portfolio button removed) */}
-        <div className="flex justify-center w-full">
-          <Button
-            icon={FaFilePdf}
-            onClick={handleIngredientsAction}
-            className="w-full"
-          >
-            View Resume
-          </Button>
-        </div>
+        {/* Resume Button */}
+        <Button
+          icon={FaFilePdf}
+          onClick={handleIngredientsAction}
+          className="w-full"
+        >
+          View Resume
+        </Button>
       </div>
 
       {/* Right Side - Image with Modern Frame */}
@@ -190,7 +285,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
         </div>
       </div>
       
-      {/* Resume Modal - Simplified (removed skills and experience tabs) */}
+      {/* Resume Modal */}
       {showIngredientsModal && (
         <div 
           className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50 p-4"
@@ -204,13 +299,13 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl md:text-2xl font-bold text-gray-800 dark:text-white">Professional Profile</h2>
               
-              <button
-                className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-                onClick={() => setShowIngredientsModal(false)}
-                aria-label="Close modal"
-              >
-                <FiX className="h-5 w-5" />
-              </button>
+              {/* Close button with styled UI */}
+              <div className="relative cursor-pointer transition-all duration-300" onClick={() => setShowIngredientsModal(false)}>
+                <div className="relative rounded-full p-2 flex items-center justify-center bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200 top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1">
+                  <FiX className="h-5 w-5" />
+                </div>
+                <div className="w-full h-full rounded-full absolute top-0.5 left-0.5 border-2 border-neutral-300 dark:border-neutral-600" />
+              </div>
             </div>
             
             <div className="flex-grow overflow-hidden">
