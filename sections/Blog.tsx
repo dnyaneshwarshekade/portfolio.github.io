@@ -10,6 +10,7 @@ const Blog: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
+  const [showAll, setShowAll] = useState(false);
   const articleIds = new Set<string>(); // Set to track unique article IDs
 
   const fetchArticles = async (page: number) => {
@@ -45,7 +46,11 @@ const Blog: React.FC = () => {
   }, [page]);
 
   const loadMoreArticles = () => {
-    setPage((prevPage) => prevPage + 1); // Increment page number to load more articles
+    if (articles.length <= 6) {
+      setPage((prevPage) => prevPage + 1); // Fetch more if we don't have enough
+    } else {
+      setShowAll(true); // Just show all if we already have more than 6
+    }
   };
 
   const handleArticleClick = (e: React.MouseEvent, articleUrl: string) => {
@@ -95,6 +100,9 @@ const Blog: React.FC = () => {
     </>
   );
 
+  // Display only 6 articles initially, or all if showAll is true
+  const displayedArticles = showAll ? articles : articles.slice(0, 6);
+
   return (
     <div id={Section.Blog} className="p-4 md:p-6">
       <div className="mb-8">
@@ -114,7 +122,7 @@ const Blog: React.FC = () => {
         {loading && page === 1 ? (
           <ArticleSkeleton />
         ) : (
-          articles.map((article) => (
+          displayedArticles.map((article) => (
             <div 
               key={article.id} 
               className="flex flex-col gap-4 p-5 border dark:border-gray-700 rounded-xl shadow-sm 
@@ -175,16 +183,27 @@ const Blog: React.FC = () => {
 
       {!loading && articles.length > 0 && (
         <div className="flex flex-col items-center mt-10 space-y-6">
-          <Button 
-            className="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white rounded-full shadow-md hover:shadow-lg transition-all duration-300" 
-            onClick={loadMoreArticles}
-          >
-            Load More Articles
-          </Button>
+          {(!showAll && articles.length > 6) || articles.length === 6 ? (
+            <Button 
+              className="px-6 py-2.5 text-orange-500 dark:text-orange-400 border border-orange-500 dark:border-orange-400 hover:text-white hover:bg-orange-500 dark:hover:bg-orange-400 dark:hover:text-gray-900 rounded-full shadow-sm hover:shadow-md transition-all duration-300" 
+              onClick={loadMoreArticles}
+            >
+              {articles.length > 6 ? "Show All Articles" : "Load More Articles"}
+            </Button>
+          ) : (
+            articles.length > 6 && (
+              <Button 
+                className="px-6 py-2.5 text-orange-500 dark:text-orange-400 border border-orange-500 dark:border-orange-400 hover:text-white hover:bg-orange-500 dark:hover:bg-orange-400 dark:hover:text-gray-900 rounded-full shadow-sm hover:shadow-md transition-all duration-300" 
+                onClick={() => setShowAll(false)}
+              >
+                Show Less
+              </Button>
+            )
+          )}
 
           <Button 
             icon={FaDev} 
-            className="px-6 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full shadow-sm transition-all duration-300" 
+            className="px-6 py-2.5 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-gray-100 rounded-full shadow-sm transition-all duration-300" 
             onClick={() => openURLInNewTab(links.dev)}
           >
             View All Articles on DEV
