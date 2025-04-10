@@ -50,10 +50,8 @@ const Home: NextPage<Props> = ({ articles, dribbbleShots, instagramMedia }) => (
     <Projects />
     <Blog />
     <Languages />
-    <div className="grid lg:grid-cols-3 gap-12">
-      <Achievements />
+    <div className="grid lg:grid-cols-1 gap-12">
       <Certifications />
-      <Philantrophy />
     </div>
     <Photography instagramMedia={instagramMedia} />
     <Music />
