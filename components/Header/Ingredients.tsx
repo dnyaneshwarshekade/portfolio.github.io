@@ -204,14 +204,6 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
           />
         </div>
 
-        {/* Bio Section */}
-        <div className="mb-6">
-          <h2 className="text-xl font-bold mb-2 text-gray-800 dark:text-white">About Me</h2>
-          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-            Experienced DevOps engineer passionate about building scalable cloud infrastructure and automating deployments. 
-            Specialized in securing Linux environments and implementing infrastructure as code solutions.
-          </p>
-        </div>
 
         {/* Social Links */}
         <div className="flex justify-start gap-6 mb-6">
@@ -233,16 +225,7 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
         {/* Button Container */}
         <div className="flex flex-col sm:flex-row gap-4">
           {/* Portfolio Button */}
-          <div className="flex flex-1">
-            <button 
-              className="w-full bg-gradient-to-r from-blue-500 to-blue-600 dark:from-blue-600 dark:to-blue-700 text-white font-medium py-3 px-6 rounded-lg shadow-lg hover:shadow-xl hover:translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
-              onClick={handleLoadClick}
-              onMouseEnter={handleMouseEnter}
-            >
-              <FaCode size={18} />
-              <span>{loadCompleted ? "View Portfolio" : loading ? "Loading..." : "View Portfolio"}</span>
-            </button>
-          </div>
+          
           
           {/* Resume Button */}
           <div className="flex flex-1">
