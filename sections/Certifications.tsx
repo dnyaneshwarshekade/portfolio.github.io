@@ -3,7 +3,14 @@ import { FiExternalLink } from "react-icons/fi";
 import { IoMdRibbon } from "react-icons/io";
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
-import Button from "components/Button";
+type Certification = {
+  id: number;
+  title: string;
+  issuer: string;
+  subtitle?: string;
+  grade?: string;
+  certificateLink: string;
+}
 
 const Certifications = () => {
   return (
@@ -30,9 +37,6 @@ const Certifications = () => {
               
               <p className="text-gray-600 dark:text-gray-300 text-xs truncate mb-1">{certification.issuer}</p>
               
-              {certification.subtitle && (
-                <p className="text-gray-500 dark:text-gray-400 text-xs mb-1 truncate">{certification.subtitle}</p>
-              )}
               
               {certification.grade && (
                 <p className="text-gray-500 dark:text-gray-400 text-xs mb-1 italic">{certification.grade}</p>
