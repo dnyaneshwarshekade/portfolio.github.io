@@ -10,7 +10,7 @@ const Certifications = () => {
     <section id={Section.Certifications} className="py-8">
       {getSectionHeading(Section.Certifications)}
       
-      <p className="text-gray-500 dark:text-gray-400  text-sm mb-6">
+      <p className="text-gray-500 dark:text-gray-400 text-center text-sm mb-6">
         Professional qualifications and certifications that validate my expertise
       </p>
 
