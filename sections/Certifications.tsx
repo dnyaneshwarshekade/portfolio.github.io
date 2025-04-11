@@ -10,6 +10,7 @@ type Certification = {
   subtitle?: string;
   grade?: string;
   certificateLink: string;
+  date?: string; // Making date optional with the ? operator
 }
 
 const Certifications = () => {
