@@ -1,4 +1,5 @@
-import { FaChartLine, FaCloud, FaCode, FaCogs, FaDatabase, FaDesktop,FaEnvelope, FaLinux, FaServer, FaDocker } from 'react-icons/fa';
+import { useState } from 'react';
+import { FaChartLine, FaCloud, FaCode, FaCogs, FaDatabase, FaDesktop, FaEnvelope, FaLinux, FaServer, FaDocker } from 'react-icons/fa';
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
 
@@ -85,31 +86,57 @@ const skills: Skill[] = [
     name: "Containerization & Management",
     technologies: ["Docker", "Docker Compose", "Portainer"],
   },
-  
 ];
 
-const Skills = () => (
-  <div id={Section.Skills}>
-    {getSectionHeading(Section.Skills)}
+const Skills = () => {
+  const [expandedSkill, setExpandedSkill] = useState<number | null>(null);
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-      {skills.map((skill) => (
-        <div
-          key={skill.id}
-          className="px-4 py-2 border border-neutral-900/10 dark:border-neutral-50/10 hover:border-neutral-900/30 dark:hover:border-neutral-50/30 rounded flex items-center gap-4 transition-colors duration-700 hover:duration-100"
-        >
-          <div className="w-5 h-5 text-orange-500"> {/* Set text color to orange */}
-            {skill.icon}
-          </div>
+  const toggleExpand = (id: number) => {
+    setExpandedSkill(expandedSkill === id ? null : id);
+  };
 
-          <div className="min-w-0 flex-1 flex flex-col">
-            <strong className="truncate">{skill.name}</strong>
-            <small className="truncate">({skill.technologies.join(", ")})</small>
+  return (
+    <div id={Section.Skills} className="py-6">
+      {getSectionHeading(Section.Skills)}
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mt-6">
+        {skills.map((skill) => (
+          <div
+            key={skill.id}
+            onClick={() => toggleExpand(skill.id)}
+            className={`relative px-3 py-3 border border-gray-100 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 hover:shadow-md transition-all duration-300 cursor-pointer overflow-hidden group ${expandedSkill === skill.id ? 'ring-2 ring-orange-400 hover:border-orange-300 dark:hover:border-orange-500' : 'hover:border-orange-300 dark:hover:border-orange-500'}`}
+          >
+            <div className="flex items-center gap-3">
+              <div className="text-orange-500 text-lg">
+                {skill.icon}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="font-medium text-sm truncate text-gray-900 dark:text-white group-hover:text-orange-500 transition-colors">{skill.name}</p>
+                
+                {expandedSkill === skill.id ? (
+                  <div className="mt-2 text-xs text-gray-600 dark:text-gray-300">
+                    {skill.technologies.map((tech, i) => (
+                      <span key={i} className="inline-block px-2 py-1 mr-1 mb-1 bg-gray-100 dark:bg-gray-700 rounded-full">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                    {skill.technologies.slice(0, 2).join(", ")}
+                    {skill.technologies.length > 2 && "..."}
+                  </p>
+                )}
+              </div>
+            </div>
+            
+            {/* Subtle indicator for expandable content */}
+            <div className={`absolute bottom-1 right-1 w-2 h-2 rounded-full transition-all duration-300 ${expandedSkill === skill.id ? 'bg-orange-500' : 'bg-gray-300 dark:bg-gray-600'}`}></div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default Skills;
