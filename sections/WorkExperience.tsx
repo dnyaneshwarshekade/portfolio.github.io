@@ -104,10 +104,10 @@ const WorkExperience: React.FC<Props> = ({ data, isFirst, isLast, index }) => {
       transition={{ duration: 0.5, delay: index * 0.2 }}
       whileHover={{ scale: 1.02 }}
     >
-      <div className={clsx("ml-1 w-1 flex-shrink-0 bg-gradient-to-b from-orange-400 to-orange-600", { "rounded-t": isFirst, "rounded-b": isLast })} />
+      <div className={clsx("ml-1 w-1 flex-shrink-0 bg-gradient-to-b from-teal-400 to-teal-600", { "rounded-t": isFirst, "rounded-b": isLast })} />
 
       <motion.div 
-        className="-ml-2 mt-8 flex-shrink-0 relative w-3 h-3 rounded-full shadow-lg bg-orange-500 dark:bg-orange-400 group-hover:w-6 transition-[width]"
+        className="-ml-2 mt-8 flex-shrink-0 relative w-3 h-3 rounded-full shadow-lg bg-teal-500 dark:bg-teal-400 group-hover:w-6 transition-[width]"
         whileHover={{ scale: 1.5 }}
         transition={{ type: "spring", stiffness: 300 }}
       />
@@ -123,15 +123,15 @@ const WorkExperience: React.FC<Props> = ({ data, isFirst, isLast, index }) => {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between">
           <motion.h3 
             className="text-base font-bold flex items-center gap-2"
-            whileHover={{ color: "#f97316" }}
+            whileHover={{ color: "#14b8a6" }}
           >
             <span>{data.name}</span>
-            <span className="text-xs px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 rounded-full">
+            <span className="text-xs px-2 py-1 bg-teal-100 dark:bg-teal-900/30 text-teal-800 dark:text-teal-200 rounded-full">
               {data.period.start} - {data.period.end}
             </span>
           </motion.h3>
           <motion.h4 
-            className="font-medium text-orange-600 dark:text-orange-400 flex items-center gap-2"
+            className="font-medium text-teal-600 dark:text-teal-400 flex items-center gap-2"
             whileHover={{ scale: 1.05 }}
           >
             <FaBriefcase className="text-sm" />
@@ -141,9 +141,9 @@ const WorkExperience: React.FC<Props> = ({ data, isFirst, isLast, index }) => {
 
         <motion.h5 
           className="my-1 flex gap-2 items-center text-xs bg-gray-100 dark:bg-gray-800/50 w-fit px-3 py-1 rounded-full"
-          whileHover={{ backgroundColor: "#fff7ed", color: "#ea580c" }}
+          whileHover={{ backgroundColor: "#e6fffa", color: "#0d9488" }}
         >
-          <FaLocationArrow className="text-orange-500" />
+          <FaLocationArrow className="text-teal-500" />
           <span>{data.location}</span>
         </motion.h5>
 
@@ -162,7 +162,7 @@ const WorkExperience: React.FC<Props> = ({ data, isFirst, isLast, index }) => {
 
         <motion.button 
           onClick={() => setShowSummary(!showSummary)} 
-          className="text-orange-500 text-sm font-medium flex items-center gap-2 w-fit hover:bg-orange-50 dark:hover:bg-orange-900/20 px-3 py-1 rounded-full transition-colors"
+          className="text-teal-500 text-sm font-medium flex items-center gap-2 w-fit hover:bg-teal-50 dark:hover:bg-teal-900/20 px-3 py-1 rounded-full transition-colors"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -179,7 +179,7 @@ const WorkExperience: React.FC<Props> = ({ data, isFirst, isLast, index }) => {
             <motion.span 
               key={i} 
               className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-gray-700 dark:text-gray-300"
-              whileHover={{ backgroundColor: "#f97316", color: "white" }}
+              whileHover={{ backgroundColor: "#14b8a6", color: "white" }}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 * i }}
@@ -228,12 +228,12 @@ const WorkExperienceTimeline = () => {
       {!showMore && (
         <Tippy content={`Show ${workExperiences.length - DISPLAY_COUNT} More`} placement="right">
           <motion.div 
-            className="inline-block ml-8 p-2 cursor-pointer bg-orange-50 dark:bg-orange-900/20 rounded-full"
+            className="inline-block ml-8 p-2 cursor-pointer bg-teal-50 dark:bg-teal-900/20 rounded-full"
             onClick={() => setShowMore(true)}
-            whileHover={{ scale: 1.2, backgroundColor: "#fed7aa" }}
+            whileHover={{ scale: 1.2, backgroundColor: "#99f6e4" }}
             whileTap={{ scale: 0.9 }}
           >
-            <MdMoreHoriz size="24" className="text-orange-500" />
+            <MdMoreHoriz size="24" className="text-teal-500" />
           </motion.div>
         </Tippy>
       )}
