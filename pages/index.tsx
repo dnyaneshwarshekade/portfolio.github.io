@@ -9,7 +9,7 @@ import {
   Header,
   Languages,
   Music,
-  Photography,
+  // Photography,
   Projects,
   Resume,
   Skills,
@@ -49,7 +49,7 @@ const Home: NextPage<Props> = ({ articles, dribbbleShots, instagramMedia }) => (
     <Projects />
     <Blog />
     <Languages />
-    <Photography instagramMedia={instagramMedia} />
+    {/* <Photography instagramMedia={instagramMedia} /> */}
     <Music />
     <Resume />
     <Contact />
