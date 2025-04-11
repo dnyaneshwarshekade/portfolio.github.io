@@ -29,7 +29,7 @@
     "dotenv": "^16.4.7",
     "emailjs-com": "^3.2.0",
     "emotion": "^11.0.0",
-    "framer-motion": "^12.4.7",
+    "framer-motion": "^12.6.3",
     "heroicons": "^2.2.0",
     "i18next": "^24.2.2",
     "leaflet": "^1.9.4",
