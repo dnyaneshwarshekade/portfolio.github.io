@@ -1,7 +1,6 @@
 import type { GetStaticProps, NextPage } from "next";
 import {
   AboutMe,
-  Achievements,
   Blog,
   Certifications,
   Contact,
@@ -10,7 +9,6 @@ import {
   Header,
   Languages,
   Music,
-  Philantrophy,
   Photography,
   Projects,
   Resume,
@@ -47,12 +45,10 @@ const Home: NextPage<Props> = ({ articles, dribbbleShots, instagramMedia }) => (
       <Education />
     </div>
     <Skills />
+    <Certifications />
     <Projects />
     <Blog />
     <Languages />
-    <div className="grid lg:grid-cols-1 gap-12">
-      <Certifications />
-    </div>
     <Photography instagramMedia={instagramMedia} />
     <Music />
     <Resume />
