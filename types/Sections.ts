@@ -14,6 +14,10 @@ export enum Section {
   "Resume" = "resume",
   "Contact" = "contact",
   "AboutRotW" = "aboutrotw",
+  "Achievements" = "achievements",
+  "Philantrophy" = "philantrophy",
+  "Photography" = "photography",
+  "Designs" = "designs",
 }
 
 export type SectionMap = Record<Section, { icon: IconType; title: string }>;
