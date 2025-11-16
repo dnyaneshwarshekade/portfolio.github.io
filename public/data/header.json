@@ -18,11 +18,11 @@
       },
       {
         "type": "string",
-        "value": "<span class='text-green-500 dark:text-green-400'>dnyaneshwar@linux:</span>"
+        "value": "<span class='text-green-400 dark:text-green-400'>dnyaneshwar@linux:</span>"
       },
       {
         "type": "string",
-        "value": "<span class='text-blue-500 dark:text-blue-400'>~$</span> whoami<br>"
+        "value": "<span class='text-blue-400 dark:text-blue-400'>~$</span> whoami<br>"
       },
       {
         "type": "pause",
@@ -30,19 +30,107 @@
       },
       {
         "type": "string",
-        "value": "<span class='text-gray-700 dark:text-gray-300 font-semibold'>🚀 Cloud & DevOps Engineer</span><br>"
+        "value": "<span class='text-gray-100 dark:text-gray-100 font-semibold'>🚀 Cloud & DevOps Engineer</span><br>"
       },
       {
         "type": "string",
-        "value": "<span class='text-red-500 dark:text-red-400'>Linux | Security | Infrastructure as Code</span><br><br>"
+        "value": "<span class='text-red-400 dark:text-red-400'>Linux | Security | Infrastructure as Code</span><br><br>"
+      },
+      {
+        "type": "pause",
+        "duration": 500
       },
       {
         "type": "string",
-        "value": "<span class='text-green-500 dark:text-green-400'>dnyaneshwar@linux:</span>"
+        "value": "<span class='text-green-400 dark:text-green-400'>dnyaneshwar@linux:</span>"
       },
       {
         "type": "string",
-        "value": "<span class='text-blue-500 dark:text-blue-400'>~$</span> "
+        "value": "<span class='text-blue-400 dark:text-blue-400'>~$</span> cat skills.txt<br>"
+      },
+      {
+        "type": "pause",
+        "duration": 300
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-yellow-300 dark:text-yellow-400'>📦 Core Skills:</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Linux Server Management (Ubuntu, CentOS, RHEL)</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Docker & Containerization</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>AWS Cloud Services (EC2, S3)</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Virtualization (KVM, Xen, OpenVZ, LXC)</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Web Servers (Apache, Nginx, OpenLiteSpeed)</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Database Management (MySQL, MariaDB, DynamoDB)</span><br><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-yellow-300 dark:text-yellow-400'>💻 Development:</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Python (Django, FastAPI, Flask)</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>React & Next.js (TypeScript)</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>RESTful API Development</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Git & CI/CD Pipelines</span><br><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-yellow-300 dark:text-yellow-400'>🛠️ Tools & Platforms:</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Control Panels (cPanel, Plesk, Webuzo)</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Virtualizor Management</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Email Services (Exim, Postfix, Dovecot)</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>DNS & Network Management</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-cyan-300 dark:text-cyan-400'>  •</span> <span class='text-gray-100 dark:text-gray-100'>Security & Firewall Management</span><br><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-green-400 dark:text-green-400'>dnyaneshwar@linux:</span>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-blue-400 dark:text-blue-400'>~$</span> "
       }
     ]
   },

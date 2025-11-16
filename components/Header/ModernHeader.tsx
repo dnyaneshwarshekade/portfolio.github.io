@@ -164,12 +164,116 @@ const ModernHeader: React.FC = () => {
     setCurrentProjectIndex(index);
   };
 
-  if (loading || !headerData) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
+  // Skeleton Loader Component
+  const HeaderSkeleton = () => (
+    <div
+      id="header"
+      className="h-screen flex flex-col items-center justify-center gap-4 px-4 sm:px-6 py-4 text-center relative overflow-hidden"
+    >
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-10 left-5 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-10 right-5 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
       </div>
-    );
+
+      {/* Logo Skeleton */}
+      <div className="relative z-10 w-full max-w-sm flex-shrink-0">
+        <div className="h-16 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse"></div>
+      </div>
+
+      {/* Main Content Grid Skeleton */}
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 relative z-10 flex-1 min-h-0">
+        {/* Left Side - Terminal Skeleton */}
+        <div className="w-full flex items-center justify-center">
+          <div className="w-full" style={{ transform: 'scale(0.75)', transformOrigin: 'center' }}>
+            <div className="bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-8 rounded-3xl border-2 border-gray-200 dark:border-gray-700 shadow-2xl">
+          {/* Terminal Header Skeleton */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div className="flex gap-2">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="w-3 h-3 bg-gray-300 dark:bg-gray-600 rounded-full animate-pulse"></div>
+                ))}
+              </div>
+              <div className="h-4 w-20 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+            </div>
+            <div className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse"></div>
+          </div>
+
+          {/* Terminal Content Skeleton */}
+          <div className="bg-gray-900 dark:bg-black rounded-2xl p-4 mb-4 shadow-inner border-2 border-gray-700 dark:border-gray-800 h-[300px] overflow-hidden">
+            <div className="space-y-3">
+              <div className="h-4 bg-gray-700 dark:bg-gray-800 rounded w-3/4 animate-pulse"></div>
+              <div className="h-4 bg-gray-700 dark:bg-gray-800 rounded w-1/2 animate-pulse"></div>
+              <div className="h-4 bg-gray-700 dark:bg-gray-800 rounded w-5/6 animate-pulse"></div>
+              <div className="h-4 bg-gray-700 dark:bg-gray-800 rounded w-2/3 animate-pulse"></div>
+              <div className="h-4 bg-gray-700 dark:bg-gray-800 rounded w-4/5 animate-pulse mt-4"></div>
+              <div className="h-4 bg-gray-700 dark:bg-gray-800 rounded w-3/5 animate-pulse"></div>
+            </div>
+          </div>
+
+          {/* Social Links Skeleton */}
+          <div className="flex justify-center gap-6 mb-6">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse"></div>
+            ))}
+          </div>
+
+          {/* Button Skeleton */}
+          <div className="h-12 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side - Project Carousel Skeleton */}
+        <div className="w-full flex items-center justify-center">
+          <div className="relative w-full max-w-2xl" style={{ transform: 'scale(0.75)', transformOrigin: 'center' }}>
+            <div className="relative z-10 bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden border-4 border-gray-100 dark:border-gray-700">
+              {/* Project Header Skeleton */}
+              <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 p-6 border-b-2 border-gray-200 dark:border-gray-600">
+                <div className="space-y-3">
+                  <div className="h-6 bg-gray-200 dark:bg-gray-600 rounded w-3/4 animate-pulse"></div>
+                  <div className="h-4 bg-gray-200 dark:bg-gray-600 rounded w-full animate-pulse"></div>
+                </div>
+              </div>
+
+              {/* Iframe Skeleton */}
+              <div className="relative bg-gray-100 dark:bg-gray-900" style={{ paddingBottom: '56.25%', height: 0 }}>
+                <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse"></div>
+              </div>
+
+              {/* Navigation Skeleton */}
+              <div className="bg-gray-50 dark:bg-gray-800 p-6 border-t-2 border-gray-200 dark:border-gray-600">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="h-10 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                  <div className="flex gap-2">
+                    {[1, 2, 3].map((i) => (
+                      <div key={i} className="w-2.5 h-2.5 bg-gray-300 dark:bg-gray-600 rounded-full animate-pulse"></div>
+                    ))}
+                  </div>
+                  <div className="h-10 w-20 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                </div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-16 mx-auto animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Social Profiles Skeleton */}
+      <div className="w-full max-w-4xl mx-auto relative z-10 flex-shrink-0">
+        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-32 mx-auto mb-2 animate-pulse"></div>
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+          {[1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <div key={i} className="h-10 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  if (loading || !headerData) {
+    return <HeaderSkeleton />;
   }
 
   const currentProject = headerData.projects[currentProjectIndex];
@@ -177,20 +281,20 @@ const ModernHeader: React.FC = () => {
   return (
     <div
       id="header"
-      className="min-h-screen flex flex-col items-center justify-center gap-8 px-6 sm:px-8 text-center relative overflow-hidden"
+      className="h-screen flex flex-col items-center justify-center gap-4 px-4 sm:px-6 py-4 text-center relative overflow-hidden"
     >
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-10 left-5 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-10 right-5 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
       </div>
 
       {/* Logo with Modern Animation */}
-      <div className="relative z-10 transform transition-all duration-500 hover:scale-105">
+      <div className="relative z-10 transform transition-all duration-500 hover:scale-105 flex-shrink-0">
         <Image 
           src={headerData.personalInfo.logo} 
-          width={400} 
-          height={100} 
+          width={300} 
+          height={75} 
           alt={headerData.personalInfo.name} 
           priority 
           className="drop-shadow-2xl"
@@ -207,11 +311,13 @@ const ModernHeader: React.FC = () => {
       </h1>
 
       {/* Main Content Grid */}
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10">
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 relative z-10 flex-1 min-h-0">
         {/* Left Side - Modern Terminal UI */}
-        <div className="w-full bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-8 rounded-3xl border-2 border-gray-200 dark:border-gray-700 shadow-2xl transition-all duration-300 hover:shadow-3xl hover:border-orange-300 dark:hover:border-orange-700">
+        <div className="w-full flex items-center justify-center">
+          <div className="w-full" style={{ transform: 'scale(0.75)', transformOrigin: 'center' }}>
+            <div className="bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-4 rounded-2xl border-2 border-gray-200 dark:border-gray-700 shadow-2xl transition-all duration-300 hover:shadow-3xl hover:border-orange-300 dark:hover:border-orange-700">
           {/* Terminal Header */}
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
               <div className="flex gap-2">
                 {["bg-red-400", "bg-yellow-400", "bg-green-400"].map((color, index) => (
@@ -235,57 +341,63 @@ const ModernHeader: React.FC = () => {
           </div>
 
           {/* Terminal Content */}
-          <div className="bg-gray-900 dark:bg-black rounded-2xl p-6 mb-6 shadow-inner border-2 border-gray-800 dark:border-gray-900 font-mono text-sm min-h-[200px]">
-            <Typewriter
-              options={{ delay: headerData.terminal.delay, cursor: headerData.terminal.cursor }}
-              onInit={(typewriter) => {
-                headerData.terminal.content.forEach(item => {
-                  if (item.type === 'pause' && item.duration !== undefined) {
-                    typewriter.pauseFor(item.duration);
-                  } else if (item.type === 'string' && item.value) {
-                    typewriter.typeString(item.value);
-                  }
-                });
-                typewriter.start();
-              }}
-            />
+          <div className="bg-gray-900 dark:bg-black rounded-2xl p-4 mb-4 shadow-inner border-2 border-gray-700 dark:border-gray-800 font-mono text-xs h-[300px] overflow-y-auto overflow-x-hidden terminal-scroll">
+            <div className="text-gray-100 dark:text-gray-100">
+              <Typewriter
+                options={{ delay: headerData.terminal.delay, cursor: headerData.terminal.cursor }}
+                onInit={(typewriter) => {
+                  headerData.terminal.content.forEach(item => {
+                    if (item.type === 'pause' && item.duration !== undefined) {
+                      typewriter.pauseFor(item.duration);
+                    } else if (item.type === 'string' && item.value) {
+                      typewriter.typeString(item.value);
+                    }
+                  });
+                  typewriter.start();
+                }}
+              />
+            </div>
           </div>
 
-          {/* Social Links */}
-          <div className="flex justify-center gap-6 mb-6 flex-wrap">
-            {headerData.socialLinks.map(({ icon, href, label, color }) => {
-              const IconComponent = iconMap[icon];
-              if (!IconComponent) return null;
-              
-              return (
-                <a 
-                  key={label}
-                  href={href} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-gray-700 dark:text-gray-300 hover:scale-110 transition-all duration-300 transform hover:rotate-6"
-                  aria-label={label}
-                  style={{ color: isDarkMode ? "currentColor" : color }}
-                >
-                  <IconComponent size={28} />
-                </a>
-              );
-            })}
-          </div>
+          {/* Social Links & Resume Button */}
+          <div className="flex flex-col gap-3">
+            <div className="flex justify-center gap-4 mb-2 flex-wrap">
+              {headerData.socialLinks.map(({ icon, href, label, color }) => {
+                const IconComponent = iconMap[icon];
+                if (!IconComponent) return null;
+                
+                return (
+                  <a 
+                    key={label}
+                    href={href} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-gray-700 dark:text-gray-300 hover:scale-110 transition-all duration-300 transform hover:rotate-6"
+                    aria-label={label}
+                    style={{ color: isDarkMode ? "currentColor" : color }}
+                  >
+                    <IconComponent size={20} />
+                  </a>
+                );
+              })}
+            </div>
 
-          {/* Resume Button */}
-          <Button
-            icon={FaFilePdf}
-            onClick={() => setShowResumeModal(true)}
-            className="w-full"
-          >
-            View Resume
-          </Button>
+            {/* Resume Button */}
+            <Button
+              icon={FaFilePdf}
+              onClick={() => setShowResumeModal(true)}
+              className="w-full"
+            >
+              View Resume
+            </Button>
+          </div>
+            </div>
+          </div>
         </div>
 
         {/* Right Side - Projects Carousel */}
         <div className="w-full flex items-center justify-center">
-          <div className="relative w-full max-w-2xl">
+          <div className="relative w-full max-w-2xl" style={{ transform: 'scale(0.75)', transformOrigin: 'center' }}>
             {/* Decorative elements */}
             <div className="absolute -top-4 -left-4 w-24 h-24 bg-blue-400 dark:bg-blue-600 rounded-lg opacity-20 animate-pulse"></div>
             <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-red-400 dark:bg-red-600 rounded-lg opacity-20 animate-pulse delay-500"></div>
@@ -295,13 +407,13 @@ const ModernHeader: React.FC = () => {
               {currentProject ? (
                 <>
                   {/* Project Header */}
-                  <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 p-6 border-b-2 border-gray-200 dark:border-gray-600">
+                  <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 p-4 border-b-2 border-gray-200 dark:border-gray-600">
                     <div className="flex items-center justify-between">
                       <div className="flex-1">
-                        <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
+                        <h3 className="text-base font-bold text-gray-800 dark:text-white mb-1">
                           {currentProject.name}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">
+                        <p className="text-xs text-gray-600 dark:text-gray-300 line-clamp-2">
                           {currentProject.description}
                         </p>
                       </div>
@@ -333,7 +445,7 @@ const ModernHeader: React.FC = () => {
                   </div>
 
                   {/* Iframe Container */}
-                  <div className="relative bg-gray-100 dark:bg-gray-900" style={{ paddingBottom: '56.25%', height: 0 }}>
+                  <div className="relative bg-gray-100 dark:bg-gray-900" style={{ height: '300px' }}>
                     <div className="absolute inset-0 transition-opacity duration-300">
                       <iframe
                         key={currentProjectIndex}
@@ -348,27 +460,27 @@ const ModernHeader: React.FC = () => {
                   </div>
 
                   {/* Navigation Controls */}
-                  <div className="bg-gray-50 dark:bg-gray-800 p-6 border-t-2 border-gray-200 dark:border-gray-600">
-                    <div className="flex items-center justify-between mb-3">
+                  <div className="bg-gray-50 dark:bg-gray-800 p-2 border-t-2 border-gray-200 dark:border-gray-600">
+                    <div className="flex items-center justify-between mb-2">
                       <button
                         onClick={handlePrevProject}
-                        className="flex items-center gap-2 px-4 py-2 bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 rounded-sm hover:opacity-80 transition-opacity font-medium transform hover:scale-105"
+                        className="flex items-center gap-1 px-3 py-1.5 bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 rounded-sm hover:opacity-80 transition-opacity text-xs font-medium transform hover:scale-105"
                         aria-label="Previous project"
                       >
-                        <FiChevronLeft size={18} />
-                        <span>Previous</span>
+                        <FiChevronLeft size={14} />
+                        <span>Prev</span>
                       </button>
 
                       {/* Dots Indicator */}
-                      <div className="flex gap-2">
+                      <div className="flex gap-1.5">
                         {headerData.projects.map((_, index) => (
                           <button
                             key={index}
                             onClick={() => goToProject(index)}
-                            className={`h-2.5 rounded-full transition-all ${
+                            className={`h-2 rounded-full transition-all ${
                               index === currentProjectIndex
-                                ? 'bg-neutral-900 dark:bg-neutral-50 w-8'
-                                : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 w-2.5'
+                                ? 'bg-neutral-900 dark:bg-neutral-50 w-6'
+                                : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 w-2'
                             }`}
                             aria-label={`Go to project ${index + 1}`}
                           />
@@ -377,16 +489,16 @@ const ModernHeader: React.FC = () => {
 
                       <button
                         onClick={handleNextProject}
-                        className="flex items-center gap-2 px-4 py-2 bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 rounded-sm hover:opacity-80 transition-opacity font-medium transform hover:scale-105"
+                        className="flex items-center gap-1 px-3 py-1.5 bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 rounded-sm hover:opacity-80 transition-opacity text-xs font-medium transform hover:scale-105"
                         aria-label="Next project"
                       >
                         <span>Next</span>
-                        <FiChevronRight size={18} />
+                        <FiChevronRight size={14} />
                       </button>
                     </div>
 
                     {/* Project Counter */}
-                    <div className="text-center text-sm text-gray-500 dark:text-gray-400 font-medium">
+                    <div className="text-center text-xs text-gray-500 dark:text-gray-400 font-medium">
                       {currentProjectIndex + 1} / {headerData.projects.length}
                     </div>
                   </div>
@@ -402,12 +514,12 @@ const ModernHeader: React.FC = () => {
       </div>
 
       {/* Social Profiles Section */}
-      <div className="mt-8 w-full max-w-4xl mx-auto relative z-10">
-        <h2 className="text-xl sm:text-2xl font-semibold text-center text-gray-800 dark:text-gray-200 mb-6">
+      <div className="w-full max-w-4xl mx-auto relative z-10 flex-shrink-0">
+        <h2 className="text-sm sm:text-base font-semibold text-center text-gray-800 dark:text-gray-200 mb-2">
           Connect with me
         </h2>
 
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
           {headerData.profiles.map(({ title, link, icon, className }, index) => {
             const IconComponent = iconMap[icon];
             if (!IconComponent) return null;
@@ -423,12 +535,12 @@ const ModernHeader: React.FC = () => {
                   target="_blank"
                   rel="noreferrer"
                   className={clsx(
-                    "relative z-10 flex items-center space-x-2 px-4 py-2 rounded-sm text-white top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1",
+                    "relative z-10 flex items-center space-x-1.5 px-2.5 py-1.5 rounded-sm text-white top-0 left-0 transition-[top_left] hover:top-0.5 hover:left-0.5 active:top-1 active:left-1",
                     className
                   )}
                 >
-                  <IconComponent size={20} />
-                  <span className="hidden sm:inline-block text-sm font-bold">{title}</span>
+                  <IconComponent size={16} />
+                  <span className="hidden sm:inline-block text-xs font-bold">{title}</span>
                 </a>
                 <div 
                   className={`w-full h-full rounded-sm absolute top-1 left-1 border-2 ${className.replace('bg-', 'border-')}`} 
