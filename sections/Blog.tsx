@@ -17,11 +17,15 @@ const Blog: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`https://dev.to/api/articles?username=dnyaneshwarshekade&page=${page}`);
+      const response = await fetch(`/api/devto?username=dnyaneshwarshekade&page=${page}`);
       if (!response.ok) {
         throw new Error("Failed to fetch articles");
       }
       const data = await response.json();
+      
+      if (data.error) {
+        throw new Error(data.error);
+      }
       
       // Filter out duplicates
       const newArticles = data.filter((article: Article) => {
@@ -125,49 +129,59 @@ const Blog: React.FC = () => {
           displayedArticles.map((article) => (
             <div 
               key={article.id} 
-              className="flex flex-col gap-4 p-5 border dark:border-gray-700 rounded-xl shadow-sm 
-                        bg-white dark:bg-gray-800/50 backdrop-blur-sm 
-                        transition-all duration-300 hover:shadow-md hover:shadow-orange-200 dark:hover:shadow-orange-900/30
-                        hover:border-orange-300 dark:hover:border-orange-700"
+              className="group flex flex-col gap-4 p-6 border-2 dark:border-gray-700 rounded-2xl shadow-lg 
+                        bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 backdrop-blur-sm 
+                        transition-all duration-300 hover:shadow-2xl hover:shadow-orange-200/50 dark:hover:shadow-orange-900/30
+                        hover:border-orange-400 dark:hover:border-orange-600 hover:-translate-y-1
+                        relative overflow-hidden"
             >
+              {/* Decorative gradient overlay on hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-orange-500/0 to-blue-500/0 group-hover:from-orange-500/5 group-hover:to-blue-500/5 transition-all duration-300 pointer-events-none"></div>
               <a
                 href={article.url}
                 onClick={(e) => handleArticleClick(e, article.url)}
-                className="flex flex-col group"
+                className="flex flex-col relative z-10"
               >
-                <h4 className="text-lg md:text-xl font-bold group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
+                <h4 className="text-xl md:text-2xl font-bold group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200 mb-3 line-clamp-2">
                   {article.title}
                 </h4>
                 
-                <div className="flex items-center justify-between mt-2 text-xs md:text-sm text-gray-600 dark:text-gray-400">
-                  <span>{formatDateString(article.published_at)}</span>
-                  <span className="flex items-center gap-1">
-                    <FaClock className="text-orange-500 dark:text-orange-400" />
-                    {getReadingTime(article.description, article.title)} min read
+                <div className="flex items-center justify-between mb-3 text-xs md:text-sm">
+                  <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-full font-medium">
+                    {formatDateString(article.published_at)}
+                  </span>
+                  <span className="flex items-center gap-1.5 px-3 py-1 bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 rounded-full font-semibold">
+                    <FaClock size={12} />
+                    {getReadingTime(article.description, article.title)} min
                   </span>
                 </div>
                 
-                <div className="mt-3 mb-2">
+                <div className="mt-2 mb-4 min-h-[60px]">
                   {getDescription(article.description)}
                 </div>
                 
-                <div className="flex items-center gap-2 mt-1 text-sm">
-                  <span className="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-300 rounded-full text-xs">
-                    {article.public_reactions_count} Reactions
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="px-3 py-1.5 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg text-xs font-bold shadow-md">
+                    ❤️ {article.public_reactions_count} Reactions
                   </span>
                 </div>
               </a>
 
               {article.tag_list.length > 0 && (
-                <div className="flex flex-wrap gap-2 mt-2">
-                  {article.tag_list.map((tag) => (
+                <div className="flex flex-wrap gap-2 mt-2 relative z-10">
+                  {article.tag_list.slice(0, 3).map((tag) => (
                     <span 
                       key={tag} 
-                      className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full"
+                      className="px-3 py-1 text-xs font-semibold bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full hover:bg-orange-100 dark:hover:bg-orange-900/30 transition-colors"
                     >
                       #{tag}
                     </span>
                   ))}
+                  {article.tag_list.length > 3 && (
+                    <span className="px-3 py-1 text-xs font-semibold bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full">
+                      +{article.tag_list.length - 3}
+                    </span>
+                  )}
                 </div>
               )}
             </div>

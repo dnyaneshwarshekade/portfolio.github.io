@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaChartLine, FaCloud, FaCode, FaCogs, FaDatabase, FaDesktop, FaEnvelope, FaLinux, FaServer, FaDocker } from 'react-icons/fa';
+import { FaChartLine, FaCloud, FaCode, FaCogs, FaDatabase, FaDesktop, FaEnvelope, FaLinux, FaServer, FaDocker, FaReact, FaGitAlt, FaShieldAlt, FaNetworkWired, FaWindows } from 'react-icons/fa';
 import { Section } from "types/Sections";
 import { getSectionHeading } from "utils";
 
@@ -84,7 +84,104 @@ const skills: Skill[] = [
     id: 11,
     icon: <FaDocker />,
     name: "Containerization & Management",
-    technologies: ["Docker", "Docker Compose", "Portainer"],
+    technologies: ["Docker", "Docker Compose", "Docker Swarm", "Portainer"],
+  },
+  {
+    id: 12,
+    icon: <FaCode />,
+    name: "Python Frameworks & API Development",
+    technologies: [
+      "Python",
+      "Django Framework",
+      "Django REST Framework",
+      "FastAPI",
+      "Flask",
+      "RESTful API",
+      "API Development",
+      "API Testing",
+      "API Documentation",
+      "API Authentication",
+      "API Authorization",
+      "API Versioning",
+      "API Error Handling",
+      "API Rate Limiting",
+      "API Logging",
+      "API Monitoring"
+    ],
+  },
+  {
+    id: 13,
+    icon: <FaReact />,
+    name: "Frontend Development",
+    technologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "HTML",
+      "CSS"
+    ],
+  },
+  {
+    id: 14,
+    icon: <FaDatabase />,
+    name: "NoSQL Database Management",
+    technologies: ["DynamoDB", "NoSQL"],
+  },
+  {
+    id: 15,
+    icon: <FaCogs />,
+    name: "Virtualizor Management",
+    technologies: ["Virtualizor", "VM Lifecycle Management", "VM Creation", "VM Configuration", "VM Monitoring"],
+  },
+  {
+    id: 16,
+    icon: <FaNetworkWired />,
+    name: "DNS & Network Management",
+    technologies: ["DNS Management", "BIND", "Network Configuration"],
+  },
+  {
+    id: 17,
+    icon: <FaGitAlt />,
+    name: "Version Control & CI/CD",
+    technologies: ["Git", "GitHub", "GitLab CI/CD", "DevOps", "CI/CD Pipelines"],
+  },
+  {
+    id: 18,
+    icon: <FaWindows />,
+    name: "Windows Administration",
+    technologies: [
+      "Windows Administration",
+      "Active Directory",
+      "Remote Desktop Support",
+      "Windows Patching",
+      "Office 365",
+      "Office 2019"
+    ],
+  },
+  {
+    id: 19,
+    icon: <FaCloud />,
+    name: "Enterprise Virtualization",
+    technologies: ["Accops", "Citrix", "Desktop Virtualization"],
+  },
+  {
+    id: 20,
+    icon: <FaCode />,
+    name: "Microsoft Office 365",
+    technologies: ["Office 365", "Office 2019", "Office 2021"],
+  },
+  {
+    id: 21,
+    icon: <FaShieldAlt />,
+    name: "Security & Compliance",
+    technologies: [
+      "SSL/TLS Encryption",
+      "Data Loss Prevention (DLP)",
+      "Firewall Management",
+      "System Security"
+    ],
   },
 ];
 

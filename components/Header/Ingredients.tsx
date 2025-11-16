@@ -7,10 +7,10 @@ import {
   FaLinkedin, 
   FaEnvelope
 } from "react-icons/fa";
-import { FiX, FiDownload, FiExternalLink, FiMoon, FiSun } from "react-icons/fi";
+import { FiX, FiDownload, FiExternalLink, FiMoon, FiSun, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { useContext } from 'react';
 import { ThemeContext } from '../../contexts/ThemeProvider';
-import { socialLinks, terminalContent, resumeInfo } from '../../data/ingredients';
+import { socialLinks, terminalContent, resumeInfo, projects } from '../../data/ingredients';
 
 type ButtonProps = {
   icon?: React.ComponentType<{ size?: number }>;
@@ -118,6 +118,7 @@ type IngredientsProps = {
 const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
   const { isDarkMode, toggleTheme } = useContext(ThemeContext);
   const [showIngredientsModal, setShowIngredientsModal] = useState(false);
+  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
   
   const handleIngredientsAction = () => {
     setShowIngredientsModal(true);
@@ -127,6 +128,13 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && showIngredientsModal) {
         setShowIngredientsModal(false);
+      }
+      // Keyboard navigation for projects carousel
+      if (e.key === 'ArrowLeft' && !showIngredientsModal && projects.length > 0) {
+        setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length);
+      }
+      if (e.key === 'ArrowRight' && !showIngredientsModal && projects.length > 0) {
+        setCurrentProjectIndex((prev) => (prev + 1) % projects.length);
       }
     };
 
@@ -160,6 +168,18 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  const handleNextProject = () => {
+    setCurrentProjectIndex((prev) => (prev + 1) % projects.length);
+  };
+
+  const handlePrevProject = () => {
+    setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length);
+  };
+
+  const goToProject = (index: number) => {
+    setCurrentProjectIndex(index);
   };
 
   return (
@@ -237,25 +257,120 @@ const Ingredients: React.FC<IngredientsProps> = ({ onResumeClick }) => {
         </Button>
       </div>
 
-      {/* Right Side - Image with Modern Frame */}
+      {/* Right Side - Projects Carousel */}
       <div className="w-full md:w-1/2 flex items-center justify-center">
-        <div className="relative w-full max-w-md">
+        <div className="relative w-full max-w-2xl">
           {/* Decorative elements */}
           <div className="absolute -top-4 -left-4 w-24 h-24 bg-blue-400 dark:bg-blue-600 rounded-lg opacity-20"></div>
           <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-red-400 dark:bg-red-600 rounded-lg opacity-20"></div>
           
-          {/* Image container */}
-          <div className="relative z-10 bg-white dark:bg-gray-800 p-2 rounded-xl shadow-2xl overflow-hidden border-4 border-gray-100 dark:border-gray-700">
-            <img
-              src="/images/manCoding.png"
-              alt="Cloud Engineer Working"
-              className="w-full h-auto rounded-lg transition-all duration-500 hover:scale-105"
-            />
-            
-            {/* Caption */}
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
-              <p className="font-medium text-sm">Transforming infrastructure into code</p>
-            </div>
+          {/* Projects Carousel Container */}
+          <div className="relative z-10 bg-white dark:bg-gray-800 rounded-xl shadow-2xl overflow-hidden border-4 border-gray-100 dark:border-gray-700">
+            {projects.length > 0 ? (
+              <>
+                {/* Project Header */}
+                <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 p-4 border-b border-gray-200 dark:border-gray-600">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-lg font-bold text-gray-800 dark:text-white">
+                        {projects[currentProjectIndex].name}
+                      </h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
+                        {projects[currentProjectIndex].description}
+                      </p>
+                    </div>
+                    <div className="flex gap-2">
+                      {projects[currentProjectIndex].githubUrl && (
+                        <a
+                          href={projects[currentProjectIndex].githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2 bg-gray-200 dark:bg-gray-600 rounded-full hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                          aria-label="View on GitHub"
+                        >
+                          <FaGithub size={18} className="text-gray-700 dark:text-gray-200" />
+                        </a>
+                      )}
+                      {projects[currentProjectIndex].liveUrl && (
+                        <a
+                          href={projects[currentProjectIndex].liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2 bg-gray-200 dark:bg-gray-600 rounded-full hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                          aria-label="View Live"
+                        >
+                          <FiExternalLink size={18} className="text-gray-700 dark:text-gray-200" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Iframe Container */}
+                <div className="relative bg-gray-100 dark:bg-gray-900" style={{ paddingBottom: '56.25%', height: 0 }}>
+                  <div className="absolute inset-0 transition-opacity duration-300">
+                    <iframe
+                      key={currentProjectIndex}
+                      src={projects[currentProjectIndex].iframeUrl}
+                      className="w-full h-full border-0"
+                      title={projects[currentProjectIndex].name}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+
+                {/* Navigation Controls */}
+                <div className="bg-gray-50 dark:bg-gray-800 p-4 border-t border-gray-200 dark:border-gray-600">
+                  {/* Navigation Buttons */}
+                  <div className="flex items-center justify-between mb-3">
+                    <button
+                      onClick={handlePrevProject}
+                      className="flex items-center gap-2 px-4 py-2 bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 rounded-sm hover:opacity-80 transition-opacity font-medium"
+                      aria-label="Previous project"
+                    >
+                      <FiChevronLeft size={18} />
+                      <span>Previous</span>
+                    </button>
+
+                    {/* Dots Indicator */}
+                    <div className="flex gap-2">
+                      {projects.map((_, index) => (
+                        <button
+                          key={index}
+                          onClick={() => goToProject(index)}
+                          className={`w-2.5 h-2.5 rounded-full transition-all ${
+                            index === currentProjectIndex
+                              ? 'bg-neutral-900 dark:bg-neutral-50 w-8'
+                              : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
+                          }`}
+                          aria-label={`Go to project ${index + 1}`}
+                        />
+                      ))}
+                    </div>
+
+                    <button
+                      onClick={handleNextProject}
+                      className="flex items-center gap-2 px-4 py-2 bg-neutral-900 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-900 rounded-sm hover:opacity-80 transition-opacity font-medium"
+                      aria-label="Next project"
+                    >
+                      <span>Next</span>
+                      <FiChevronRight size={18} />
+                    </button>
+                  </div>
+
+                  {/* Project Counter */}
+                  <div className="text-center text-sm text-gray-500 dark:text-gray-400">
+                    {currentProjectIndex + 1} / {projects.length}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="p-8 text-center text-gray-500 dark:text-gray-400">
+                <p>No projects available</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

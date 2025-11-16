@@ -1,5 +1,4 @@
 import Tippy from "@tippyjs/react";
-import axios from "axios";
 import Button from "components/Button";
 import links from "data/links";
 import { useEffect, useState } from "react";
@@ -18,6 +17,8 @@ interface Project {
     github: string;
     web: string;
   };
+  language?: string;
+  updatedAt?: string;
 }
 
 const Projects = () => {
@@ -28,26 +29,19 @@ const Projects = () => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await axios.get('https://api.github.com/users/dnyaneshwarshekade/repos', {
-          headers: {
-            'Authorization': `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`
-          }
-        });
+        const response = await fetch('/api/github');
+        
+        if (!response.ok) {
+          throw new Error('Failed to fetch projects');
+        }
 
-        const formattedProjects = response.data
-          .filter((repo: any) => repo.stargazers_count > 0)
-          .map((repo: any) => ({
-            name: repo.name,
-            summary: repo.description || 'No description available',
-            stars: repo.stargazers_count,
-            forks: repo.forks_count,
-            link: {
-              github: repo.html_url,
-              web: repo.homepage || '',
-            },
-          }));
+        const data = await response.json();
+        
+        if (data.error) {
+          throw new Error(data.error);
+        }
 
-        setProjects(formattedProjects);
+        setProjects(data);
       } catch (err: unknown) {
         setError((err as Error).message);
       } finally {
@@ -97,47 +91,57 @@ const Projects = () => {
           projects.map((project, index) => (
             <div 
               key={index} 
-              className="flex flex-col gap-4 p-5 border dark:border-gray-700 rounded-xl shadow-sm 
-                        bg-white dark:bg-gray-800/50 backdrop-blur-sm 
-                        transition-all duration-300 hover:shadow-md hover:shadow-orange-200 dark:hover:shadow-orange-900/30
-                        hover:border-orange-300 dark:hover:border-orange-700"
+              className="group flex flex-col gap-4 p-6 border-2 dark:border-gray-700 rounded-2xl shadow-lg 
+                        bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 backdrop-blur-sm 
+                        transition-all duration-300 hover:shadow-2xl hover:shadow-orange-200/50 dark:hover:shadow-orange-900/30
+                        hover:border-orange-400 dark:hover:border-orange-600 hover:-translate-y-1
+                        relative overflow-hidden"
             >
-              <div className="flex flex-col h-full">
+              {/* Decorative gradient overlay on hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-orange-500/0 to-blue-500/0 group-hover:from-orange-500/5 group-hover:to-blue-500/5 transition-all duration-300 pointer-events-none"></div>
+              <div className="flex flex-col h-full relative z-10">
                 <a 
                   href={project.link.github} 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="text-lg font-bold hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-200"
+                  className="text-xl font-bold hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-200 mb-2 group-hover:scale-105 transform inline-block"
                 >
                   {project.name}
                 </a>
 
-                <p className="prose prose-sm prose-neutral dark:prose-invert mt-2 flex-grow line-clamp-2 h-10 overflow-hidden">
+                {project.language && (
+                  <span className="inline-block px-2 py-1 text-xs font-semibold bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-full mb-3 w-fit">
+                    {project.language}
+                  </span>
+                )}
+
+                <p className="prose prose-sm prose-neutral dark:prose-invert mt-2 flex-grow line-clamp-3 min-h-[60px] text-gray-600 dark:text-gray-300">
                   {project.summary}
                 </p>
 
                 <div className="flex items-center gap-4 mt-4 text-sm text-gray-600 dark:text-gray-400">
-                  <div className="flex items-center gap-1">
-                    <FaStar className="text-yellow-500" />
-                    <span>{project.stars}</span>
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                    <FaStar className="text-yellow-500 dark:text-yellow-400" />
+                    <span className="font-semibold">{project.stars}</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <FaCodeBranch className="text-blue-500" />
-                    <span>{project.forks}</span>
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                    <FaCodeBranch className="text-blue-500 dark:text-blue-400" />
+                    <span className="font-semibold">{project.forks}</span>
                   </div>
                 </div>
 
                 {project.link && (
-                  <div className="mt-4 flex gap-4">
+                  <div className="mt-4 flex gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
                     {project.link.web && (
                       <Tippy content="Visit Website" placement="bottom">
                         <a 
                           href={project.link.web} 
                           target="_blank" 
                           rel="noreferrer"
-                          className="p-2 bg-gray-100 dark:bg-gray-700 rounded-full hover:bg-orange-100 dark:hover:bg-orange-900/30 transition-colors duration-200"
+                          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-200 transform hover:scale-105 shadow-md hover:shadow-lg"
                         >
-                          <BiLinkExternal className="text-gray-700 dark:text-gray-300" fontSize={20} />
+                          <BiLinkExternal fontSize={18} />
+                          <span className="text-sm font-semibold">Live</span>
                         </a>
                       </Tippy>
                     )}
@@ -148,9 +152,10 @@ const Projects = () => {
                           href={project.link.github} 
                           target="_blank" 
                           rel="noreferrer"
-                          className="p-2 bg-gray-100 dark:bg-gray-700 rounded-full hover:bg-orange-100 dark:hover:bg-orange-900/30 transition-colors duration-200"
+                          className="flex items-center gap-2 px-4 py-2 bg-gray-800 dark:bg-gray-700 text-white rounded-lg hover:bg-gray-900 dark:hover:bg-gray-600 transition-all duration-200 transform hover:scale-105 shadow-md hover:shadow-lg"
                         >
-                          <FaGithub className="text-gray-700 dark:text-gray-300" fontSize={20} />
+                          <FaGithub fontSize={18} />
+                          <span className="text-sm font-semibold">Code</span>
                         </a>
                       </Tippy>
                     )}

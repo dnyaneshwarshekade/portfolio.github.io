@@ -1,0 +1,145 @@
+{
+  "personalInfo": {
+    "name": "Dnyaneshwar Shekade",
+    "title": "Cloud & DevOps Engineer",
+    "subtitle": "Linux | Security | Infrastructure as Code",
+    "location": "Mumbai, India & Beed, Maharashtra",
+    "description": "Designer, Developer, Photographer, Writer",
+    "logo": "/images/logo.png",
+    "icon": "/images/icon.png"
+  },
+  "terminal": {
+    "delay": 20,
+    "cursor": "▋",
+    "content": [
+      {
+        "type": "pause",
+        "duration": 1000
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-green-500 dark:text-green-400'>dnyaneshwar@linux:</span>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-blue-500 dark:text-blue-400'>~$</span> whoami<br>"
+      },
+      {
+        "type": "pause",
+        "duration": 250
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-gray-700 dark:text-gray-300 font-semibold'>🚀 Cloud & DevOps Engineer</span><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-red-500 dark:text-red-400'>Linux | Security | Infrastructure as Code</span><br><br>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-green-500 dark:text-green-400'>dnyaneshwar@linux:</span>"
+      },
+      {
+        "type": "string",
+        "value": "<span class='text-blue-500 dark:text-blue-400'>~$</span> "
+      }
+    ]
+  },
+  "resume": {
+    "fileName": "Dnyaneshwar's-Resume.pdf",
+    "path": "/Dnyaneshwar's-Resume.pdf",
+    "lastUpdated": "April 2025"
+  },
+  "socialLinks": [
+    {
+      "icon": "FaGithub",
+      "href": "https://github.com/dnyaneshwarshekade",
+      "label": "GitHub",
+      "color": "#333"
+    },
+    {
+      "icon": "FaEnvelope",
+      "href": "mailto:shekadednyaneshwar@outlook.com",
+      "label": "Email",
+      "color": "#ea4335"
+    },
+    {
+      "icon": "FaLinkedin",
+      "href": "https://linkedin.com/in/dnyaneshwarshekade",
+      "label": "LinkedIn",
+      "color": "#0077b5"
+    }
+  ],
+  "profiles": [
+    {
+      "title": "Instagram",
+      "icon": "FaInstagram",
+      "link": "https://instagram.com/shekade_dnyaneshwar",
+      "className": "bg-pink-500"
+    },
+    {
+      "title": "LinkedIn",
+      "icon": "FaLinkedinIn",
+      "link": "https://linkedin.com/in/dnyaneshwarshekade",
+      "className": "bg-blue-600"
+    },
+    {
+      "title": "Twitter",
+      "icon": "FaTwitter",
+      "link": "https://x.com/shekade31",
+      "className": "bg-blue-400"
+    },
+    {
+      "title": "GitHub",
+      "icon": "FaGithubAlt",
+      "link": "https://github.com/dnyaneshwarshekade",
+      "className": "bg-gray-800"
+    },
+    {
+      "title": "Dribbble",
+      "icon": "FaDribbble",
+      "link": "https://dribbble.com/dnyaneshwarshekade",
+      "className": "bg-pink-400"
+    },
+    {
+      "title": "DEV Community",
+      "icon": "FaDev",
+      "link": "https://dev.to/dnyaneshwarshekade",
+      "className": "bg-gray-900"
+    },
+    {
+      "title": "Facebook",
+      "icon": "FaFacebookF",
+      "link": "https://facebook.com/dnyaneshwarshekade",
+      "className": "bg-blue-700"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Project 1 : Server Tools",
+      "description": "A collection of tools for managing servers ip nslookup, ping, traceroute, whois, dig, mtr, etc.",
+      "iframeUrl": "dnyaneshwarshekade.github.io/servertools",
+      "githubUrl": "https://github.com/dnyaneshwarshekade/project1",
+      "liveUrl": "dnyaneshwarshekade.github.io/servertools"
+    },
+    {
+      "id": 2,
+      "name": "Project : Point Steam Panel",
+      "description": "( PSP : sport score Dashboard)",
+      "iframeUrl": "board.mardanisportsindia.org",
+      "githubUrl": "https://github.com/dnyaneshwarshekade/",
+      "liveUrl": "board.mardanisportsindia.org"
+    },
+    {
+      "id": 3,
+      "name": "Project : CargoDesk",
+      "description": "Traspot Management System",
+      "iframeUrl": "https://cargodesk-hazel.vercel.app/login",
+      "githubUrl": "https://github.com/dnyaneshwarshekade",
+      "liveUrl": "https://cargodesk-hazel.vercel.app/login"
+    }
+  ]
+}
+

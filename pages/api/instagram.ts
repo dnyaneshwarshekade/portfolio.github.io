@@ -1,21 +1,25 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { InstagramMedia } from 'types/Sections';
-
-// This is a simplified example. In a real implementation, you would:
-// 1. Use Instagram Basic Display API or Graph API with proper authentication
-// 2. Store access tokens securely (environment variables)
-// 3. Implement token refresh logic
+import fs from 'fs';
+import path from 'path';
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<InstagramMedia[]>
+  res: NextApiResponse<InstagramMedia[] | { error: string }>
 ) {
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
   try {
-    // Replace with your Instagram access token
     const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN;
     
     if (!accessToken) {
-      throw new Error('Instagram access token not found');
+      // Return cached data if no token
+      const filePath = path.join(process.cwd(), 'public', 'cached', 'instagramMedia.json');
+      const fileContents = fs.readFileSync(filePath, 'utf8');
+      const cached = JSON.parse(fileContents);
+      return res.status(200).json(cached?.data || []);
     }
     
     // Fetch media from Instagram Graph API
@@ -42,7 +46,14 @@ export default async function handler(
     res.status(200).json(media);
   } catch (error) {
     console.error('Instagram API error:', error);
-    // Return empty array instead of error to handle gracefully on client
-    res.status(200).json([]);
+    // Fallback to cached data
+    try {
+      const filePath = path.join(process.cwd(), 'public', 'cached', 'instagramMedia.json');
+      const fileContents = fs.readFileSync(filePath, 'utf8');
+      const cached = JSON.parse(fileContents);
+      res.status(200).json(cached?.data || []);
+    } catch {
+      res.status(500).json({ error: 'Failed to fetch Instagram media' });
+    }
   }
 }

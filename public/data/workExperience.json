@@ -1,0 +1,118 @@
+[
+  {
+    "id": 3,
+    "logo": "/images/work-experience/think360.png",
+    "name": "Think360.ai",
+    "period": {
+      "start": "August 2025",
+      "end": "Present"
+    },
+    "position": "Software Engineer L2",
+    "location": "Client Office, Seawood, Mumbai",
+    "summary": "- Developed robust RESTful APIs using Python frameworks including Django REST Framework, FastAPI, and Flask, designing scalable backend services for web applications.\n- Created and maintained API endpoints with proper authentication, authorization, and error handling mechanisms to ensure secure and reliable API interactions.\n- Implemented comprehensive API testing strategies including unit tests, integration tests, and endpoint testing to ensure code quality and API reliability.\n- Designed and optimized database schemas and queries for DynamoDB NoSQL databases, ensuring efficient data access patterns and high performance.\n- Built responsive frontend applications using React, Next.js, TypeScript, and Tailwind CSS, creating seamless user experiences and interactive interfaces.\n- Implemented and managed Docker Swarm clusters, initializing swarm managers and worker nodes across multiple EC2 instances for high availability and fault tolerance.\n- Deployed containerized services to Docker Swarm using stack files and service definitions, enabling automatic load balancing and service discovery across swarm nodes.\n- Configured Docker Swarm overlay networks for secure multi-host container communication and implemented service scaling to handle varying workloads dynamically.\n- Managed Docker Swarm services with rolling updates, health checks, and service rollbacks, ensuring zero-downtime deployments and maintaining application reliability.\n- Implemented Docker secrets and configs management in Swarm mode for secure handling of sensitive data and application configurations.\n- Containerized applications using Docker, creating optimized images and Dockerfiles for microservices architecture and efficient resource utilization.\n- Configured and managed Nginx reverse proxy servers integrated with Docker Swarm for load balancing, SSL termination, and optimal request routing to swarm services.\n- Managed AWS cloud infrastructure including EC2 instances and S3 buckets, implementing best practices for scalability, security, and cost optimization.\n- Collaborated with cross-functional teams to implement CI/CD pipelines using GitLab CI/CD, automating software delivery and deployment processes.",
+    "keyFocus": [
+      "Python",
+      "Django Framework",
+      "Django REST Framework",
+      "FastAPI",
+      "Flask",
+      "RESTful API",
+      "API Development",
+      "API Endpoint Creation",
+      "API Testing",
+      "API Documentation",
+      "API Authentication",
+      "API Authorization",
+      "API Versioning",
+      "API Error Handling",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+      "Docker",
+      "Docker Swarm",
+      "Nginx",
+      "AWS EC2",
+      "AWS S3",
+      "DynamoDB",
+      "NoSQL",
+      "Git",
+      "GitHub",
+      "GitLab CI/CD",
+      "DevOps"
+    ]
+  },
+  {
+    "id": 1,
+    "logo": "/images/work-experience/softaculous.png",
+    "name": "Softaculous Limited",
+    "period": {
+      "start": "Feb 2024",
+      "end": "Present"
+    },
+    "position": "Linux Support Engineer",
+    "location": "Kamla Mills, Lower Parel",
+    "summary": "- Administered the Virtualizor control panel, effectively managing and deploying virtual machines using KVM, Xen, OpenVZ, and LXC. Oversaw complete VM lifecycle management including creation, configuration, and monitoring.\n- Led the implementation and management of the Webuzo control panel, streamlining server administration and application deployment. Used Softaculous for seamless one-click installation and ongoing application maintenance.\n- Configured and optimized Apache and Nginx web servers to improve performance, ensure high availability, and address troubleshooting needs for a wide range of server environments.\n- Administered MySQL and MariaDB databases, focusing on database creation, user access management, and performance tuning to support application efficiency.\n- Developed and maintained automation scripts and custom server functionality using PHP, Python, and Bash scripting to enhance server automation and operational workflows.\n- Configured and administered email services using Exim and Postfix, while managing IMAP/POP3 services with Dovecot and Courier.\n- Implemented SSL/TLS encryption protocols to secure communications and managed system-level firewalls for strong security postures.\n- Managed backup and restore operations for critical applications, databases, and server configurations for disaster recovery and data protection.\n- Managed Linux environments using RPM/YUM (CentOS) and APT (Ubuntu) for system stability and efficient software updates.\n- Configured and managed DNS services with BIND, overseeing domain name resolution and ensuring uptime for key web services.",
+    "keyFocus": [
+      "Linux Server Management",
+      "Linux Server Administration",
+      "Linux Server Monitoring",
+      "Linux Server Performance Tuning",
+      "Linux Server Security",
+      "Linux Server Backup",
+      "Linux Server Restore",
+      "Linux Server Migration",
+      "Linux Server Upgrade",
+      "Linux Server Configuration",
+      "Linux Server Deployment",
+      "Linux Server Configuration", 
+      "Virtualizor",
+      "Webuzo",
+      "Apache",
+      "Nginx",
+      "MySQL",
+      "MariaDB",
+      "AWS Services",
+      "Bash Scripting",
+      "Python",
+      "Linux Administration",
+      "DNS Management",
+      "API Testing",
+      "API Documentation",
+      "API Versioning",
+      "API Rate Limiting",
+      "API Authentication",
+      "API Authorization",
+      "API Error Handling",
+      "API Logging",
+      "API Monitoring",
+      "GitHub"
+    ]
+  },
+  {
+    "id": 2,
+    "logo": "/images/work-experience/Reliance.svg",
+    "name": "Reliance Industries Limited",
+    "period": {
+      "start": "Jan 2023",
+      "end": "Jan 2024"
+    },
+    "position": "System Engineer",
+    "location": "Reliance Corporate Park, Ghansoli",
+    "summary": "- Managed and resolved desktop-related issues via remote access in a large-scale enterprise environment.\n- Installed and configured whitelist applications within the Reliance network, ensuring smooth application deployment.\n- Provided and managed access to specific websites through Active Directory, maintaining network security and compliance.\n- Applied and maintained Windows patches, keeping systems up-to-date and secure.\n- Tested and implemented virtualization solutions using Accops and Citrix desktop environments, optimizing remote work capabilities.\n- Handled Data Loss Prevention (DLP) issues, ensuring data protection and security standards.\n- Troubleshot Office 365 and Office 2019 issues, including migrating users to Azure licenses, enhancing productivity.\n- Integrated and deployed Linux Ubuntu within the Reliance network, improving system performance and flexibility.",
+    "keyFocus": [
+      "Remote Desktop Support",
+      "Windows Administration",
+      "Active Directory",
+      "Virtualization (Accops, Citrix)",
+      "Data Loss Prevention (DLP)",
+      "Office 365",
+      "Azure",
+      "Linux Administration"
+    ]
+  }
+]
+

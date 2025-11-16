@@ -78,8 +78,47 @@ export const resumeInfo = {
   lastUpdated: "April 2025"
 };
 
+// Project type for iframe-based projects
+export type Project = {
+  id: number;
+  name: string;
+  description: string;
+  iframeUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
+};
+
+// Projects data (add your project iframe URLs here)
+export const projects: Project[] = [
+  {
+    id: 1,
+    name: "Project 1",
+    description: "Description of your first project",
+    iframeUrl: "dnyaneshwarshekade.github.io/servertools",
+    githubUrl: "https://github.com/dnyaneshwarshekade/project1",
+    liveUrl: "dnyaneshwarshekade.github.io/servertools"
+  },
+  {
+    id: 2,
+    name: "Project 2",
+    description: "Description of your second project",
+    iframeUrl: "https://example.com/project2",
+    githubUrl: "https://github.com/username/project2",
+    liveUrl: "https://project2.example.com"
+  },
+  {
+    id: 3,
+    name: "Project 3",
+    description: "Description of your third project",
+    iframeUrl: "https://example.com/project3",
+    githubUrl: "https://github.com/username/project3",
+    liveUrl: "https://project3.example.com"
+  }
+];
+
 export default {
   socialLinks,
   terminalContent,
-  resumeInfo
+  resumeInfo,
+  projects
 };
